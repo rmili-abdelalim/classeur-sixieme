@@ -1432,7 +1432,7 @@
 
   let currentSubject = null;
 
-  function openDetail(id){
+  function openDetail(id, pushHistory){
     const s = SUBJECTS.find(x => x.id === id);
     if(!s) return;
     currentSubject = s;
@@ -1460,16 +1460,38 @@
     cardGrid.hidden = true;
     detailView.hidden = false;
     window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+
+    if(pushHistory !== false){
+      history.pushState({ view: "detail", id: s.id }, "", "#" + s.id);
+    }
   }
 
-  function closeDetail(){
+  function closeDetail(pushHistory){
     detailView.hidden = true;
     coverView.hidden = false;
     cardGrid.hidden = false;
     renderGrid();
     currentSubject = null;
+    window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+
+    if(pushHistory !== false){
+      history.pushState({ view: "cover" }, "", location.pathname + location.search);
+    }
   }
-  backBtn.addEventListener("click", closeDetail);
+  backBtn.addEventListener("click", () => {
+    // Passe par l'historique du navigateur : garde le bouton "retour"
+    // et le geste de balayage du téléphone cohérents avec ce bouton.
+    history.back();
+  });
+
+  window.addEventListener("popstate", (e) => {
+    const st = e.state;
+    if(st && st.view === "detail"){
+      openDetail(st.id, false);
+    } else {
+      closeDetail(false);
+    }
+  });
 
   function renderQuiz(s){
     quizList.innerHTML = "";
@@ -1588,6 +1610,20 @@
 
   renderHero();
   renderGrid();
+
+  // On note le lien direct éventuel (ex : ...#francais) AVANT de toucher à
+  // l'historique, sinon on efface le hash avant d'avoir pu le lire.
+  const initialHashId = (location.hash || "").replace("#", "");
+
+  // La vue "classeur" (page d'accueil) est la page de base de l'historique :
+  // c'est là que le bouton retour / le balayage doit ramener en dernier lieu.
+  history.replaceState({ view: "cover" }, "", location.pathname + location.search);
+
+  // Lien direct vers une matière : on l'ouvre par-dessus, avec la page
+  // d'accueil juste en dessous dans l'historique.
+  if(initialHashId && SUBJECTS.some(s => s.id === initialHashId)){
+    openDetail(initialHashId, true);
+  }
 })();
 </script>
 </body>
