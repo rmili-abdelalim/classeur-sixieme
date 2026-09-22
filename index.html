@@ -26,6 +26,7 @@
     --c-anglais: #63447F;
     --c-sciences: #3A7350;
     --c-methode: #B96A22;
+    --c-espagnol: #9A3B6B;
 
     --ok: #2F7A45;
     --bad: #B23A34;
@@ -54,6 +55,7 @@
     --c-anglais: #AB8AD1;
     --c-sciences: #6EBB86;
     --c-methode: #E0A263;
+    --c-espagnol: #D98AB3;
 
     --ok: #6FBE85;
     --bad: #E08A7E;
@@ -416,6 +418,48 @@
     text-decoration: underline; cursor: pointer; font-size: 0.85rem; padding: 0;
   }
 
+
+  /* ---------- Espagnol : audio ---------- */
+  .say{
+    display: inline-flex; align-items: center; gap: 0.3em;
+    font: inherit; font-style: normal; font-weight: 600;
+    color: var(--current, var(--accent));
+    background: var(--paper-raised);
+    border: 1px solid var(--rule-strong);
+    border-radius: 999px;
+    padding: 0.02em 0.6em 0.08em 0.45em;
+    margin: 0.1em 0;
+    cursor: pointer; line-height: 1.45; vertical-align: baseline;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .say svg{ width: 0.95em; height: 0.95em; flex: none; stroke: currentColor; }
+  .say:focus-visible, .abc-tile:focus-visible{ outline: 2px solid var(--current, var(--accent)); outline-offset: 2px; }
+  .say.is-speaking{ background: var(--current, var(--accent)); color: var(--band-ink); border-color: transparent; }
+  .es-tools{ display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.2rem 0 0.8rem; }
+  .es-tools .btn{ font-size: 0.92rem; }
+  .es-note{ font-size: 0.9rem; color: var(--ink-soft); margin: 0 0 0.7rem; }
+  .abc-grid{
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+    gap: 0.5rem; margin-bottom: 0.9rem;
+  }
+  .abc-tile{
+    display: flex; flex-direction: column; align-items: center; gap: 0.1rem;
+    padding: 0.55rem 0.3rem 0.5rem;
+    background: var(--paper-raised); color: var(--ink);
+    border: 1px solid var(--rule); border-radius: var(--radius-m);
+    font: inherit; cursor: pointer; text-align: center;
+    transition: box-shadow 0.15s, border-color 0.15s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .abc-tile.special{ border: 1.5px dashed var(--current, var(--accent)); }
+  .abc-letter{ font-family: "Fredoka", system-ui, sans-serif; font-weight: 700; font-size: 1.9rem; line-height: 1; color: var(--current, var(--accent)); }
+  .abc-name{ font-style: italic; font-size: 0.84rem; color: var(--ink-soft); }
+  .abc-word{ font-size: 0.92rem; font-weight: 600; }
+  .abc-fr{ font-size: 0.72rem; color: var(--ink-faint); line-height: 1.2; }
+  .abc-tile.is-speaking{ border-color: var(--current, var(--accent)); box-shadow: inset 0 0 0 2px var(--current, var(--accent)); }
+  .num-grid{ grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); }
+  .num-grid .abc-letter{ font-size: 1.5rem; }
+
   [hidden]{ display: none !important; }
 
   @media (max-width: 520px){
@@ -484,6 +528,7 @@
     histoire: '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5c2.6 2.3 2.6 14.7 0 17"/><path d="M12 3.5c-2.6 2.3-2.6 14.7 0 17"/><path d="M3.7 9.5h16.6M3.7 14.5h16.6"/></svg>',
     anglais: '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10H10l-3.5 3v-3H4z"/><path d="M7.5 9h9M7.5 12h6"/></svg>',
     sciences: '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5h4v5.2l4.6 8.2c.6 1-.1 2.3-1.3 2.3H6.7c-1.2 0-1.9-1.3-1.3-2.3l4.6-8.2z"/><path d="M8.3 15.5h7.4"/></svg>',
+    espagnol: '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>',
     methode: '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="1.6"/><path d="M9 3.5h6v2.4H9z"/><path d="m8.2 11 1.7 1.7 3-3.2M8.2 17l1.7 1.7 3-3.2"/></svg>'
   };
 
@@ -1070,6 +1115,98 @@
       ]
     },
     {
+      id: "espagnol", code: "ES", name: "Espagnol", colorVar: "--c-espagnol",
+      tagline: "Alphabet, prononciation, se présenter, nombres — avec le son",
+      chapters: [
+        {
+          title: "L'alphabet (el abecedario)",
+          html: esTools("Écouter tout l'alphabet") + '<p class="es-note">Touche une lettre pour entendre son nom puis un mot qui commence par elle. La case en pointillés, c\'est la lettre qui n\'existe pas en français.</p>' + abcGrid(),
+          rappels: [
+            "L'alphabet espagnol a <strong>27 lettres</strong> : les 26 lettres du français, plus la <strong>Ñ</strong> (eñe).",
+            "En espagnol, les lettres sont féminines : on dit <em>la a, la be, la eñe</em>.",
+            "Les 5 voyelles se prononcent toujours de la même façon : " + sayBtn("a, e, i, o, u") + ". Le <strong>E</strong> se dit « é » et le <strong>U</strong> se dit « ou » : " + sayBtn("uva") + " se dit « ouva ».",
+            "On prononce toutes les lettres, même à la fin du mot : " + sayBtn("tomate") + " se dit « to-ma-té ».",
+            "La <strong>H</strong> ne se prononce jamais : " + sayBtn("helado") + " se dit « élado ».",
+            "La <strong>J</strong> se prononce comme un « r » raclé au fond de la gorge : " + sayBtn("jirafa") + ".",
+            "La <strong>Ñ</strong> se prononce comme le « gn » de « montagne » : " + sayBtn("España") + ", " + sayBtn("niño") + ".",
+            "Le <strong>V</strong> se prononce presque comme un <strong>B</strong> : " + sayBtn("vaca") + ".",
+            "Le <strong>K</strong> et le <strong>W</strong> sont rares : on les trouve surtout dans des mots venus d'autres langues (koala, wifi).",
+            "Astuce : le bouton « Voix lente » ralentit la voix pour mieux entendre chaque son."
+          ],
+          quiz: [
+            { q: "Combien de lettres compte l'alphabet espagnol ?", options: ["26", "27", "28", "25"], correct: 1, explain: "27 lettres : les 26 du français + la Ñ.", acceptLetter: true },
+            { q: "Quelle lettre existe en espagnol mais pas en français ?", options: ["W", "K", "Y", "Ñ"], correct: 3, explain: "La Ñ (eñe) est la lettre typique de l'espagnol, comme dans España.", acceptLetter: true },
+            { q: "Écoute " + sayBtn("jota", "la lettre") + " : de quelle lettre s'agit-il ?", options: ["G", "H", "J", "R"], correct: 2, explain: "« Jota », c'est le nom de la lettre J.", acceptLetter: true },
+            { q: "Écoute " + sayBtn("hache", "la lettre") + " : de quelle lettre s'agit-il ?", options: ["H", "X", "J", "Ñ"], correct: 0, explain: "« Hache », c'est le nom de la lettre H… qui ne se prononce pourtant jamais dans les mots !", acceptLetter: true },
+            { q: "Dans " + sayBtn("helado") + ", la lettre H :", options: ["se prononce comme en anglais", "ne se prononce pas", "se prononce « r »", "se prononce « ch »"], correct: 1, explain: "La H est toujours muette en espagnol.", acceptLetter: true },
+            { q: "Écoute " + sayBtn("uva") + " : comment se prononce le U ?", options: ["« u » comme dans « lune »", "« eu » comme dans « feu »", "« ou » comme dans « loup »", "il est muet"], correct: 2, explain: "Le U espagnol se dit toujours « ou ».", acceptLetter: true },
+            { q: "Dans " + sayBtn("vaca") + " (vache), le V se prononce presque comme :", options: ["F", "B", "W", "Z"], correct: 1, explain: "En espagnol, le V et le B ont presque le même son.", acceptLetter: true }
+          ]
+        },
+        {
+          title: "Les sons pièges",
+          html: esTools(),
+          rappels: [
+            "<strong>C</strong> devant a, o, u se dit « k » : " + sayBtn("casa") + ", " + sayBtn("cubo") + ". Devant e, i, en Espagne, on met la langue entre les dents (comme le « th » anglais) : " + sayBtn("cena") + ", " + sayBtn("cine") + ". En Amérique latine, on dit simplement « s ».",
+            "Le <strong>Z</strong> fait le même son « langue entre les dents » : " + sayBtn("zapato") + ", " + sayBtn("azul") + ".",
+            "<strong>G</strong> devant a, o, u est dur comme dans « gâteau » : " + sayBtn("gato") + ". Devant e, i, il se prononce comme la J raclée : " + sayBtn("gente") + ", " + sayBtn("girasol") + ".",
+            "<strong>GU</strong> devant e, i garde un « g » dur, et le U ne s'entend pas : " + sayBtn("guitarra") + ".",
+            "<strong>QU</strong> se dit « k », le U ne s'entend pas : " + sayBtn("queso") + ", " + sayBtn("quince") + ".",
+            "<strong>LL</strong> et <strong>Y</strong> se disent comme le « y » de « yoyo » : " + sayBtn("llama") + ", " + sayBtn("pollo") + ", " + sayBtn("playa") + ".",
+            "<strong>CH</strong> se dit « tch » : " + sayBtn("chocolate") + ".",
+            "Le <strong>R</strong> est roulé. Au début d'un mot ou quand il est doublé (<strong>RR</strong>), on le roule fort : " + sayBtn("rosa") + ", " + sayBtn("perro") + ". Entre deux voyelles, un seul petit coup de langue : " + sayBtn("pero") + ". Attention : <em>perro</em> = chien, <em>pero</em> = mais !",
+            "Le <strong>S</strong> se dit toujours « s », jamais « z » : " + sayBtn("casa") + " se dit « cassa »."
+          ],
+          quiz: [
+            { q: "Écoute " + sayBtn("cena") + " : en Espagne, la C se prononce ici…", options: ["comme un « k »", "la langue entre les dents (« th »)", "comme un « ch »", "elle est muette"], correct: 1, explain: "C devant e ou i : langue entre les dents en Espagne (« s » en Amérique latine).", acceptLetter: true },
+            { q: "Comment se prononce le LL de " + sayBtn("llama") + " ?", options: ["comme deux « l »", "comme « ch »", "comme le « y » de « yoyo »", "il ne se prononce pas"], correct: 2, explain: "LL se prononce comme un « y ».", acceptLetter: true },
+            { q: "Écoute " + sayBtn("perro") + " puis " + sayBtn("pero") + ". Quelle est la différence ?", options: ["Aucune", "Le double R est roulé plus fort", "Le double R est muet", "Le E change de son"], correct: 1, explain: "RR se roule fort : perro (chien) ≠ pero (mais).", acceptLetter: true },
+            { q: "Dans " + sayBtn("queso") + " (fromage), le U :", options: ["ne se prononce pas", "se prononce « ou »", "se prononce « u »", "se prononce « ué »"], correct: 0, explain: "Dans QU, le U est muet : on dit « késo ».", acceptLetter: true },
+            { q: "Écoute " + sayBtn("gente") + " : ici, la G sonne comme…", options: ["le « g » de « gâteau »", "le « g » de « girafe » en français", "un « k »", "la J espagnole (raclée)"], correct: 3, explain: "G devant e ou i se prononce comme la J espagnole.", acceptLetter: true },
+            { q: "Dans " + sayBtn("chocolate") + ", le CH se prononce :", options: ["« ch » comme « chat »", "« tch » comme « tchao »", "« k »", "« s »"], correct: 1, explain: "CH = « tch ».", acceptLetter: true }
+          ]
+        },
+        {
+          title: "Saluer et se présenter",
+          html: esTools(),
+          rappels: [
+            "Pour dire bonjour : " + sayBtn("¡Hola!") + " (salut), " + sayBtn("Buenos días") + " (le matin), " + sayBtn("Buenas tardes") + " (l'après-midi), " + sayBtn("Buenas noches") + " (le soir et la nuit).",
+            "Pour dire au revoir : " + sayBtn("Adiós") + " (au revoir), " + sayBtn("Hasta luego") + " (à plus tard), " + sayBtn("Hasta mañana") + " (à demain).",
+            "Pour demander le prénom : " + sayBtn("¿Cómo te llamas?") + " → " + sayBtn("Me llamo Lucas.") + " (Je m'appelle Lucas.)",
+            "Pour l'âge, on « a » ses années comme en français : " + sayBtn("¿Cuántos años tienes?") + " → " + sayBtn("Tengo once años.") + " (J'ai onze ans.)",
+            "Pour dire d'où l'on vient : " + sayBtn("¿De dónde eres?") + " → " + sayBtn("Soy de Francia.") + " Un garçon dit " + sayBtn("Soy francés") + ", une fille " + sayBtn("Soy francesa") + ".",
+            "Pour demander si ça va : " + sayBtn("¿Qué tal?") + " → " + sayBtn("Muy bien, gracias.") + " (Très bien, merci.)",
+            "À l'écrit, une question commence par <strong>¿</strong> et une exclamation par <strong>¡</strong> : on annonce le ton dès le début de la phrase."
+          ],
+          quiz: [
+            { q: "Écoute " + sayBtn("¿Cómo te llamas?") + " : ça veut dire…", options: ["Comment vas-tu ?", "Comment tu t'appelles ?", "Quel âge as-tu ?", "D'où viens-tu ?"], correct: 1, explain: "¿Cómo te llamas? = Comment tu t'appelles ?", acceptLetter: true },
+            { q: "Complète : « ___ once años. » (J'ai onze ans.)", options: ["Soy", "Me llamo", "Tengo", "Estoy"], correct: 2, explain: "Tengo = j'ai. Tengo once años.", acceptLetter: true },
+            { q: "Le soir, pour dire bonsoir, on dit :", options: ["Buenos días", "Buenas tardes", "Hasta luego", "Buenas noches"], correct: 3, explain: "Buenas noches sert le soir et la nuit.", acceptLetter: true },
+            { q: "Écoute " + sayBtn("Hasta mañana") + " : ça veut dire…", options: ["À demain", "À plus tard", "Bonne nuit", "Au revoir"], correct: 0, explain: "Mañana = demain. Hasta mañana = à demain.", acceptLetter: true },
+            { q: "Quel signe ouvre une question en espagnol ?", options: ["¡", "¿", "«", "?"], correct: 1, explain: "Le point d'interrogation à l'envers ¿ ouvre la question.", acceptLetter: true },
+            { q: "« Soy de Francia » veut dire :", options: ["Je suis en France", "J'aime la France", "Je viens de France", "Je vais en France"], correct: 2, explain: "Soy de… = je suis de… / je viens de…", acceptLetter: true }
+          ]
+        },
+        {
+          title: "Les nombres de 0 à 20",
+          html: esTools("Écouter de 0 à 20") + numGrid(),
+          rappels: [
+            "De 16 à 19, on colle « dieci » (dix et) devant l'unité : " + sayBtn("dieciséis") + " = 10 + 6.",
+            "<strong>Uno</strong> devient <strong>un</strong> devant un nom masculin et <strong>una</strong> devant un nom féminin : " + sayBtn("un perro") + ", " + sayBtn("una casa") + ".",
+            "Pour dire son âge : " + sayBtn("Tengo doce años.") + " (J'ai douze ans.)",
+            "Attention aux ressemblances : " + sayBtn("dos") + " (2) et " + sayBtn("doce") + " (12), " + sayBtn("seis") + " (6) et " + sayBtn("siete") + " (7)."
+          ],
+          quiz: [
+            { q: "Écoute " + sayBtn("siete", "le nombre") + " : quel nombre entends-tu ?", options: ["6", "7", "17", "70"], correct: 1, explain: "Siete = 7.", acceptLetter: true },
+            { q: "« Quince », c'est :", options: ["5", "14", "15", "50"], correct: 2, explain: "Quince = 15.", acceptLetter: true },
+            { q: "Comment dit-on 12 en espagnol ?", options: ["doce", "dos", "dieciséis", "veinte"], correct: 0, explain: "12 = doce (à ne pas confondre avec dos = 2).", acceptLetter: true },
+            { q: "Écoute " + sayBtn("diecinueve", "le nombre") + " : quel nombre entends-tu ?", options: ["9", "16", "90", "19"], correct: 3, explain: "Diecinueve = 10 + 9 = 19.", acceptLetter: true },
+            { q: "« Dieciocho », c'est :", options: ["8", "16", "18", "80"], correct: 2, explain: "Dieci + ocho = 10 + 8 = 18.", acceptLetter: true }
+          ]
+        }
+      ]
+    },
+    {
       id: "sciences", code: "SC", name: "Sciences", colorVar: "--c-sciences",
       tagline: "Vivant, corps, matière, techno, environnement",
       chapters: [
@@ -1450,11 +1587,13 @@
     rappelsChapters.innerHTML = s.chapters.map(ch => `
       <div class="chapter-block">
         <p class="chapter-title"><span class="chapter-dot"></span>${ch.title}</p>
-        <div class="rappels-sheet"><ul>${ch.rappels.map(r => `<li>${r}</li>`).join("")}</ul></div>
+        ${ch.html || ""}<div class="rappels-sheet"><ul>${ch.rappels.map(r => `<li>${r}</li>`).join("")}</ul></div>
       </div>
     `).join("");
 
     renderQuiz(s);
+    Speech.stop();
+    Speech.sync();
 
     coverView.hidden = true;
     cardGrid.hidden = true;
@@ -1467,6 +1606,7 @@
   }
 
   function closeDetail(pushHistory){
+    Speech.stop();
     detailView.hidden = true;
     coverView.hidden = false;
     cardGrid.hidden = false;
@@ -1606,6 +1746,130 @@
       saveState(state);
       renderGrid();
     }
+  });
+
+  /* ---------- Espagnol : audio (synthèse vocale du navigateur) ---------- */
+  function escAttr(t){ return String(t).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;"); }
+  function sayBtn(es, label){
+    const icon = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/></svg>';
+    return `<button type="button" class="say" data-say="${escAttr(es)}" aria-label="Écouter : ${escAttr(label ? label : es)}">${icon}<span lang="es">${label ? label : es}</span></button>`;
+  }
+  function esTools(allLabel){
+    return `<div class="es-tools">` +
+      (allLabel ? `<button type="button" class="btn say-all">${allLabel}</button>` : "") +
+      `<button type="button" class="btn secondary speed-toggle" aria-pressed="false">Voix lente : non</button></div>`;
+  }
+  function abcGrid(){
+    const L = [
+      ["A","a","árbol","arbre"],["B","be","barco","bateau"],["C","ce","casa","maison"],["D","de","dedo","doigt"],
+      ["E","e","elefante","éléphant"],["F","efe","flor","fleur"],["G","ge","gato","chat"],["H","hache","helado","glace"],
+      ["I","i","isla","île"],["J","jota","jirafa","girafe"],["K","ka","koala","koala"],["L","ele","luna","lune"],
+      ["M","eme","mano","main"],["N","ene","nariz","nez"],["Ñ","eñe","ñu","gnou"],["O","o","oso","ours"],
+      ["P","pe","perro","chien"],["Q","cu","queso","fromage"],["R","erre","ratón","souris"],["S","ese","sol","soleil"],
+      ["T","te","tomate","tomate"],["U","u","uva","raisin"],["V","uve","vaca","vache"],["W","uve doble","wifi","wifi"],
+      ["X","equis","xilófono","xylophone"],["Y","ye","yogur","yaourt"],["Z","zeta","zapato","chaussure"]
+    ];
+    const tiles = L.map(([up,name,word,fr]) =>
+      `<button type="button" class="abc-tile${up === "Ñ" ? " special" : ""}" data-say="${escAttr(name + ". " + word)}" aria-label="Lettre ${up}, ${name}, ${word}">` +
+      `<span class="abc-letter" lang="es">${up}${up.toLowerCase()}</span><span class="abc-name" lang="es">${name}</span>` +
+      `<span class="abc-word" lang="es">${word}</span><span class="abc-fr">${fr}</span></button>`).join("");
+    return `<div class="abc-grid">${tiles}</div>`;
+  }
+  function numGrid(){
+    const N = ["cero","uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve","diez","once","doce","trece","catorce","quince","dieciséis","diecisiete","dieciocho","diecinueve","veinte"];
+    return `<div class="abc-grid num-grid">${N.map((w,i) =>
+      `<button type="button" class="abc-tile" data-say="${escAttr(w)}" aria-label="${i}, ${w}"><span class="abc-letter">${i}</span><span class="abc-word" lang="es">${w}</span></button>`).join("")}</div>`;
+  }
+
+  const Speech = (function(){
+    const synth = ("speechSynthesis" in window) ? window.speechSynthesis : null;
+    let voice = null, slow = false, runId = 0, activeEls = [];
+    function pickVoice(){
+      if(!synth) return;
+      const vs = synth.getVoices() || [];
+      voice = vs.find(v => /^es[-_]ES/i.test(v.lang)) || vs.find(v => /^es/i.test(v.lang)) || null;
+    }
+    if(synth){
+      pickVoice();
+      if(synth.addEventListener) synth.addEventListener("voiceschanged", pickVoice);
+      else synth.onvoiceschanged = pickVoice;
+    }
+    function clearActive(){
+      activeEls.forEach(el => el.classList.remove("is-speaking"));
+      activeEls = [];
+      document.querySelectorAll(".say-all.is-playing").forEach(b => {
+        b.classList.remove("is-playing");
+        if(b.dataset.label) b.textContent = b.dataset.label;
+      });
+    }
+    function utter(text){
+      const u = new SpeechSynthesisUtterance(text);
+      if(voice) u.voice = voice;
+      u.lang = voice ? voice.lang : "es-ES";
+      u.rate = slow ? 0.6 : 0.9;
+      return u;
+    }
+    function unavailable(){
+      alert("La lecture audio n'est pas disponible sur ce navigateur. Essaie avec Safari ou Chrome à jour.");
+    }
+    function stop(){
+      runId++;
+      if(synth) synth.cancel();
+      clearActive();
+    }
+    function say(text, el){
+      if(!synth){ unavailable(); return; }
+      stop();
+      const my = runId;
+      const u = utter(text);
+      if(el){ el.classList.add("is-speaking"); activeEls.push(el); }
+      u.onend = u.onerror = () => { if(my === runId) clearActive(); };
+      synth.speak(u);
+    }
+    function playAll(btn){
+      if(!synth){ unavailable(); return; }
+      if(btn.classList.contains("is-playing")){ stop(); return; }
+      stop();
+      const block = btn.closest(".chapter-block");
+      const tiles = block ? Array.from(block.querySelectorAll(".abc-tile")) : [];
+      if(!tiles.length) return;
+      const my = runId;
+      btn.dataset.label = btn.textContent;
+      btn.classList.add("is-playing");
+      btn.textContent = "Arrêter";
+      let i = 0;
+      const next = () => {
+        if(my !== runId) return;
+        activeEls.forEach(el => el.classList.remove("is-speaking"));
+        activeEls = [];
+        if(i >= tiles.length){ clearActive(); return; }
+        const el = tiles[i++];
+        el.classList.add("is-speaking"); activeEls.push(el);
+        el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        const u = utter(el.dataset.say);
+        u.onend = u.onerror = () => setTimeout(next, 280);
+        synth.speak(u);
+      };
+      next();
+    }
+    function toggleSlow(){
+      slow = !slow;
+      document.querySelectorAll(".speed-toggle").forEach(b => {
+        b.textContent = "Voix lente : " + (slow ? "oui" : "non");
+        b.setAttribute("aria-pressed", slow ? "true" : "false");
+      });
+    }
+    function sync(){ document.querySelectorAll(".speed-toggle").forEach(b => { b.textContent = "Voix lente : " + (slow ? "oui" : "non"); b.setAttribute("aria-pressed", slow ? "true" : "false"); }); }
+    return { say, playAll, stop, toggleSlow, sync };
+  })();
+
+  document.addEventListener("click", (e) => {
+    const all = e.target.closest(".say-all");
+    if(all){ e.preventDefault(); Speech.playAll(all); return; }
+    const sp = e.target.closest(".speed-toggle");
+    if(sp){ e.preventDefault(); Speech.toggleSlow(); return; }
+    const s = e.target.closest("[data-say]");
+    if(s){ e.preventDefault(); Speech.say(s.dataset.say, s); }
   });
 
   renderHero();
