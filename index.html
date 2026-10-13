@@ -1966,6 +1966,7 @@
     }
     if(synth){
       pickVoice();
+      ["touchstart", "pointerdown"].forEach(ev => document.addEventListener(ev, pickVoice, { once: true, passive: true }));
       if(synth.addEventListener) synth.addEventListener("voiceschanged", pickVoice);
       else synth.onvoiceschanged = pickVoice;
     }
@@ -1978,14 +1979,23 @@
       });
     }
     const warned = {};
-    function missingVoice(en){
-      const key = en ? "en" : "es";
+    function missingVoice(en, noList){
+      const key = noList ? "list" : (en ? "en" : "es");
       if(warned[key]) return;
       warned[key] = true;
       const langName = en ? "anglaise" : "espagnole";
       const bar = document.createElement("div");
       bar.className = "voice-warning";
       bar.setAttribute("role", "status");
+      if(noList){
+        bar.innerHTML = `<p><strong>Ici, le téléphone lit avec sa voix française.</strong> Ça arrive quand le site est ouvert depuis une application (Claude, WhatsApp, Messages…) : elle ne laisse pas choisir la voix ${langName}.</p>` +
+          `<p>Pour avoir le bon accent, ouvre le site directement dans <strong>Safari</strong> ou <strong>Chrome</strong> :</p>` +
+          `<p><a class="btn" href="https://rmili-abdelalim.github.io/classeur-sixieme/" target="_blank" rel="noopener">Ouvrir dans le navigateur</a></p>` +
+          `<p>Sur iPhone, vérifie aussi que le mode silencieux est coupé.</p><button type="button" class="btn secondary voice-warning-close">J'ai compris</button>`;
+        document.body.appendChild(bar);
+        bar.querySelector(".voice-warning-close").addEventListener("click", () => bar.remove());
+        return;
+      }
       bar.innerHTML = `<p><strong>Aucune voix ${langName} n'est installée sur cet appareil</strong>, alors c'est la voix française qui lit. Pour avoir le bon accent, installe une voix ${langName} :</p>` +
         `<ul><li><strong>iPhone / iPad</strong> : Réglages › Accessibilité › Contenu énoncé › Voix › ${en ? "Anglais" : "Espagnol"}.</li>` +
         `<li><strong>Mac</strong> : Réglages Système › Accessibilité › Contenu énoncé › Voix du système › Gérer les voix.</li>` +
@@ -2000,7 +2010,7 @@
       const en = lang === "en";
       const v = en ? voiceEn : voice;
       if(v) u.voice = v;
-      else if((synth.getVoices() || []).length) missingVoice(en);
+      else missingVoice(en, !(synth.getVoices() || []).length);
       u.lang = v ? v.lang : (en ? "en-GB" : "es-ES");
       u.rate = slow ? 0.6 : 0.9;
       return u;
