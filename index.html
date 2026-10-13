@@ -454,6 +454,13 @@
   .abc-tile.special{ border: 1.5px dashed var(--current, var(--accent)); }
   .abc-letter{ font-family: "Fredoka", system-ui, sans-serif; font-weight: 700; font-size: 1.9rem; line-height: 1; color: var(--current, var(--accent)); }
   .abc-name{ font-style: italic; font-size: 0.84rem; color: var(--ink-soft); }
+  .voice-warning{ position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 50; max-width: 560px; margin: 0 auto;
+    background: var(--paper-raised); border: 1.5px solid var(--current, var(--accent)); border-radius: var(--radius-m);
+    box-shadow: var(--shadow); padding: 0.9rem 1rem; font-size: 0.88rem; line-height: 1.45; }
+  .voice-warning p{ margin: 0 0 0.5rem; }
+  .voice-warning ul{ margin: 0 0 0.5rem; padding-left: 1.1rem; }
+  .en-grid{ grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+  .en-grid .abc-name{ font-style: normal; font-weight: 600; font-size: 0.95rem; color: var(--ink); }
   .abc-word{ font-size: 0.92rem; font-weight: 600; }
   .abc-fr{ font-size: 0.72rem; color: var(--ink-faint); line-height: 1.2; }
   .abc-tile.is-speaking{ border-color: var(--current, var(--accent)); box-shadow: inset 0 0 0 2px var(--current, var(--accent)); }
@@ -1020,96 +1027,230 @@
     },
     {
       id: "anglais", code: "AN", name: "Anglais", colorVar: "--c-anglais",
-      tagline: "Vocabulaire, conjugaison, grammaire, relations",
+      tagline: "Le programme du manuel, File par File — avec le son",
       chapters: [
         {
-          title: "Se présenter",
+          title: "Prononciation 1 · L'alphabet anglais",
+          html: enTools("Écouter tout l'alphabet") + '<p class="es-note">Touche une lettre : tu entends son nom en anglais puis un mot qui commence par elle. Les cases en pointillés sont les lettres qui se disent très différemment du français.</p>' + enAbcGrid(),
           rappels: [
-            "Se présenter : <em>What's your name? / My name is... / How old are you? / I am ... years old.</em>",
-            "Pour dire d'où l'on vient : <em>Where are you from? / I am from France.</em>",
-            "Une question commence souvent par un mot interrogatif : What, Where, Who, How.",
-            "Pour dire son âge : I am + nombre + years old (I am eleven years old)."
+            "Les pièges : le <strong>A</strong> se dit « eï » " + enBtn("the letter A", "A") + ", le <strong>E</strong> se dit « i » " + enBtn("the letter E", "E") + ", le <strong>I</strong> se dit « aï » " + enBtn("the letter I", "I") + ".",
+            "Le <strong>G</strong> se dit « dji » " + enBtn("the letter G", "G") + " et le <strong>J</strong> « djeï » " + enBtn("the letter J", "J") + " : c'est l'inverse du français !",
+            "Le <strong>R</strong> se dit « ar » " + enBtn("the letter R", "R") + ", le <strong>Y</strong> « waï » " + enBtn("the letter Y", "Y") + ", le <strong>H</strong> « eïtch » " + enBtn("the letter H", "H") + ", le <strong>W</strong> « double-iou » " + enBtn("the letter W", "W") + ".",
+            "Le <strong>Z</strong> se dit « zèd » en Angleterre " + enBtn("the letter Z", "Z") + " (« zi » aux États-Unis).",
+            "Pour épeler son prénom : " + enBtn("How do you spell your name?") + " → " + enBtn("T, O, M. Tom.", "T – O – M"),
+            "Astuce : le bouton « Voix lente » ralentit la voix pour bien entendre chaque son, puis répète à voix haute."
           ],
           quiz: [
-            { q: "Comment traduire « Comment tu t'appelles ? » ?", options: ["How old are you?", "What's your name?", "Where are you?", "How are you?"], correct: 1, explain: "« What's your name? » = « Comment tu t'appelles ? »." },
-            { q: "Complète : « I ___ eleven years old. »", options: ["am", "is", "are", "have"], correct: 0, explain: "Avec « I », on utilise toujours « am »." },
-            { q: "« Where are you from? » veut dire :", options: ["Quel âge as-tu ?", "D'où viens-tu ?", "Comment vas-tu ?", "Où habites-tu ?"], correct: 1, explain: "« Where are you from? » demande l'origine de la personne." },
-            { q: "Comment demande-t-on l'âge de quelqu'un ?", options: ["What's your name?", "How old are you?", "Where are you from?", "How are you?"], correct: 1, explain: "« How old are you? » sert à demander l'âge." }
+            { q: "Écoute " + enBtn("the letter E", "la lettre") + " : de quelle lettre s'agit-il ?", options: ["I", "E", "A", "Y"], correct: 1, explain: "En anglais, la lettre E se dit « i ».", acceptLetter: true },
+            { q: "Écoute " + enBtn("the letter I", "la lettre") + " : de quelle lettre s'agit-il ?", options: ["E", "A", "I", "Y"], correct: 2, explain: "La lettre I se dit « aï ».", acceptLetter: true },
+            { q: "Écoute " + enBtn("the letter G", "la lettre") + " : de quelle lettre s'agit-il ?", options: ["J", "G", "D", "Z"], correct: 1, explain: "G se dit « dji » ; J se dit « djeï ».", acceptLetter: true },
+            { q: "Écoute " + enBtn("the letter Y", "la lettre") + " : de quelle lettre s'agit-il ?", options: ["W", "I", "Y", "U"], correct: 2, explain: "Y se dit « waï ».", acceptLetter: true },
+            { q: "Écoute ce prénom épelé : " + enBtn("L, U, C, Y.", "épellation") + " Quel est ce prénom ?", options: ["Lucy", "Lily", "Lucas", "Leah"], correct: 0, explain: "L – U – C – Y : Lucy.", acceptLetter: true }
           ]
         },
         {
-          title: "Vocabulaire du quotidien",
+          title: "Prononciation 2 · Les sons pièges",
+          html: enTools("Écouter les paires") + '<p class="es-note">Écoute bien chaque paire : un seul son change… et le sens aussi !</p>' + enGrid([["ship","bateau"],["sheep","mouton"],["live","vivre"],["leave","partir"],["think","penser"],["sink","évier"],["hat","chapeau"],["at","à"],["three","trois"],["tree","arbre"],["full","plein"],["fool","idiot"]]),
           rappels: [
-            "Les nombres de 1 à 20, les jours de la semaine (Monday, Tuesday...) et les mois de l'année.",
-            "Les couleurs de base : red, blue, yellow, green, black, white.",
-            "Le vocabulaire de la classe et de la maison s'apprend surtout par la pratique régulière.",
-            "Les saisons : spring (printemps), summer (été), autumn/fall (automne), winter (hiver)."
+            "Le <strong>TH</strong> : on met le bout de la langue <strong>entre les dents</strong>. Soufflé : " + enBtn("think") + ", " + enBtn("three") + ", " + enBtn("thank you") + ". Vibré : " + enBtn("this") + ", " + enBtn("mother") + ", " + enBtn("the") + ". Ne dis pas « zis » ni « sank you » !",
+            "Le <strong>H</strong> se prononce : on souffle comme sur une vitre pleine de buée. " + enBtn("hello") + ", " + enBtn("happy") + ", " + enBtn("house") + ". Attention : " + enBtn("hat") + " (chapeau) ≠ " + enBtn("at") + " (à).",
+            "<strong>Voyelle courte ou longue</strong> : " + enBtn("ship") + " (i court) ≠ " + enBtn("sheep") + " (i long, « iii »). " + enBtn("live") + " ≠ " + enBtn("leave") + ".",
+            "Des <strong>lettres muettes</strong> : " + enBtn("knife") + " (k muet), " + enBtn("write") + " (w muet), " + enBtn("listen") + " (t muet), " + enBtn("Wednesday") + " (se dit « wènzdeï »), " + enBtn("island") + " (s muet).",
+            "Le <strong>-ed</strong> du prétérit a 3 sons : « t » " + enBtn("walked") + ", " + enBtn("watched") + " — « d » " + enBtn("played") + ", " + enBtn("rescued") + " — « id » seulement après t ou d : " + enBtn("wanted") + ", " + enBtn("needed") + ".",
+            "Le <strong>-s</strong> final se prononce toujours : " + enBtn("cats") + " (s), " + enBtn("dogs") + " (z), " + enBtn("watches") + " (iz).",
+            "L'<strong>accent tonique</strong> : une syllabe est plus forte que les autres. " + enBtn("teacher", "TEA-cher") + ", " + enBtn("computer", "com-PU-ter") + ", " + enBtn("basketball", "BAS-ket-ball") + ", " + enBtn("eleven", "e-LEV-en") + ".",
+            "Le <strong>R</strong> anglais n'est ni roulé ni raclé : la langue recule sans toucher le palais. " + enBtn("red") + ", " + enBtn("rabbit") + ", " + enBtn("right") + "."
           ],
           quiz: [
-            { q: "Quel jour vient après Monday ?", options: ["Sunday", "Wednesday", "Tuesday", "Friday"], correct: 2, explain: "L'ordre est Monday, puis Tuesday." },
-            { q: "Comment dit-on « rouge » en anglais ?", options: ["blue", "yellow", "red", "green"], correct: 2, explain: "« Red » signifie « rouge »." },
-            { q: "Comment dit-on « ma sœur » en anglais ?", options: ["my brother", "my sister", "my mother", "my father"], correct: 1, explain: "« My sister » signifie « ma sœur »." },
-            { q: "Quelle saison correspond à « winter » ?", options: ["Le printemps", "L'été", "L'automne", "L'hiver"], correct: 3, explain: "« Winter » signifie « l'hiver »." }
+            { q: "Écoute " + enBtn("sheep", "le mot") + " : quel mot entends-tu ?", options: ["ship", "sheep", "shop", "shape"], correct: 1, explain: "Sheep : le « i » est long (mouton). Ship : il est court (bateau).", acceptLetter: true, sayOpts: true },
+            { q: "Dans « knife », quelle lettre ne se prononce pas ?", options: ["K", "N", "I", "F"], correct: 0, explain: "Le K est muet devant N : knife, know, knee.", acceptLetter: true },
+            { q: "Écoute " + enBtn("walked") + " : la fin se prononce…", options: ["« t »", "« d »", "« id »", "elle est muette"], correct: 0, explain: "Après k, p, s, ch, sh : -ed se dit « t ».", acceptLetter: true },
+            { q: "Écoute " + enBtn("wanted") + " : la fin se prononce…", options: ["« t »", "« d »", "« id »", "elle est muette"], correct: 2, explain: "Après t ou d, -ed se dit « id ».", acceptLetter: true },
+            { q: "Pour dire « think », où mets-tu ta langue ?", options: ["Contre le palais", "Entre les dents", "Au fond de la gorge", "Derrière les lèvres"], correct: 1, explain: "TH : bout de la langue entre les dents.", acceptLetter: true },
+            { q: "Écoute " + enBtn("hat", "le mot") + " : quel mot entends-tu ?", options: ["at", "hat", "hot", "heat"], correct: 1, explain: "On entend le souffle du H : hat (chapeau).", acceptLetter: true, sayOpts: true }
           ]
         },
         {
-          title: "La famille et les relations",
+          title: "Let's go! · Se présenter et la classe",
+          html: enTools("Écouter les consignes") + enGrid([["Stand up","Lève-toi"],["Sit down","Assieds-toi"],["Listen","Écoute"],["Repeat","Répète"],["Open your book","Ouvre ton livre"],["Close your book","Ferme ton livre"],["Work in pairs","Travaillez à deux"],["Raise your hand","Lève la main"]]),
           rappels: [
-            "Les membres proches de la famille : mother, father, sister, brother, parents, children.",
-            "La famille élargie : grandmother, grandfather, aunt, uncle, cousin.",
-            "Pour parler d'un ami : a friend ; d'un meilleur ami : a best friend.",
-            "Pour présenter sa famille : This is my mother. / I have two brothers and one sister."
+            "Se présenter : " + enBtn("Hello! My name is Tom.") + " " + enBtn("I'm eleven years old.") + " " + enBtn("I'm from France."),
+            "Demander : " + enBtn("What's your name?") + " " + enBtn("How old are you?") + " " + enBtn("Where are you from?"),
+            "Présenter quelqu'un ou quelque chose : " + enBtn("This is my dragon!") + " (Voici mon dragon !)",
+            "Être poli : " + enBtn("Please") + " (s'il te plaît), " + enBtn("Thank you") + " (merci), " + enBtn("You're welcome") + " (de rien), " + enBtn("Sorry") + " (pardon).",
+            "Demander la permission : " + enBtn("Can I go to the toilet, please?")
           ],
           quiz: [
-            { q: "Comment dit-on « mon grand-père » en anglais ?", options: ["my grandmother", "my grandfather", "my uncle", "my cousin"], correct: 1, explain: "« My grandfather » signifie « mon grand-père »." },
-            { q: "Comment dit-on « ma tante » en anglais ?", options: ["my uncle", "my aunt", "my cousin", "my niece"], correct: 1, explain: "« My aunt » signifie « ma tante »." },
-            { q: "« I have two brothers and one sister » veut dire :", options: ["J'ai deux frères et une sœur", "J'ai deux sœurs et un frère", "Je n'ai pas de frère", "J'ai deux cousins"], correct: 0, explain: "« Brothers » = frères, « sister » = sœur." },
-            { q: "Comment dit-on « mon meilleur ami » en anglais ?", options: ["my friend", "my best friend", "my brother", "my family"], correct: 1, explain: "« My best friend » signifie « mon meilleur ami »." }
+            { q: "Écoute " + enBtn("How old are you?") + " : ça veut dire…", options: ["Comment tu t'appelles ?", "Quel âge as-tu ?", "D'où viens-tu ?", "Comment vas-tu ?"], correct: 1, explain: "How old are you? = Quel âge as-tu ?", acceptLetter: true },
+            { q: "Complète : « I ___ eleven years old. »", options: ["am", "is", "are", "have"], correct: 0, explain: "Avec I, le verbe be devient am. Et en anglais, on « est » son âge !", acceptLetter: true, sayOpts: true },
+            { q: "« This is my dragon » veut dire :", options: ["C'est mon dragon / Voici mon dragon", "J'ai un dragon", "Où est mon dragon ?", "J'aime mon dragon"], correct: 0, explain: "This is… sert à présenter : voici… / c'est…", acceptLetter: true },
+            { q: "Écoute " + enBtn("Raise your hand") + " : que dois-tu faire ?", options: ["T'asseoir", "Lever la main", "Ouvrir ton livre", "Répéter"], correct: 1, explain: "Raise your hand = lève la main.", acceptLetter: true }
           ]
         },
         {
-          title: "Grammaire de base",
+          title: "File 1 · Welcome to the manor! — be et have",
+          html: enTools("Écouter la famille") + enGrid([["mother","mère"],["father","père"],["sister","sœur"],["brother","frère"],["grandmother","grand-mère"],["grandfather","grand-père"],["aunt","tante"],["uncle","oncle"],["cousin","cousin(e)"],["son","fils"],["daughter","fille"],["parents","parents"]]),
           rappels: [
-            "Le verbe <strong>to be</strong> : I am, you are, he/she/it is, we are, they are.",
-            "Le verbe <strong>to have</strong> (avoir) : I have, you have, he/she has, we have, they have.",
-            "Pour former le pluriel, on ajoute souvent -s (a cat → two cats).",
-            "Pour dire qu'on possède quelque chose, on utilise to have : I have a dog. / She has a cat."
+            "Le verbe <strong>be</strong> (être) : " + enBtn("I am") + ", " + enBtn("you are") + ", " + enBtn("he is, she is, it is") + ", " + enBtn("we are") + ", " + enBtn("they are") + ". À l'oral on contracte : " + enBtn("I'm") + ", " + enBtn("you're") + ", " + enBtn("he's") + ", " + enBtn("she's") + ", " + enBtn("we're") + ", " + enBtn("they're") + ".",
+            "Le verbe <strong>have</strong> (avoir) : " + enBtn("I have") + ", " + enBtn("you have") + ", <strong>" + enBtn("he has, she has, it has") + "</strong>, " + enBtn("we have") + ", " + enBtn("they have") + ". " + enBtn("She has a big house."),
+            "On utilise <strong>be</strong> pour décrire : " + enBtn("He is tall and strange.") + " et <strong>have</strong> pour ce qu'on possède ou l'apparence : " + enBtn("She has long black hair."),
+            "Négation : " + enBtn("I'm not scared.") + " / " + enBtn("He isn't happy.") + " — Question : " + enBtn("Is she your sister?"),
+            "Le génitif <strong>'s</strong> indique à qui appartient quelque chose : " + enBtn("Tom's brother") + " = le frère de Tom.",
+            "Présenter sa famille : " + enBtn("This is my mother. Her name is Anna.") + " — " + enBtn("his") + " = son/sa (à lui), " + enBtn("her") + " = son/sa (à elle). Le H se souffle !"
           ],
           quiz: [
-            { q: "Complète : « She ___ a cat. »", options: ["have", "has", "is", "are"], correct: 1, explain: "Avec « he/she/it », le verbe to have devient « has »." },
-            { q: "Quel est le pluriel de « a book » ?", options: ["a books", "books", "book's", "the book"], correct: 1, explain: "On ajoute -s : books." },
-            { q: "Complète : « We ___ happy. »", options: ["am", "is", "are", "has"], correct: 2, explain: "Avec « we », le verbe to be devient « are »." },
-            { q: "Complète : « They ___ two dogs. »", options: ["has", "have", "is", "am"], correct: 1, explain: "Avec « they », le verbe to have devient « have »." }
+            { q: "Complète : « She ___ a cat. »", options: ["have", "has", "is", "are"], correct: 1, explain: "Avec he / she / it, have devient has.", acceptLetter: true, sayOpts: true },
+            { q: "Complète : « We ___ cousins. »", options: ["am", "is", "are", "has"], correct: 2, explain: "Avec we, be devient are.", acceptLetter: true, sayOpts: true },
+            { q: "Écoute " + enBtn("my aunt") + " : qui est-ce ?", options: ["Mon oncle", "Ma tante", "Ma grand-mère", "Ma cousine"], correct: 1, explain: "Aunt = tante, uncle = oncle.", acceptLetter: true },
+            { q: "« Wednesday's father » veut dire :", options: ["Le père de Wednesday", "Le père est mercredi", "Mercredi, mon père", "Les pères du mercredi"], correct: 0, explain: "Le 's montre l'appartenance : le père de Wednesday.", acceptLetter: true },
+            { q: "On parle d'une fille : « ___ name is Lucy. »", options: ["His", "Her", "Its", "Your"], correct: 1, explain: "Pour une fille : her. Pour un garçon : his.", acceptLetter: true, sayOpts: true }
           ]
         },
         {
-          title: "Conjugaison : le présent simple",
+          title: "File 2 · A day in Year 7 — le présent simple",
+          html: enTools(),
           rappels: [
-            "Au présent simple, le verbe ne change pas selon la personne, sauf à la 3<sup>e</sup> personne du singulier (he/she/it) où l'on ajoute -s : I play, she plays.",
-            "Pour poser une question au présent simple, on utilise do ou does + sujet + verbe à l'infinitif : Do you like pizza? / Does he play football?",
-            "Pour la négation, on utilise don't ou doesn't + verbe à l'infinitif : I don't like fish. / She doesn't like fish.",
-            "Quelques verbes irréguliers courants à la 3e personne : go → goes, have → has, do → does."
+            "Le présent simple sert à parler des <strong>habitudes</strong> et des choses vraies : " + enBtn("I go to school by bus."),
+            "Le verbe ne change pas, sauf avec <strong>he / she / it</strong> : on ajoute <strong>-s</strong>. " + enBtn("I play") + " → " + enBtn("she plays") + ". Attention : " + enBtn("go, goes") + ", " + enBtn("do, does") + ", " + enBtn("have, has") + ", " + enBtn("watch, watches") + ".",
+            "Négation : <strong>don't / doesn't + verbe</strong> (sans -s !) : " + enBtn("I don't like Maths.") + " " + enBtn("He doesn't wear a uniform."),
+            "Question : <strong>Do / Does + sujet + verbe</strong> : " + enBtn("Do you like school?") + " → " + enBtn("Yes, I do.") + " / " + enBtn("No, I don't."),
+            "Avec un mot interrogatif : " + enBtn("What time do you get up?") + " " + enBtn("Where does she live?"),
+            "Le collège : " + enBtn("Year 7") + " = la 6e en Angleterre, " + enBtn("a school uniform") + ", " + enBtn("a timetable") + " (emploi du temps), " + enBtn("a school club") + "."
           ],
           quiz: [
-            { q: "Complète : « She ___ football every Sunday. »", options: ["play", "plays", "playing", "played"], correct: 1, explain: "À la 3e personne du singulier, on ajoute -s : she plays." },
-            { q: "Comment poser la question « Aimes-tu le chocolat ? » ?", options: ["You like chocolate?", "Do you like chocolate?", "Does you like chocolate?", "Are you like chocolate?"], correct: 1, explain: "Avec « you », la question se forme avec « Do » : Do you like...?" },
-            { q: "Complète : « He ___ like vegetables. »", options: ["don't", "doesn't", "not", "no"], correct: 1, explain: "À la 3e personne du singulier, la négation est « doesn't »." },
-            { q: "Quelle est la forme correcte de « go » avec « she » ?", options: ["go", "goes", "going", "gone"], correct: 1, explain: "« Go » devient « goes » à la 3e personne du singulier." }
+            { q: "Complète : « She ___ football every Sunday. »", options: ["play", "plays", "playing", "is play"], correct: 1, explain: "Avec she, on ajoute -s : she plays.", acceptLetter: true, sayOpts: true },
+            { q: "Complète : « He ___ like vegetables. »", options: ["don't", "doesn't", "not", "isn't"], correct: 1, explain: "Avec he / she / it : doesn't.", acceptLetter: true, sayOpts: true },
+            { q: "Quelle phrase est correcte ?", options: ["She doesn't plays tennis.", "She don't play tennis.", "She doesn't play tennis.", "She not play tennis."], correct: 2, explain: "Après doesn't, le verbe ne prend pas de -s : le -s est déjà dans does.", acceptLetter: true, sayOpts: true },
+            { q: "Comment demander « Est-ce que tu portes un uniforme ? »", options: ["Are you wear a uniform?", "Do you wear a uniform?", "Does you wear a uniform?", "You wear a uniform?"], correct: 1, explain: "Do + you + verbe.", acceptLetter: true, sayOpts: true },
+            { q: "Avec she, le verbe go devient :", options: ["gos", "goes", "going", "go"], correct: 1, explain: "Go → goes (comme do → does).", acceptLetter: true, sayOpts: true }
           ]
         },
         {
-          title: "Comprendre des consignes",
+          title: "File 3 · Merry Grinchmas! — articles et comparatif",
+          html: enTools(),
           rappels: [
-            "Consignes de classe : Stand up, Sit down, Open your book, Listen, Repeat.",
-            "Vocabulaire de la classe : a pen, a book, a table, a teacher, a rubber (une gomme).",
-            "« Please » (s'il te plaît) et « Thank you » (merci) sont essentiels pour être poli.",
-            "Pour demander la permission poliment : Can I go to the toilet, please?"
+            "<strong>a</strong> devant un son consonne : " + enBtn("a present") + ", " + enBtn("a tree") + ". <strong>an</strong> devant un son voyelle : " + enBtn("an apple") + ", " + enBtn("an elf") + ".",
+            "<strong>the</strong> désigne quelque chose de précis, connu : " + enBtn("the Grinch") + ", " + enBtn("the presents under the tree") + ". Devant une voyelle, the se dit « thi » : " + enBtn("the apple") + ".",
+            "<strong>Pas d'article (Ø)</strong> quand on parle en général : " + enBtn("I love Christmas.") + " " + enBtn("Children like presents.") + " (en français on dit « les enfants », pas en anglais !)",
+            "Comparatif de supériorité, mot court : <strong>adjectif + -er + than</strong> : " + enBtn("The Grinch is meaner than Santa.") + " " + enBtn("big, bigger") + ", " + enBtn("happy, happier") + ".",
+            "Mot long : <strong>more + adjectif + than</strong> : " + enBtn("Santa is more generous than the Grinch."),
+            "Irréguliers : " + enBtn("good, better") + ", " + enBtn("bad, worse") + "."
           ],
           quiz: [
-            { q: "« Sit down, please » veut dire :", options: ["Lève-toi, s'il te plaît", "Assieds-toi, s'il te plaît", "Ferme la porte, s'il te plaît", "Ouvre ton livre, s'il te plaît"], correct: 1, explain: "« Sit down » signifie « assieds-toi »." },
-            { q: "Comment dit-on « un livre » en anglais ?", options: ["a pen", "a book", "a table", "a chair"], correct: 1, explain: "« A book » signifie « un livre »." },
-            { q: "Comment répond-on poliment à « Thank you » ?", options: ["Sorry", "You're welcome", "Goodbye", "Please"], correct: 1, explain: "« You're welcome » signifie « de rien »." },
-            { q: "« Can I open the window, please? » veut dire :", options: ["Je vais ouvrir la fenêtre", "Puis-je ouvrir la fenêtre, s'il te plaît ?", "Ferme la fenêtre, s'il te plaît", "La fenêtre est ouverte"], correct: 1, explain: "« Can I...? » sert à demander une permission poliment." }
+            { q: "Complète : « ___ orange »", options: ["a", "an", "the a", "Ø"], correct: 1, explain: "Orange commence par un son voyelle : an orange.", acceptLetter: true },
+            { q: "Comment traduire « J'aime les chats » (en général) ?", options: ["I like the cats.", "I like cats.", "I like a cats.", "I like an cats."], correct: 1, explain: "En général, pas d'article : I like cats.", acceptLetter: true, sayOpts: true },
+            { q: "Complète : « A dog is ___ than a mouse. »", options: ["big", "biger", "bigger", "more big"], correct: 2, explain: "Big → bigger (on double le g) + than.", acceptLetter: true },
+            { q: "Complète : « This film is ___ than the book. »", options: ["interestinger", "more interesting", "most interesting", "interesting"], correct: 1, explain: "Adjectif long : more interesting than.", acceptLetter: true },
+            { q: "Le comparatif de good est :", options: ["gooder", "more good", "better", "best"], correct: 2, explain: "Good → better (irrégulier).", acceptLetter: true, sayOpts: true }
+          ]
+        },
+        {
+          title: "File 4 · Dear diary — goûts, routine et fréquence",
+          html: enTools("Écouter les adverbes") + enGrid([["always","toujours"],["usually","d'habitude"],["often","souvent"],["sometimes","parfois"],["rarely","rarement"],["never","jamais"]]),
+          rappels: [
+            "Exprimer ses goûts : <strong>love / like / enjoy / don't like / hate + V-ing</strong> : " + enBtn("I love reading.") + " " + enBtn("She hates getting up early.") + " " + enBtn("I enjoy playing video games."),
+            "Du plus au moins : " + enBtn("I love it") + " › " + enBtn("I like it") + " › " + enBtn("I don't mind") + " (ça m'est égal) › " + enBtn("I don't like it") + " › " + enBtn("I hate it") + ".",
+            "La routine : " + enBtn("I wake up at seven.") + " " + enBtn("I have breakfast.") + " " + enBtn("I brush my teeth.") + " " + enBtn("I go to bed at nine."),
+            "Les adverbes de fréquence se placent <strong>avant le verbe</strong> : " + enBtn("I always have breakfast.") + " mais <strong>après be</strong> : " + enBtn("He is never late."),
+            "Demander la fréquence : " + enBtn("How often do you play football?") + " → " + enBtn("Twice a week.") + " (" + enBtn("once") + " = une fois, " + enBtn("twice") + " = deux fois)."
+          ],
+          quiz: [
+            { q: "Complète : « I love ___ books. »", options: ["read", "reads", "reading", "to reading"], correct: 2, explain: "Après love / like / hate / enjoy → verbe + -ing.", acceptLetter: true },
+            { q: "Écoute " + enBtn("sometimes") + " : ça veut dire…", options: ["toujours", "jamais", "parfois", "souvent"], correct: 2, explain: "Sometimes = parfois.", acceptLetter: true },
+            { q: "Quelle phrase est bien construite ?", options: ["I go always to school by bike.", "I always go to school by bike.", "Always I go to school by bike.", "I go to school always by bike."], correct: 1, explain: "L'adverbe se place avant le verbe : I always go.", acceptLetter: true, sayOpts: true },
+            { q: "Complète : « She is ___ late. » (jamais)", options: ["never", "always", "often", "ever"], correct: 0, explain: "Never = jamais, placé après be.", acceptLetter: true, sayOpts: true },
+            { q: "« How often…? » sert à demander :", options: ["l'heure", "le prix", "la fréquence", "le lieu"], correct: 2, explain: "How often = à quelle fréquence / combien de fois.", acceptLetter: true }
+          ]
+        },
+        {
+          title: "File 5 · Magical London — can, l'impératif et les directions",
+          html: enTools("Écouter les directions") + enGrid([["Turn left","Tourne à gauche"],["Turn right","Tourne à droite"],["Go straight on","Va tout droit"],["Cross the street","Traverse la rue"],["next to","à côté de"],["opposite","en face de"],["between","entre"],["behind","derrière"]]),
+          rappels: [
+            "<strong>can</strong> = savoir / pouvoir. Il ne change jamais et est suivi du verbe sans to : " + enBtn("She can fly.") + " " + enBtn("I can swim.") + " (jamais « she cans » !)",
+            "Négation : <strong>can't</strong> : " + enBtn("He can't sing.") + " — Question : " + enBtn("Can you ride a bike?") + " → " + enBtn("Yes, I can.") + " / " + enBtn("No, I can't.") + " Écoute bien : can (court) ≠ can't (long, « kaant »).",
+            "L'<strong>impératif</strong> sert à donner un ordre ou une direction : verbe seul, sans sujet. " + enBtn("Turn left.") + " Négatif : " + enBtn("Don't cross here!"),
+            "Demander son chemin : " + enBtn("Excuse me, where is Big Ben, please?") + " → " + enBtn("Go straight on, then turn right. It's next to the river."),
+            "Prépositions de lieu : " + enBtn("in") + " (dans), " + enBtn("on") + " (sur), " + enBtn("under") + " (sous), " + enBtn("next to") + " (à côté de), " + enBtn("opposite") + " (en face de), " + enBtn("between") + " (entre), " + enBtn("behind") + " (derrière)."
+          ],
+          quiz: [
+            { q: "Complète : « She ___ swim very well. »", options: ["cans", "can", "can to", "is can"], correct: 1, explain: "Can ne prend jamais de -s.", acceptLetter: true },
+            { q: "Écoute " + enBtn("Turn right") + " : que dois-tu faire ?", options: ["Tourner à gauche", "Aller tout droit", "Tourner à droite", "Traverser"], correct: 2, explain: "Turn right = tourne à droite.", acceptLetter: true },
+            { q: "« The bank is opposite the park » veut dire que la banque est :", options: ["à côté du parc", "en face du parc", "derrière le parc", "dans le parc"], correct: 1, explain: "Opposite = en face de.", acceptLetter: true },
+            { q: "Comment dire « Ne cours pas ! » ?", options: ["You don't run!", "Not run!", "Don't run!", "No running you!"], correct: 2, explain: "Impératif négatif : Don't + verbe.", acceptLetter: true, sayOpts: true },
+            { q: "Réponse courte à « Can you dance? » (non) :", options: ["No, I don't.", "No, I can't.", "No, I am not.", "No, I cannot dance no."], correct: 1, explain: "On reprend l'auxiliaire : No, I can't.", acceptLetter: true, sayOpts: true }
+          ]
+        },
+        {
+          title: "File 6 · We're playing basketball — must, can et be + V-ing",
+          html: enTools(),
+          rappels: [
+            "<strong>must</strong> = obligation : " + enBtn("You must dribble the ball.") + " — <strong>mustn't</strong> = interdiction : " + enBtn("You mustn't kick the ball.") + " (le premier t de mustn't ne se prononce pas : « masnt »).",
+            "<strong>can</strong> = permission : " + enBtn("You can pass the ball.") + " — <strong>can't</strong> = ce n'est pas permis : " + enBtn("You can't run with the ball."),
+            "Comme can, must ne prend jamais de -s et se construit avec le verbe sans to : " + enBtn("He must listen to the coach."),
+            "Le <strong>présent en be + V-ing</strong> décrit ce qui se passe <strong>en ce moment</strong> : " + enBtn("Look! She is shooting!") + " " + enBtn("They are running.") + " " + enBtn("I'm watching the match."),
+            "Négation et question : " + enBtn("He isn't playing today.") + " " + enBtn("What are you doing?"),
+            "Présent simple = habitude : " + enBtn("I play every Saturday.") + " — be + V-ing = maintenant : " + enBtn("I'm playing now.")
+          ],
+          quiz: [
+            { q: "« You mustn't touch the ball with your feet » exprime :", options: ["une permission", "une obligation", "une interdiction", "une capacité"], correct: 2, explain: "Mustn't = interdiction.", acceptLetter: true },
+            { q: "Complète : « Look! The players ___ now. »", options: ["run", "runs", "are running", "is running"], correct: 2, explain: "Now / Look! → be + V-ing ; avec they : are running.", acceptLetter: true, sayOpts: true },
+            { q: "Complète : « She ___ wear trainers in the gym. » (obligation)", options: ["musts", "must", "must to", "can't"], correct: 1, explain: "Must, sans -s, suivi du verbe sans to.", acceptLetter: true },
+            { q: "Quelle phrase décrit une habitude ?", options: ["I'm playing basketball now.", "I play basketball every Wednesday.", "Look, I'm playing!", "I'm playing at the moment."], correct: 1, explain: "Every Wednesday = habitude → présent simple.", acceptLetter: true, sayOpts: true },
+            { q: "Écoute " + enBtn("What are you doing?") + " : ça veut dire…", options: ["Que fais-tu (en ce moment) ?", "Que fais-tu d'habitude ?", "Qu'as-tu fait ?", "Que vas-tu faire ?"], correct: 0, explain: "Be + V-ing : ce qui se passe maintenant.", acceptLetter: true }
+          ]
+        },
+        {
+          title: "File 7 · Totally Wicked — se renseigner avec How",
+          html: enTools(),
+          rappels: [
+            "<strong>How</strong> = comment : " + enBtn("How are you?") + " " + enBtn("How do you go to school?") + " → " + enBtn("By bus."),
+            "<strong>How much</strong> = combien (prix, quantité non comptable) : " + enBtn("How much is the ticket?") + " → " + enBtn("It's twenty pounds."),
+            "<strong>How many</strong> + pluriel = combien de : " + enBtn("How many songs are there in the show?"),
+            "<strong>How long</strong> = combien de temps : " + enBtn("How long is the show?") + " → " + enBtn("Two hours and a half."),
+            enBtn("How old") + " (âge), " + enBtn("How often") + " (fréquence), " + enBtn("How far") + " (distance).",
+            "Le théâtre et les avis : " + enBtn("a show") + ", " + enBtn("a musical") + " (comédie musicale), " + enBtn("a stage") + " (scène), " + enBtn("an actor, an actress") + ", " + enBtn("It's amazing!") + " " + enBtn("It's boring.")
+          ],
+          quiz: [
+            { q: "Pour demander le prix d'un billet, on dit :", options: ["How many is the ticket?", "How much is the ticket?", "How long is the ticket?", "How old is the ticket?"], correct: 1, explain: "Prix → How much.", acceptLetter: true, sayOpts: true },
+            { q: "Complète : « How ___ actors are there on stage? »", options: ["much", "many", "long", "often"], correct: 1, explain: "Actors est au pluriel, on les compte → How many.", acceptLetter: true, sayOpts: true },
+            { q: "« How long is the film? » demande :", options: ["la longueur de l'écran", "la durée du film", "le prix du film", "l'âge du film"], correct: 1, explain: "How long = combien de temps.", acceptLetter: true },
+            { q: "Écoute " + enBtn("It's amazing!") + " : c'est un avis…", options: ["positif", "négatif", "neutre", "ce n'est pas un avis"], correct: 0, explain: "Amazing = incroyable, génial.", acceptLetter: true }
+          ]
+        },
+        {
+          title: "File 8 · Pet stories — le prétérit (le passé)",
+          html: enTools("Écouter les verbes irréguliers") + enGrid([["go, went","aller"],["have, had","avoir"],["see, saw","voir"],["find, found","trouver"],["eat, ate","manger"],["come, came","venir"],["run, ran","courir"],["take, took","prendre"],["be, was, were","être"],["get, got","obtenir"]]),
+          rappels: [
+            "Le <strong>prétérit</strong> raconte une action terminée dans le passé : " + enBtn("Yesterday, I walked my dog.") + " Mots repères : " + enBtn("yesterday") + ", " + enBtn("last week") + ", " + enBtn("two days ago") + ".",
+            "Verbes réguliers : on ajoute <strong>-ed</strong> à toutes les personnes : " + enBtn("play, played") + ", " + enBtn("rescue, rescued") + ", " + enBtn("stop, stopped") + ". (Revois les 3 sons du -ed dans « Prononciation 2 ».)",
+            "Verbes irréguliers : ils ont une forme à apprendre par cœur (voir la grille). " + enBtn("The dog found a bone.") + " " + enBtn("We saw a fox."),
+            "Be au passé : <strong>I / he / she / it was</strong> — <strong>you / we / they were</strong> : " + enBtn("The cat was very hungry.") + " " + enBtn("They were at the vet."),
+            "Négation : <strong>didn't + verbe à la base</strong> : " + enBtn("He didn't come back.") + " — Question : <strong>Did + sujet + verbe</strong> : " + enBtn("Did you see the dog?") + " → " + enBtn("Yes, I did.")
+          ],
+          quiz: [
+            { q: "Le prétérit de play est :", options: ["plaid", "played", "plays", "playing"], correct: 1, explain: "Verbe régulier : play + -ed.", acceptLetter: true, sayOpts: true },
+            { q: "Le prétérit de go est :", options: ["goed", "gone", "went", "goes"], correct: 2, explain: "Go est irrégulier : go → went.", acceptLetter: true, sayOpts: true },
+            { q: "Complète : « They ___ at the vet yesterday. »", options: ["was", "were", "are", "be"], correct: 1, explain: "Avec they : were.", acceptLetter: true, sayOpts: true },
+            { q: "Quelle phrase est correcte ?", options: ["She didn't found her cat.", "She didn't find her cat.", "She don't found her cat.", "She not find her cat."], correct: 1, explain: "Après didn't, le verbe reste à la base : find.", acceptLetter: true, sayOpts: true },
+            { q: "Écoute " + enBtn("saw") + " : c'est le prétérit de…", options: ["say", "see", "sew", "sow"], correct: 1, explain: "See → saw (voir → vit / a vu).", acceptLetter: true, sayOpts: true }
+          ]
+        },
+        {
+          title: "File 9 · A Highland adventure — le futur",
+          html: enTools("Écouter le sac à dos") + enGrid([["a rucksack","un sac à dos"],["a map","une carte"],["a torch","une lampe de poche"],["a raincoat","un imperméable"],["a water bottle","une gourde"],["a camera","un appareil photo"]]),
+          rappels: [
+            "<strong>be going to + verbe</strong> = un projet déjà décidé : " + enBtn("I'm going to visit Scotland next summer.") + " " + enBtn("We're going to look for Nessie!"),
+            "<strong>will + verbe</strong> = une prévision, une décision prise sur le moment : " + enBtn("It will rain tomorrow.") + " " + enBtn("I'll help you!") + " (I'll = I will)",
+            "Will ne change jamais : " + enBtn("She will be famous.") + " Négation : <strong>won't</strong> (« wount ») : " + enBtn("Nessie won't come out today.") + " Attention : won't ≠ " + enBtn("want") + " (vouloir).",
+            "Questions : " + enBtn("Are you going to take a camera?") + " / " + enBtn("Will you come with me?"),
+            "Mots repères : " + enBtn("tomorrow") + ", " + enBtn("next week") + ", " + enBtn("next year") + ", " + enBtn("soon") + ", " + enBtn("in the future") + "."
+          ],
+          quiz: [
+            { q: "Complète : « Next year, I ___ visit London. » (c'est déjà prévu)", options: ["am going to", "going to", "will to", "am will"], correct: 0, explain: "Projet décidé → be going to : I am going to visit.", acceptLetter: true },
+            { q: "Le contraire de « will » est :", options: ["willn't", "don't will", "won't", "not will"], correct: 2, explain: "Will not → won't.", acceptLetter: true },
+            { q: "Complète : « Maybe it ___ snow tomorrow. »", options: ["will", "is", "going", "does"], correct: 0, explain: "Prévision → will + verbe.", acceptLetter: true, sayOpts: true },
+            { q: "Écoute " + enBtn("a torch") + " : qu'est-ce que c'est ?", options: ["une carte", "une lampe de poche", "un imperméable", "une gourde"], correct: 1, explain: "Torch (anglais britannique) = lampe de poche.", acceptLetter: true },
+            { q: "« I'll help you » veut dire :", options: ["Je t'ai aidé", "Je t'aide souvent", "Je vais t'aider / Je t'aiderai", "Aide-moi"], correct: 2, explain: "I'll = I will → futur.", acceptLetter: true }
           ]
         }
       ]
@@ -1180,8 +1321,8 @@
           ],
           quiz: [
             { q: "Écoute " + sayBtn("¿Cómo te llamas?") + " : ça veut dire…", options: ["Comment vas-tu ?", "Comment tu t'appelles ?", "Quel âge as-tu ?", "D'où viens-tu ?"], correct: 1, explain: "¿Cómo te llamas? = Comment tu t'appelles ?", acceptLetter: true },
-            { q: "Complète : « ___ once años. » (J'ai onze ans.)", options: ["Soy", "Me llamo", "Tengo", "Estoy"], correct: 2, explain: "Tengo = j'ai. Tengo once años.", acceptLetter: true },
-            { q: "Le soir, pour dire bonsoir, on dit :", options: ["Buenos días", "Buenas tardes", "Hasta luego", "Buenas noches"], correct: 3, explain: "Buenas noches sert le soir et la nuit.", acceptLetter: true },
+            { q: "Complète : « ___ once años. » (J'ai onze ans.)", options: ["Soy", "Me llamo", "Tengo", "Estoy"], correct: 2, explain: "Tengo = j'ai. Tengo once años.", acceptLetter: true, sayOpts: "es" },
+            { q: "Le soir, pour dire bonsoir, on dit :", options: ["Buenos días", "Buenas tardes", "Hasta luego", "Buenas noches"], correct: 3, explain: "Buenas noches sert le soir et la nuit.", acceptLetter: true, sayOpts: "es" },
             { q: "Écoute " + sayBtn("Hasta mañana") + " : ça veut dire…", options: ["À demain", "À plus tard", "Bonne nuit", "Au revoir"], correct: 0, explain: "Mañana = demain. Hasta mañana = à demain.", acceptLetter: true },
             { q: "Quel signe ouvre une question en espagnol ?", options: ["¡", "¿", "«", "?"], correct: 1, explain: "Le point d'interrogation à l'envers ¿ ouvre la question.", acceptLetter: true },
             { q: "« Soy de Francia » veut dire :", options: ["Je suis en France", "J'aime la France", "Je viens de France", "Je vais en France"], correct: 2, explain: "Soy de… = je suis de… / je viens de…", acceptLetter: true }
@@ -1199,7 +1340,7 @@
           quiz: [
             { q: "Écoute " + sayBtn("siete", "le nombre") + " : quel nombre entends-tu ?", options: ["6", "7", "17", "70"], correct: 1, explain: "Siete = 7.", acceptLetter: true },
             { q: "« Quince », c'est :", options: ["5", "14", "15", "50"], correct: 2, explain: "Quince = 15.", acceptLetter: true },
-            { q: "Comment dit-on 12 en espagnol ?", options: ["doce", "dos", "dieciséis", "veinte"], correct: 0, explain: "12 = doce (à ne pas confondre avec dos = 2).", acceptLetter: true },
+            { q: "Comment dit-on 12 en espagnol ?", options: ["doce", "dos", "dieciséis", "veinte"], correct: 0, explain: "12 = doce (à ne pas confondre avec dos = 2).", acceptLetter: true, sayOpts: "es" },
             { q: "Écoute " + sayBtn("diecinueve", "le nombre") + " : quel nombre entends-tu ?", options: ["9", "16", "90", "19"], correct: 3, explain: "Diecinueve = 10 + 9 = 19.", acceptLetter: true },
             { q: "« Dieciocho », c'est :", options: ["8", "16", "18", "80"], correct: 2, explain: "Dieci + ocho = 10 + 8 = 18.", acceptLetter: true }
           ]
@@ -1649,7 +1790,7 @@
         wrap.dataset.index = myIndex;
         const letters = ["A", "B", "C", "D"];
         const choicesHtml = item.acceptLetter ? `
-          <div class="quiz-choices">${item.options.map((opt, oi) => `<span class="quiz-choice"><b>${letters[oi]}.</b> ${opt}</span>`).join("")}</div>
+          <div class="quiz-choices">${item.options.map((opt, oi) => `<span class="quiz-choice"><b>${letters[oi]}.</b> ${item.sayOpts === "es" ? sayBtn(opt) : item.sayOpts ? enBtn(opt) : opt}</span>`).join("")}</div>
         ` : "";
         const placeholder = item.acceptLetter ? "Écris A, B, C, D ou la réponse complète" : "Écris ta réponse ici";
         wrap.innerHTML = `
@@ -1662,7 +1803,7 @@
           <p class="quiz-feedback" data-index="${myIndex}"></p>
           <button type="button" class="reveal-toggle" data-index="${myIndex}">Je ne trouve pas, voir la réponse</button>
           <div class="reveal-panel" data-index="${myIndex}" hidden>
-            <p class="reveal-answer-text">Réponse : ${item.options[item.correct]}</p>
+            <p class="reveal-answer-text">Réponse : ${item.sayOpts === "es" ? sayBtn(item.options[item.correct]) : item.sayOpts ? enBtn(item.options[item.correct]) : item.options[item.correct]}</p>
             <p>${item.explain}</p>
           </div>
         `;
@@ -1754,9 +1895,35 @@
     const icon = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/></svg>';
     return `<button type="button" class="say" data-say="${escAttr(es)}" aria-label="Écouter : ${escAttr(label ? label : es)}">${icon}<span lang="es">${label ? label : es}</span></button>`;
   }
+  function enBtn(en, label){
+    const icon = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/></svg>';
+    return `<button type="button" class="say" data-say="${escAttr(en)}" data-lang="en" aria-label="Listen: ${escAttr(label ? label : en)}">${icon}<span lang="en">${label ? label : en}</span></button>`;
+  }
+  function enGrid(pairs){
+    return `<div class="abc-grid en-grid">${pairs.map(([en,fr]) =>
+      `<button type="button" class="abc-tile" data-say="${escAttr(en)}" data-lang="en" aria-label="${escAttr(en)}, ${escAttr(fr)}"><span class="abc-name" lang="en">${en}</span><span class="abc-fr">${fr}</span></button>`).join("")}</div>`;
+  }
+  function enTools(gridLabel){
+    return `<div class="es-tools">` +
+      (gridLabel ? `<button type="button" class="btn say-all">${gridLabel}</button>` : "") +
+      `<button type="button" class="btn say-all say-lesson" data-scope="all">Écouter toute la leçon</button>` +
+      `<button type="button" class="btn secondary speed-toggle" aria-pressed="false">Voix lente : non</button></div>`;
+  }
+  function enAbcGrid(){
+    const L = [["A","apple","pomme"],["B","book","livre"],["C","cat","chat"],["D","dog","chien"],["E","egg","œuf"],["F","fish","poisson"],
+      ["G","girl","fille"],["H","house","maison"],["I","ice cream","glace"],["J","juice","jus"],["K","key","clé"],["L","lion","lion"],
+      ["M","mouse","souris"],["N","nose","nez"],["O","orange","orange"],["P","pen","stylo"],["Q","queen","reine"],["R","red","rouge"],
+      ["S","sun","soleil"],["T","tree","arbre"],["U","umbrella","parapluie"],["V","van","camionnette"],["W","window","fenêtre"],
+      ["X","fox","renard"],["Y","yellow","jaune"],["Z","zoo","zoo"]];
+    const tricky = "AEIGJRYHWZ";
+    return `<div class="abc-grid">${L.map(([up,word,fr]) =>
+      `<button type="button" class="abc-tile${tricky.includes(up) ? " special" : ""}" data-say="${escAttr(up + ", as in " + word)}" data-lang="en" aria-label="Lettre ${up}, ${escAttr(word)}">` +
+      `<span class="abc-letter" lang="en">${up}${up.toLowerCase()}</span><span class="abc-word" lang="en">${word}</span><span class="abc-fr">${fr}</span></button>`).join("")}</div>`;
+  }
   function esTools(allLabel){
     return `<div class="es-tools">` +
       (allLabel ? `<button type="button" class="btn say-all">${allLabel}</button>` : "") +
+      `<button type="button" class="btn say-all say-lesson" data-scope="all">Écouter toute la leçon</button>` +
       `<button type="button" class="btn secondary speed-toggle" aria-pressed="false">Voix lente : non</button></div>`;
   }
   function abcGrid(){
@@ -1783,11 +1950,19 @@
 
   const Speech = (function(){
     const synth = ("speechSynthesis" in window) ? window.speechSynthesis : null;
-    let voice = null, slow = false, runId = 0, activeEls = [];
+    let voice = null, voiceEn = null, slow = false, runId = 0, activeEls = [];
     function pickVoice(){
       if(!synth) return;
       const vs = synth.getVoices() || [];
-      voice = vs.find(v => /^es[-_]ES/i.test(v.lang)) || vs.find(v => /^es/i.test(v.lang)) || null;
+      // On cherche une vraie voix de la bonne langue : jamais une voix française.
+      const norm = v => String(v.lang || "").replace("_", "-").toLowerCase();
+      const pick = (main, region) => vs.find(v => norm(v) === main + "-" + region && v.localService)
+        || vs.find(v => norm(v) === main + "-" + region)
+        || vs.find(v => norm(v).startsWith(main + "-") && v.localService)
+        || vs.find(v => norm(v).startsWith(main))
+        || null;
+      voice = pick("es", "es");
+      voiceEn = pick("en", "gb");
     }
     if(synth){
       pickVoice();
@@ -1802,10 +1977,31 @@
         if(b.dataset.label) b.textContent = b.dataset.label;
       });
     }
-    function utter(text){
+    const warned = {};
+    function missingVoice(en){
+      const key = en ? "en" : "es";
+      if(warned[key]) return;
+      warned[key] = true;
+      const langName = en ? "anglaise" : "espagnole";
+      const bar = document.createElement("div");
+      bar.className = "voice-warning";
+      bar.setAttribute("role", "status");
+      bar.innerHTML = `<p><strong>Aucune voix ${langName} n'est installée sur cet appareil</strong>, alors c'est la voix française qui lit. Pour avoir le bon accent, installe une voix ${langName} :</p>` +
+        `<ul><li><strong>iPhone / iPad</strong> : Réglages › Accessibilité › Contenu énoncé › Voix › ${en ? "Anglais" : "Espagnol"}.</li>` +
+        `<li><strong>Mac</strong> : Réglages Système › Accessibilité › Contenu énoncé › Voix du système › Gérer les voix.</li>` +
+        `<li><strong>Android</strong> : Paramètres › Synthèse vocale › moteur Google › Installer les données vocales.</li></ul>` +
+        `<p>Ensuite, recharge la page.</p><button type="button" class="btn secondary voice-warning-close">J'ai compris</button>`;
+      document.body.appendChild(bar);
+      bar.querySelector(".voice-warning-close").addEventListener("click", () => bar.remove());
+    }
+    function utter(text, lang){
+      pickVoice(); // la liste des voix arrive parfois en retard : on la relit à chaque fois
       const u = new SpeechSynthesisUtterance(text);
-      if(voice) u.voice = voice;
-      u.lang = voice ? voice.lang : "es-ES";
+      const en = lang === "en";
+      const v = en ? voiceEn : voice;
+      if(v) u.voice = v;
+      else if((synth.getVoices() || []).length) missingVoice(en);
+      u.lang = v ? v.lang : (en ? "en-GB" : "es-ES");
       u.rate = slow ? 0.6 : 0.9;
       return u;
     }
@@ -1817,11 +2013,11 @@
       if(synth) synth.cancel();
       clearActive();
     }
-    function say(text, el){
+    function say(text, el, lang){
       if(!synth){ unavailable(); return; }
       stop();
       const my = runId;
-      const u = utter(text);
+      const u = utter(text, lang);
       if(el){ el.classList.add("is-speaking"); activeEls.push(el); }
       u.onend = u.onerror = () => { if(my === runId) clearActive(); };
       synth.speak(u);
@@ -1831,7 +2027,7 @@
       if(btn.classList.contains("is-playing")){ stop(); return; }
       stop();
       const block = btn.closest(".chapter-block");
-      const tiles = block ? Array.from(block.querySelectorAll(".abc-tile")) : [];
+      const tiles = block ? Array.from(block.querySelectorAll(btn.dataset.scope === "all" ? ".rappels-sheet [data-say], .abc-tile" : ".abc-tile")) : [];
       if(!tiles.length) return;
       const my = runId;
       btn.dataset.label = btn.textContent;
@@ -1846,7 +2042,7 @@
         const el = tiles[i++];
         el.classList.add("is-speaking"); activeEls.push(el);
         el.scrollIntoView({ block: "nearest", behavior: "smooth" });
-        const u = utter(el.dataset.say);
+        const u = utter(el.dataset.say, el.dataset.lang);
         u.onend = u.onerror = () => setTimeout(next, 280);
         synth.speak(u);
       };
@@ -1869,7 +2065,7 @@
     const sp = e.target.closest(".speed-toggle");
     if(sp){ e.preventDefault(); Speech.toggleSlow(); return; }
     const s = e.target.closest("[data-say]");
-    if(s){ e.preventDefault(); Speech.say(s.dataset.say, s); }
+    if(s){ e.preventDefault(); Speech.say(s.dataset.say, s, s.dataset.lang); }
   });
 
   renderHero();
