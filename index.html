@@ -467,6 +467,82 @@
   .num-grid{ grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); }
   .num-grid .abc-letter{ font-size: 1.5rem; }
 
+
+  /* ---------- Sections, affiche, fiches, tableaux, bilan ---------- */
+  .section-head{
+    font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 1.15rem;
+    color: var(--band-ink); background: var(--current, var(--accent));
+    border-radius: var(--radius-m); padding: 0.55rem 1rem; margin: 1.6rem 0 1rem;
+  }
+  .section-head:first-child{ margin-top: 0; }
+  .vocab-sub{ font-family: "IBM Plex Mono", monospace; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); margin: 0.9rem 0 0.5rem; }
+  .en-num{ grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+  .en-num .abc-word{ font-size: 0.8rem; }
+
+  .poster{ background: var(--paper-raised); border: 2px solid var(--current, var(--accent)); border-radius: 14px; padding: 1.1rem; margin-bottom: 0.9rem; }
+  .poster-top{ text-align: center; margin-bottom: 1rem; }
+  .poster-kicker{ font-family: "IBM Plex Mono", monospace; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); margin: 0; }
+  .poster-title{ font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 2.1rem; line-height: 1.1; color: var(--current, var(--accent)); margin: 0.15rem 0; }
+  .poster-sub{ margin: 0; font-size: 0.9rem; color: var(--ink-soft); }
+  .poster-grid{ display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.7rem; }
+  .poster-box{ background: var(--paper); border: 1px solid var(--rule-strong); border-radius: var(--radius-m); padding: 0.75rem 0.85rem; font-size: 0.9rem; line-height: 1.5; }
+  .poster-box p{ margin: 0 0 0.45rem; }
+  .poster-box p:last-child{ margin-bottom: 0; }
+  .poster-h{ display: flex; align-items: center; gap: 0.5rem; font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 1.05rem; color: var(--ink); }
+  .poster-n{ display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--current, var(--accent)); color: var(--band-ink); font-size: 0.85rem; flex: none; }
+  .poster-warn{ font-weight: 600; color: var(--bad); }
+  .poster-warn::before{ content: "⚠ "; }
+  .poster .say{ font-size: 0.86rem; }
+
+  .fiches{ margin-top: 0.9rem; }
+  .fiches-title{ font-weight: 600; margin: 0 0 0.5rem; }
+  .fiches-title span{ font-weight: 400; font-size: 0.85rem; color: var(--ink-soft); }
+  .fiches-grid{ display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.55rem; }
+  .fiche{ perspective: 800px; min-height: 118px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .fiche:focus-visible{ outline: 2px solid var(--current, var(--accent)); outline-offset: 2px; border-radius: var(--radius-m); }
+  .fiche-in{ position: relative; width: 100%; height: 100%; min-height: 118px; transition: transform 0.45s ease; transform-style: preserve-3d; }
+  .fiche.is-flipped .fiche-in{ transform: rotateY(180deg); }
+  .fiche-face{ position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.35rem;
+    padding: 0.6rem; text-align: center; border-radius: var(--radius-m); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+  .fiche-front{ background: var(--paper-raised); border: 1px solid var(--rule-strong); box-shadow: var(--shadow); }
+  .fiche-back{ background: var(--current, var(--accent)); color: var(--band-ink); transform: rotateY(180deg); }
+  .fiche-tag{ font-family: "IBM Plex Mono", monospace; font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.75; }
+  .fiche-txt{ font-size: 0.95rem; font-weight: 600; line-height: 1.3; }
+  .fiche-say{ font-size: 0.78rem; border: 1px solid currentColor; border-radius: 999px; padding: 0.1rem 0.6rem; cursor: pointer; }
+
+  .conj-wrap{ overflow-x: auto; margin-bottom: 0.9rem; }
+  .conj-table, .bilan-table{ width: 100%; border-collapse: collapse; background: var(--paper-raised); border: 1px solid var(--rule); border-radius: var(--radius-m); font-size: 0.9rem; }
+  .conj-table th, .bilan-table th{ text-align: left; font-family: "IBM Plex Mono", monospace; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-soft); padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--rule-strong); }
+  .conj-table td, .bilan-table td{ padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .conj-table tr:last-child td, .bilan-table tr:last-child td{ border-bottom: none; }
+
+  .chap-score{ margin-left: auto; font-size: 0.78rem; font-weight: 500; color: var(--ink-soft); border: 1px solid var(--rule-strong); border-radius: 999px; padding: 0.05rem 0.55rem; }
+  .bilan-group{ margin-bottom: 1rem; }
+  .bilan-sec{ display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; font-weight: 600; margin: 0 0 0.5rem; }
+  .bilan-avg{ font-family: "IBM Plex Mono", monospace; font-size: 0.82rem; border-radius: 999px; padding: 0.1rem 0.6rem; }
+  .bilan-best, .bilan-help{ display: block; font-size: 0.74rem; color: var(--ink-faint); }
+  .verdict{ display: inline-block; font-size: 0.8rem; font-weight: 600; border-radius: 999px; padding: 0.1rem 0.6rem; white-space: nowrap; }
+  .v-ok{ background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); }
+  .v-mid{ background: color-mix(in srgb, #C98A1E 18%, transparent); color: #8A5A0A; }
+  .v-bad{ background: color-mix(in srgb, var(--bad) 14%, transparent); color: var(--bad); }
+  .v-todo{ background: var(--paper); color: var(--ink-faint); border: 1px dashed var(--rule-strong); }
+  .bilan-note{ margin-top: 0.4rem; }
+  .conj-table .say{ white-space: nowrap; }
+  @media (max-width: 520px){
+    .conj-table, .bilan-table{ font-size: 0.82rem; }
+    .conj-table td, .conj-table th, .bilan-table td, .bilan-table th{ padding: 0.4rem 0.35rem; }
+    .verdict{ white-space: normal; }
+    .bilan-table th:nth-child(2), .bilan-table td:nth-child(2){ display: none; }
+  }
+
+  @media print{
+    body.print-poster-mode *{ visibility: hidden !important; }
+    body.print-poster-mode .poster, body.print-poster-mode .poster *{ visibility: visible !important; }
+    body.print-poster-mode .poster{ position: absolute; left: 0; top: 0; width: 100%; border-width: 3px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body.print-poster-mode .poster-n, body.print-poster-mode .poster-box{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page{ margin: 10mm; }
+  }
+
   [hidden]{ display: none !important; }
 
   @media (max-width: 520px){
@@ -512,6 +588,10 @@
         <button type="button" class="btn secondary" id="retryBtn">Recommencer</button>
       </div>
       <div id="quizList"></div>
+    </div>
+    <div class="page">
+      <h3>Mon bilan — est-ce que j'ai compris ?</h3>
+      <div id="bilanBox"></div>
     </div>
   </section>
 
@@ -1027,8 +1107,10 @@
     },
     {
       id: "anglais", code: "AN", name: "Anglais", colorVar: "--c-anglais",
-      tagline: "Le programme du manuel, File par File — avec le son",
+      tagline: "Premier semestre (mon cahier) + le manuel, File par File — avec le son",
+      restSection: "Le manuel, File par File",
       chapters: [
+        ...semestre1Chapters(),
         {
           title: "Prononciation 1 · L'alphabet anglais",
           html: enTools("Écouter tout l'alphabet") + '<p class="es-note">Touche une lettre : tu entends son nom en anglais puis un mot qui commence par elle. Les cases en pointillés sont les lettres qui se disent très différemment du français.</p>' + enAbcGrid(),
@@ -1547,10 +1629,10 @@
   function loadState(){
     try{
       const raw = localStorage.getItem(STORAGE_KEY);
-      if(!raw) return { name: "", scores: {} };
+      if(!raw) return { name: "", scores: {}, chap: {} };
       const parsed = JSON.parse(raw);
-      return { name: parsed.name || "", scores: parsed.scores || {} };
-    }catch(e){ return { name: "", scores: {} }; }
+      return { name: parsed.name || "", scores: parsed.scores || {}, chap: parsed.chap || {} };
+    }catch(e){ return { name: "", scores: {}, chap: {} }; }
   }
   function saveState(state){
     try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){ /* ignore */ }
@@ -1708,6 +1790,13 @@
     overallRingLabel.textContent = pct + "%";
   }
 
+  // Dans un aperçu (ex. app Claude), l'historique du navigateur peut être
+  // interdit : on continue sans, au lieu de bloquer tout le site.
+  let historyOk = true;
+  function safeHistory(fn, st, title, url){
+    if(!historyOk) return;
+    try{ history[fn](st, title, url); }catch(e){ historyOk = false; }
+  }
   let currentSubject = null;
 
   function openDetail(id, pushHistory){
@@ -1725,12 +1814,18 @@
       </div>
     `;
 
-    rappelsChapters.innerHTML = s.chapters.map(ch => `
+    let lastSec = null;
+    rappelsChapters.innerHTML = s.chapters.map(ch => {
+      const sec = chapterSection(s, ch);
+      const head = (sec && sec !== lastSec) ? `<p class="section-head">${sec}</p>` : "";
+      lastSec = sec;
+      return head + `
       <div class="chapter-block">
         <p class="chapter-title"><span class="chapter-dot"></span>${ch.title}</p>
-        ${ch.html || ""}<div class="rappels-sheet"><ul>${ch.rappels.map(r => `<li>${r}</li>`).join("")}</ul></div>
+        ${ch.html || ""}${ch.rappels.length ? `<div class="rappels-sheet"><ul>${ch.rappels.map(r => `<li>${r}</li>`).join("")}</ul></div>` : ""}${ch.fiches ? fiches(ch.fiches) : ""}
       </div>
-    `).join("");
+    `;
+    }).join("");
 
     renderQuiz(s);
     Speech.stop();
@@ -1742,7 +1837,7 @@
     window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
 
     if(pushHistory !== false){
-      history.pushState({ view: "detail", id: s.id }, "", "#" + s.id);
+      safeHistory("pushState", { view: "detail", id: s.id }, "", "#" + s.id);
     }
   }
 
@@ -1756,12 +1851,13 @@
     window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
 
     if(pushHistory !== false){
-      history.pushState({ view: "cover" }, "", location.pathname + location.search);
+      safeHistory("pushState", { view: "cover" }, "", location.pathname + location.search);
     }
   }
   backBtn.addEventListener("click", () => {
     // Passe par l'historique du navigateur : garde le bouton "retour"
     // et le geste de balayage du téléphone cohérents avec ce bouton.
+    if(!historyOk){ closeDetail(false); return; }
     history.back();
   });
 
@@ -1776,11 +1872,22 @@
 
   function renderQuiz(s){
     quizList.innerHTML = "";
-    let qi = 0;
+    let qi = 0, lastSec = null;
+    s._ranges = [];
     s.chapters.forEach(ch => {
+      if(!ch.quiz.length) return;
+      const sec = chapterSection(s, ch);
+      if(sec && sec !== lastSec){
+        const sh = document.createElement("p");
+        sh.className = "section-head";
+        sh.textContent = sec;
+        quizList.appendChild(sh);
+      }
+      lastSec = sec;
+      s._ranges.push({ ch, sec, start: qi, end: qi + ch.quiz.length });
       const title = document.createElement("p");
       title.className = "quiz-chapter-title";
-      title.innerHTML = `<span class="chapter-dot"></span>${ch.title}`;
+      title.innerHTML = `<span class="chapter-dot"></span>${ch.title}<span class="chap-score mono" data-chap="${s._ranges.length - 1}">0/${ch.quiz.length}</span>`;
       quizList.appendChild(title);
 
       ch.quiz.forEach(item => {
@@ -1812,6 +1919,63 @@
       });
     });
     quizLiveScore.textContent = `Score : 0/${s.quiz.length}`;
+    renderBilan();
+  }
+
+  function chapterSection(s, ch){ return ch.section || s.restSection || null; }
+  function chapKey(ch){ return currentSubject.id + "|" + ch.title; }
+  function verdict(note){
+    if(note >= 16) return { cls: "v-ok", txt: "Compris" };
+    if(note >= 10) return { cls: "v-mid", txt: "Presque — à revoir un peu" };
+    return { cls: "v-bad", txt: "À revoir" };
+  }
+  // Bilan noté : une note /20 par leçon. Une réponse trouvée après avoir
+  // affiché la correction ne compte pas : la note mesure ce que l'élève sait seul.
+  function renderBilan(){
+    const s = currentSubject;
+    const box = document.getElementById("bilanBox");
+    if(!s || !box) return;
+    if(!state.chap) state.chap = {};
+    const items = quizList.querySelectorAll(".quiz-item");
+    const groups = [];
+    s._ranges.forEach((r, i) => {
+      let alone = 0, helped = 0, done = 0;
+      for(let k = r.start; k < r.end; k++){
+        const el = items[k];
+        if(!el) continue;
+        const ok = el.classList.contains("is-correct");
+        const rev = el.classList.contains("was-revealed");
+        if(ok && !rev) alone++;
+        if(ok && rev) helped++;
+        if(ok || rev) done++;
+      }
+      const total = r.end - r.start;
+      const note = Math.round(alone / total * 20);
+      const chip = quizList.querySelector(`.chap-score[data-chap="${i}"]`);
+      if(chip) chip.textContent = `${alone}/${total}`;
+      const key = chapKey(r.ch);
+      const prev = state.chap[key];
+      if(done === total && (typeof prev !== "number" || note > prev)){ state.chap[key] = note; saveState(state); }
+      let g = groups.find(x => x.sec === r.sec);
+      if(!g){ g = { sec: r.sec, rows: [], sum: 0, n: 0 }; groups.push(g); }
+      g.rows.push({ r, alone, helped, done, total, note, best: state.chap[key] });
+      if(done === total){ g.sum += note; g.n++; }
+    });
+    box.innerHTML = groups.map(g => {
+      const avg = g.n ? Math.round(g.sum / g.n * 10) / 10 : null;
+      return `<div class="bilan-group">
+        ${g.sec ? `<p class="bilan-sec">${g.sec}${avg !== null ? `<span class="bilan-avg ${verdict(avg).cls}">Moyenne : ${String(avg).replace(".", ",")}/20</span>` : ""}</p>` : ""}
+        <div class="conj-wrap"><table class="bilan-table"><thead><tr><th>Leçon</th><th>Réussi seul</th><th>Note</th><th>Résultat</th></tr></thead><tbody>
+        ${g.rows.map(x => {
+          const finished = x.done === x.total;
+          const v = verdict(x.note);
+          return `<tr><td>${x.r.ch.title}${typeof x.best === "number" ? `<span class="bilan-best">Meilleure note : ${x.best}/20</span>` : ""}</td>
+            <td class="mono">${x.alone}/${x.total}${x.helped ? `<span class="bilan-help">+${x.helped} avec la correction</span>` : ""}</td>
+            <td class="mono">${finished ? x.note + "/20" : "—"}</td>
+            <td>${finished ? `<span class="verdict ${v.cls}">${v.txt}</span>` : `<span class="verdict v-todo">${x.total - x.done} question${x.total - x.done > 1 ? "s" : ""} à faire</span>`}</td></tr>`;
+        }).join("")}
+        </tbody></table></div></div>`;
+    }).join("") + `<p class="es-note bilan-note">La note compte seulement les bonnes réponses trouvées <strong>sans</strong> regarder la correction. 16/20 ou plus : la leçon est comprise. Entre 10 et 15 : relire les rappels et les fiches. Moins de 10 : refaire la leçon puis recommencer les exercices.</p>`;
   }
 
   function updateLiveScore(){
@@ -1819,6 +1983,7 @@
     const correctCount = quizList.querySelectorAll(".quiz-item.is-correct").length;
     const name = greetName();
     quizLiveScore.textContent = `${name ? name + " — " : ""}Score : ${correctCount}/${total}`;
+    renderBilan();
     const prevBest = bestScore(currentSubject.id);
     if(prevBest === null || correctCount > prevBest){
       state.scores[currentSubject.id] = correctCount;
@@ -1858,7 +2023,10 @@
     const panel = item.querySelector(`.reveal-panel[data-index="${idx}"]`);
     panel.hidden = !panel.hidden;
     btn.textContent = panel.hidden ? "Je ne trouve pas, voir la réponse" : "Cacher la réponse";
-    if(!panel.hidden) item.classList.add("is-revealed");
+    if(!panel.hidden){
+      item.classList.add("is-revealed");
+      if(!item.classList.contains("is-correct")){ item.classList.add("was-revealed"); renderBilan(); }
+    }
   }
 
   quizList.addEventListener("click", (e) => {
@@ -1883,7 +2051,7 @@
 
   resetBtn.addEventListener("click", () => {
     if(confirm("Effacer toute la progression enregistrée sur cet appareil ?")){
-      state = { name: state.name, scores: {} };
+      state = { name: state.name, scores: {}, chap: {} };
       saveState(state);
       renderGrid();
     }
@@ -1900,8 +2068,8 @@
     return `<button type="button" class="say" data-say="${escAttr(en)}" data-lang="en" aria-label="Listen: ${escAttr(label ? label : en)}">${icon}<span lang="en">${label ? label : en}</span></button>`;
   }
   function enGrid(pairs){
-    return `<div class="abc-grid en-grid">${pairs.map(([en,fr]) =>
-      `<button type="button" class="abc-tile" data-say="${escAttr(en)}" data-lang="en" aria-label="${escAttr(en)}, ${escAttr(fr)}"><span class="abc-name" lang="en">${en}</span><span class="abc-fr">${fr}</span></button>`).join("")}</div>`;
+    return `<div class="abc-grid en-grid">${pairs.map(([en,fr,sayTxt]) =>
+      `<button type="button" class="abc-tile" data-say="${escAttr(sayTxt || en)}" data-lang="en" aria-label="${escAttr(en)}, ${escAttr(fr)}"><span class="abc-name" lang="en">${en}</span><span class="abc-fr">${fr}</span></button>`).join("")}</div>`;
   }
   function enTools(gridLabel){
     return `<div class="es-tools">` +
@@ -1946,6 +2114,298 @@
     const N = ["cero","uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve","diez","once","doce","trece","catorce","quince","dieciséis","diecisiete","dieciocho","diecinueve","veinte"];
     return `<div class="abc-grid num-grid">${N.map((w,i) =>
       `<button type="button" class="abc-tile" data-say="${escAttr(w)}" aria-label="${i}, ${w}"><span class="abc-letter">${i}</span><span class="abc-word" lang="es">${w}</span></button>`).join("")}</div>`;
+  }
+
+  /* ---------- Anglais : Premier semestre (d'après le cahier de l'élève) ---------- */
+  function fiches(pairs){
+    return `<div class="fiches"><p class="fiches-title">Fiches de révision <span>— touche une fiche pour la retourner</span></p><div class="fiches-grid">${pairs.map(([fr, en, say]) =>
+      `<div class="fiche" role="button" tabindex="0" aria-label="Fiche : ${escAttr(fr)}"><div class="fiche-in">` +
+      `<div class="fiche-face fiche-front"><span class="fiche-tag">Question</span><span class="fiche-txt">${fr}</span></div>` +
+      `<div class="fiche-face fiche-back"><span class="fiche-tag">Réponse</span><span class="fiche-txt" lang="en">${en}</span>` +
+      `<span class="fiche-say" data-say="${escAttr(say || en.replace(/<[^>]+>/g, ""))}" data-lang="en" role="button" aria-label="Écouter">🔊 Écouter</span></div>` +
+      `</div></div>`).join("")}</div></div>`;
+  }
+  function subHead(t){ return `<p class="vocab-sub">${t}</p>`; }
+  function enPhonGrid(){
+    const L = [["A","eɪ"],["B","biː"],["C","siː"],["D","diː"],["E","iː"],["F","ef"],["G","dʒiː"],["H","eɪtʃ"],["I","aɪ"],["J","dʒeɪ"],["K","keɪ"],["L","el"],["M","em"],["N","en"],["O","əʊ"],["P","piː"],["Q","kjuː"],["R","ɑː"],["S","es"],["T","tiː"],["U","juː"],["V","viː"],["W","ˈdʌb.əl.juː"],["X","eks"],["Y","waɪ"],["Z","zed"]];
+    return `<div class="abc-grid">${L.map(([up, ph]) =>
+      `<button type="button" class="abc-tile" data-say="${escAttr("the letter " + up)}" data-lang="en" aria-label="Lettre ${up}">` +
+      `<span class="abc-letter" lang="en">${up}</span><span class="abc-fr">/${ph}/</span></button>`).join("")}</div>`;
+  }
+  function enNumGrid(){
+    const N = [[0,"zero"],[1,"one"],[2,"two"],[3,"three"],[4,"four"],[5,"five"],[6,"six"],[7,"seven"],[8,"eight"],[9,"nine"],[10,"ten"],
+      [11,"eleven"],[12,"twelve"],[13,"thirteen"],[14,"fourteen"],[15,"fifteen"],[16,"sixteen"],[17,"seventeen"],[18,"eighteen"],[19,"nineteen"],[20,"twenty"],
+      [21,"twenty-one"],[30,"thirty"],[40,"forty"],[50,"fifty"],[60,"sixty"],[70,"seventy"],[80,"eighty"],[90,"ninety"],[100,"one hundred"],[200,"two hundred"],[1000,"one thousand"]];
+    return `<div class="abc-grid num-grid en-num">${N.map(([n, w]) =>
+      `<button type="button" class="abc-tile" data-say="${escAttr(w)}" data-lang="en" aria-label="${n}, ${w}"><span class="abc-letter">${n}</span><span class="abc-word" lang="en">${w}</span></button>`).join("")}</div>`;
+  }
+  function conjTable(head, rows){
+    return `<div class="conj-wrap"><table class="conj-table"><thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  }
+  function s1Poster(){
+    const E = enBtn;
+    const box = (n, t, body) => `<div class="poster-box"><p class="poster-h"><span class="poster-n">${n}</span>${t}</p>${body}</div>`;
+    return `<div class="poster" id="poster">
+      <div class="poster-top"><p class="poster-kicker">English · 6e</p><p class="poster-title">My first term</p><p class="poster-sub">Premier semestre — tout le cours sur une seule affiche</p></div>
+      <div class="poster-grid">
+        ${box(1, "Alphabet &amp; consignes", `<p><b>A</b> « eï » · <b>E</b> « i » · <b>I</b> « aï » · <b>G</b> « dji » · <b>J</b> « djeï » · <b>R</b> « ar » · <b>Y</b> « waï » · <b>H</b> « eïtch » · <b>W</b> « double-iou »</p><p>${E("circle")} entourer · ${E("underline")} souligner · ${E("highlight")} surligner · ${E("pick out")} relever · ${E("complete")} · ${E("listen")} · ${E("write")} · ${E("ask")} demander</p>`)}
+        ${box(2, "Classroom English", `<p><b>Can I</b> + verbe = je demande pour moi :<br>${E("Can I go to the nurse, please?")}</p><p><b>Can you</b> + verbe = je demande à l'autre :<br>${E("Can you repeat, please?")}</p><p>${E("I don't understand.")} ${E("What's the English for « trousse »?")}</p>`)}
+        ${box(3, "School objects", `<p>${E("a pen")} stylo · ${E("a pencil")} crayon · ${E("a rubber")} gomme · ${E("a ruler")} règle · ${E("a sharpener")} taille-crayon · ${E("a pencil case")} trousse · ${E("a copybook")} cahier · ${E("a school bag")} cartable</p><p class="poster-warn">rubber (gomme) ≠ ruler (règle)</p>`)}
+        ${box(4, "Numbers", `<p>13 → 19 finissent par <b>-teen</b> : ${E("fifteen")}<br>Les dizaines finissent par <b>-ty</b> : ${E("fifty")}<br>35 = ${E("thirty-five")} (trait d'union !)</p><p class="poster-warn">forty sans u · 100 = one hundred</p>`)}
+        ${box(5, "Dates", `<p>1st ${E("first")} · 2nd ${E("second")} · 3rd ${E("third")} · 4th ${E("fourth")}…</p><p>${E("Monday, September 21st", "Monday, September 21st")}<br>Jours et mois : <b>majuscule</b> !</p><p>7 days in a week · 12 months in a year</p>`)}
+        ${box(6, "Family", `<p>father + mother = <b>parents</b><br>son + daughter = <b>children</b><br>brothers + sisters = <b>siblings</b><br>grandfather + grandmother = <b>grandparents</b></p><p>${E("Wednesday's brother")} = le frère de Wednesday</p><p class="poster-warn">1 child → 2 children</p>`)}
+        ${box(7, "Be &amp; have", `<p><b>be</b> : I am · you are · he/she/it <b>is</b> · we/they are<br>✗ I'm not · isn't · aren't</p><p><b>have</b> : I/you/we/they have · he/she/it <b>has</b><br>✗ don't have · he/she/it <b>doesn't</b> have</p><p class="poster-warn">L'âge avec be : I am eleven.</p>`)}
+        ${box(8, "Describe someone", `<p><b>be</b> pour la taille et le caractère :<br>${E("He is tall and eccentric.")}</p><p><b>have</b> pour le corps :<br>${E("She has long black hair.")}</p><p class="poster-warn">Taille avant couleur : long black hair</p>`)}
+      </div>
+    </div>`;
+  }
+
+  function semestre1Chapters(){
+    const S = "Premier semestre";
+    const E = enBtn;
+    return [
+      {
+        section: S, title: "L'affiche du premier semestre", noScore: true,
+        html: `<div class="es-tools"><button type="button" class="btn print-poster">Imprimer l'affiche</button></div>` + s1Poster(),
+        rappels: [], quiz: []
+      },
+      {
+        section: S, title: "Leçon 1 · The English alphabet et les consignes",
+        html: enTools("Écouter l'alphabet") + '<p class="es-note">Touche une lettre pour l\'entendre. Sous chaque lettre : sa prononciation écrite en phonétique, comme sur la fiche du cahier.</p>' + enPhonGrid() +
+          subHead("Les verbes à retenir (les consignes)") + enGrid([["highlight","surligner"],["circle","entourer"],["underline","souligner"],["write","écrire"],["pick out","relever"],["complete","compléter"],["listen","écouter"],["ask","demander"]]),
+        rappels: [
+          "Des lettres qui <strong>riment</strong> se retiennent ensemble. Son « eï » : <strong>A, H, J, K</strong>. Son « i » : <strong>B, C, D, E, G, P, T, V</strong>. Son « è » : <strong>F, L, M, N, S, X, Z</strong>. Son « aï » : <strong>I, Y</strong>. Son « iou » : <strong>Q, U, W</strong>. Et à part : <strong>O</strong> « eo » et <strong>R</strong> « ar ».",
+          "Les grands pièges : " + E("the letter E", "E") + " se dit « i », " + E("the letter I", "I") + " se dit « aï », " + E("the letter G", "G") + " se dit « dji » et " + E("the letter J", "J") + " se dit « djeï » — c'est l'inverse du français !",
+          E("the letter W", "W") + " se dit « double-iou » (double U). " + E("the letter Z", "Z") + " se dit « zèd » en Angleterre et « zi » aux États-Unis.",
+          "Épeler un mot : " + E("Can you spell it, please?") + " → " + E("W, E, D, N, E, S, D, A, Y.", "W-E-D-N-E-S-D-A-Y"),
+          "Les <strong>consignes</strong> des exercices : " + E("Circle the right answer.") + " (entoure la bonne réponse), " + E("Underline the verbs.") + " (souligne les verbes), " + E("Highlight the key words.") + " (surligne les mots-clés), " + E("Pick out the names.") + " (relève les noms).",
+          E("Listen and complete.") + " = Écoute et complète. " + E("Write the date.") + " = Écris la date. " + E("Ask your partner.") + " = Demande à ton voisin.",
+          "Dans <strong>listen</strong>, le T ne se prononce pas : « lissen » " + E("listen") + ". Dans <strong>write</strong>, le W ne se prononce pas : « raït » " + E("write") + "."
+        ],
+        fiches: [["Souligner","underline"],["Entourer","circle"],["Surligner","highlight"],["Relever","pick out"],["Demander","ask"],["Compléter","complete"],["La lettre qui se dit « i »","E","the letter E"],["La lettre qui se dit « dji »","G","the letter G"],["La lettre qui se dit « waï »","Y","the letter Y"]],
+        quiz: [
+          { q: "« Underline » veut dire :", options: ["entourer", "souligner", "surligner", "écrire"], correct: 1, explain: "Underline = souligner (under = sous, line = ligne : un trait sous le mot).", acceptLetter: true },
+          { q: "Écoute " + E("Circle the right answer.", "la consigne") + " : que dois-tu faire ?", options: ["Souligner la réponse", "Entourer la bonne réponse", "Écrire la réponse", "Écouter la réponse"], correct: 1, explain: "Circle = entourer (un cercle autour).", acceptLetter: true },
+          { q: "Comment dit-on « relever » (des informations dans un texte) ?", options: ["pick out", "pick up", "write", "listen"], correct: 0, explain: "Pick out = relever, repérer.", acceptLetter: true, sayOpts: true },
+          { q: "« Highlight » veut dire :", options: ["souligner", "entourer", "surligner", "compléter"], correct: 2, explain: "Highlight = surligner (avec un surligneur).", acceptLetter: true },
+          { q: "« Ask » veut dire :", options: ["écouter", "demander", "répondre", "écrire"], correct: 1, explain: "Ask = demander. Ask your partner = demande à ton voisin.", acceptLetter: true },
+          { q: "Écoute " + E("the letter G", "la lettre") + " : de quelle lettre s'agit-il ?", options: ["J", "G", "I", "E"], correct: 1, explain: "G se dit « dji ». Attention, J se dit « djeï ».", acceptLetter: true },
+          { q: "Écoute " + E("the letter H", "la lettre") + " : de quelle lettre s'agit-il ?", options: ["A", "K", "H", "J"], correct: 2, explain: "H se dit « eïtch ».", acceptLetter: true },
+          { q: "Quelle lettre se dit « aï » ?", options: ["E", "A", "I", "Y"], correct: 2, explain: "I se dit « aï » (et Y se dit « waï »).", acceptLetter: true },
+          { q: "Écoute ce mot épelé : " + E("W, E, D, N, E, S, D, A, Y.", "épellation") + " Quel est ce mot ?", options: ["Wednesday", "Tuesday", "Weekend", "Wonderful"], correct: 0, explain: "W-E-D-N-E-S-D-A-Y : Wednesday (mercredi).", acceptLetter: true },
+          { q: "Dans le mot « listen », quelle lettre ne se prononce pas ?", options: ["L", "S", "T", "N"], correct: 2, explain: "Listen se dit « lissen » : le T est muet.", acceptLetter: true }
+        ]
+      },
+      {
+        section: S, title: "Leçon 2 · Classroom English — parler en classe",
+        html: enTools("Écouter les phrases") + enGrid([["Can I go to the locker, please?","Puis-je aller au casier ?"],["Can I read the text, please?","Puis-je lire le texte ?"],["Can I write the date on the board, please?","Puis-je écrire la date au tableau ?"],["Can you repeat, please?","Pouvez-vous répéter ?"],["I don't understand.","Je ne comprends pas."],["What's the English for…?","Comment dit-on … en anglais ?"],["Can you spell it, please?","Pouvez-vous l'épeler ?"],["Can you step aside, please?","Peux-tu te décaler ?"],["Can I open the window, please?","Puis-je ouvrir la fenêtre ?"],["Can I close the window, please?","Puis-je fermer la fenêtre ?"],["Can you switch on the light, please?","Peux-tu allumer la lumière ?"],["Can you switch off the light, please?","Peux-tu éteindre la lumière ?"],["What time is it, please?","Quelle heure est-il ?"],["Can I go to the nurse, please?","Puis-je aller à l'infirmerie ?"]]),
+        rappels: [
+          "<strong>Can I + verbe … , please?</strong> = je demande la permission <strong>pour moi</strong> : " + E("Can I go to the locker, please?") + " (le casier) — " + E("Can I go to the nurse, please?") + " (l'infirmière / l'infirmerie).",
+          "<strong>Can you + verbe … , please?</strong> = je demande à <strong>quelqu'un d'autre</strong> de faire quelque chose : " + E("Can you repeat, please?") + " — " + E("Can you spell it, please?"),
+          "Des contraires : " + E("open") + " (ouvrir) ≠ " + E("close") + " (fermer) — " + E("switch on") + " (allumer) ≠ " + E("switch off") + " (éteindre).",
+          "Quand on est perdu : " + E("I don't understand.") + " (je ne comprends pas). Pour demander un mot : " + E("What's the English for « règle »?") + " → " + E("It's « ruler ».") ,
+          "Demander l'heure : " + E("What time is it, please?") + " — Demander à un camarade de se pousser : " + E("Can you step aside, please?"),
+          "N'oublie jamais <strong>please</strong> à la fin : c'est la politesse. Et le point d'interrogation, car c'est une question !"
+        ],
+        fiches: [["Puis-je aller à l'infirmerie ?","Can I go to the nurse, please?"],["Pouvez-vous répéter ?","Can you repeat, please?"],["Je ne comprends pas.","I don't understand."],["Pouvez-vous l'épeler ?","Can you spell it, please?"],["Puis-je ouvrir la fenêtre ?","Can I open the window, please?"],["Peux-tu éteindre la lumière ?","Can you switch off the light, please?"],["Quelle heure est-il ?","What time is it, please?"],["Comment dit-on « trousse » en anglais ?","What's the English for « trousse »?","What's the English for trousse?"]],
+        quiz: [
+          { q: "Comment demander « Puis-je aller à l'infirmerie ? »", options: ["Can you go to the nurse, please?", "Can I go to the nurse, please?", "I go to the nurse, please?", "Can I go to the locker, please?"], correct: 1, explain: "Can I… = permission pour moi. Nurse = infirmière / infirmerie. Locker = casier.", acceptLetter: true, sayOpts: true },
+          { q: "Le professeur parle trop vite. Que dis-tu ?", options: ["Can I repeat, please?", "Can you repeat, please?", "I repeat, please.", "What time is it?"], correct: 1, explain: "C'est au professeur de répéter : Can YOU repeat, please?", acceptLetter: true, sayOpts: true },
+          { q: "Le contraire de « open the window » est :", options: ["switch the window", "close the window", "off the window", "step the window"], correct: 1, explain: "Open (ouvrir) ≠ close (fermer).", acceptLetter: true, sayOpts: true },
+          { q: "Écoute " + E("Can you switch off the light, please?", "la phrase") + " : que demande-t-on ?", options: ["D'allumer la lumière", "D'éteindre la lumière", "D'ouvrir la fenêtre", "D'écrire la date"], correct: 1, explain: "Switch off = éteindre ; switch on = allumer.", acceptLetter: true },
+          { q: "« I don't understand » veut dire :", options: ["Je ne sais pas", "Je ne comprends pas", "Je n'entends pas", "Je ne veux pas"], correct: 1, explain: "Understand = comprendre.", acceptLetter: true },
+          { q: "Tu veux savoir comment on dit « trousse » en anglais. Tu demandes :", options: ["What's the English for « trousse »?", "Can you spell « trousse »?", "What time is « trousse »?", "I don't « trousse »."], correct: 0, explain: "What's the English for…? = Comment dit-on … en anglais ?", acceptLetter: true },
+          { q: "Complète : « Can I ___ the date on the board, please? »", options: ["read", "write", "go", "open"], correct: 1, explain: "Write = écrire. On écrit la date au tableau (board).", acceptLetter: true },
+          { q: "« The locker » c'est :", options: ["le casier", "le tableau", "l'infirmerie", "la fenêtre"], correct: 0, explain: "Locker = casier.", acceptLetter: true },
+          { q: "« Can you step aside, please? » veut dire :", options: ["Peux-tu t'asseoir ?", "Peux-tu te décaler / te pousser ?", "Peux-tu sortir ?", "Peux-tu lever la main ?"], correct: 1, explain: "Step aside = faire un pas de côté, se décaler.", acceptLetter: true },
+          { q: "Écoute " + E("What time is it, please?", "la question") + " : on demande…", options: ["la date", "l'heure", "le prénom", "l'âge"], correct: 1, explain: "Time = l'heure. What time is it? = Quelle heure est-il ?", acceptLetter: true }
+        ]
+      },
+      {
+        section: S, title: "Leçon 3 · School objects — le matériel scolaire",
+        html: enTools("Écouter le matériel") + enGrid([["a school bag","un cartable"],["a pencil case","une trousse"],["a pen","un stylo"],["a pencil","un crayon à papier"],["a rubber","une gomme"],["a ruler","une règle"],["a sharpener","un taille-crayon"],["a calculator","une calculatrice"],["a book","un livre"],["a copybook","un cahier"],["a laptop","un ordinateur portable"],["a computer","un ordinateur"]]),
+        rappels: [
+          "<strong>Attention aux faux jumeaux</strong> : " + E("a rubber") + " (une gomme) ≠ " + E("a ruler") + " (une règle). " + E("a pen") + " (un stylo) ≠ " + E("a pencil") + " (un crayon). " + E("a book") + " (un livre) ≠ " + E("a copybook") + " (un cahier).",
+          "<strong>a</strong> = un / une. Il ne change pas, que le mot soit masculin ou féminin : " + E("a ruler") + ", " + E("a pen") + ". Devant un son voyelle, on dit <strong>an</strong> : " + E("an English book") + ".",
+          "Au pluriel, on ajoute <strong>-s</strong> : " + E("one pen, two pens") + " — " + E("one ruler, three rulers") + ".",
+          "Demander ce que c'est : " + E("What's this?") + " → " + E("It's a calculator.") + " (C'est une calculatrice.)",
+          "Dire ce que j'ai : " + E("I have a pencil case.") + " — Emprunter : " + E("Can I borrow your rubber, please?") + " (Je peux emprunter ta gomme ?)",
+          "Accent : " + E("calculator", "CAL-cu-la-tor") + ", " + E("computer", "com-PU-ter") + ", " + E("sharpener", "SHAR-pe-ner") + "."
+        ],
+        fiches: [["Une gomme","a rubber"],["Une règle","a ruler"],["Une trousse","a pencil case"],["Un taille-crayon","a sharpener"],["Un cahier","a copybook"],["Un cartable","a school bag"],["Un crayon à papier","a pencil"],["Un ordinateur portable","a laptop"],["Qu'est-ce que c'est ? — C'est une calculatrice.","What's this? — It's a calculator."]],
+        quiz: [
+          { q: "Écoute " + E("a ruler", "le mot") + " : qu'est-ce que c'est ?", options: ["une gomme", "une règle", "une trousse", "un crayon"], correct: 1, explain: "Ruler = règle. Ne confonds pas avec rubber (gomme) !", acceptLetter: true },
+          { q: "Comment dit-on « une gomme » ?", options: ["a ruler", "a rubber", "a sharpener", "a pencil"], correct: 1, explain: "Rubber = gomme (en anglais britannique).", acceptLetter: true, sayOpts: true },
+          { q: "Comment dit-on « un taille-crayon » ?", options: ["a pencil case", "a calculator", "a sharpener", "a copybook"], correct: 2, explain: "To sharpen = tailler → a sharpener.", acceptLetter: true, sayOpts: true },
+          { q: "« A pencil case », c'est :", options: ["un crayon", "une trousse", "un cartable", "une boîte"], correct: 1, explain: "Pencil case = trousse (la « boîte à crayons »).", acceptLetter: true },
+          { q: "« A copybook », c'est :", options: ["un livre", "une photocopie", "un cahier", "un classeur"], correct: 2, explain: "Copybook = cahier ; book = livre.", acceptLetter: true },
+          { q: "Avec quoi écris-tu à l'encre ?", options: ["a pencil", "a pen", "a ruler", "a rubber"], correct: 1, explain: "A pen = un stylo. A pencil = un crayon à papier.", acceptLetter: true, sayOpts: true },
+          { q: "« A laptop », c'est :", options: ["un ordinateur portable", "une tablette", "une lampe", "une calculatrice"], correct: 0, explain: "Laptop = ordinateur portable ; computer = ordinateur.", acceptLetter: true },
+          { q: "« What's this? » (on montre une calculatrice). Tu réponds :", options: ["It's a calculator.", "It's calculator.", "Is a calculator.", "They're a calculator."], correct: 0, explain: "It's a + objet : It's a calculator.", acceptLetter: true, sayOpts: true },
+          { q: "Le pluriel de « one pen » est :", options: ["two pen", "two pens", "two penes", "two a pens"], correct: 1, explain: "On ajoute -s : pens.", acceptLetter: true, sayOpts: true }
+        ]
+      },
+      {
+        section: S, title: "Leçon 4 · Numbers — les nombres",
+        html: enTools("Écouter les nombres") + '<p class="es-note">Touche un nombre pour l\'entendre. Répète-le à voix haute !</p>' + enNumGrid(),
+        rappels: [
+          "Les nombres de <strong>13 à 19</strong> se terminent tous par <strong>-teen</strong> : " + E("thirteen") + ", " + E("fourteen") + ", " + E("fifteen") + "… C'est pour ça qu'un adolescent s'appelle un " + E("teenager") + " !",
+          "Les <strong>dizaines</strong> se terminent toutes par <strong>-ty</strong> : " + E("twenty") + ", " + E("thirty") + ", " + E("forty") + ", " + E("fifty") + ", " + E("sixty") + ", " + E("seventy") + ", " + E("eighty") + ", " + E("ninety") + ".",
+          "On ajoute l'unité à la dizaine avec un <strong>trait d'union</strong> : 35 = " + E("thirty-five") + ", 21 = " + E("twenty-one") + ", 99 = " + E("ninety-nine") + ".",
+          "<strong>Pièges d'orthographe</strong> : 15 <strong>fif</strong>teen et 50 <strong>fif</strong>ty (pas « five ») — 13 <strong>thir</strong>teen et 30 <strong>thir</strong>ty — 40 <strong>forty</strong> sans U (mais 4 four et 14 fourteen) — 18 eigh<strong>t</strong>een avec un seul T.",
+          "Écoute bien l'accent : " + E("thirteen", "thir-TEEN") + " (13, on appuie sur la fin) ≠ " + E("thirty", "THIR-ty") + " (30, on appuie sur le début).",
+          "100 = " + E("one hundred") + ", 200 = " + E("two hundred") + " (pas de S !), 1 000 = " + E("one thousand") + ".",
+          "Dire son âge : " + E("I'm eleven.") + " ou " + E("I'm eleven years old.") + " (en anglais, on <strong>est</strong> son âge)."
+        ],
+        fiches: [["13","thirteen"],["15","fifteen"],["40","forty"],["50","fifty"],["35","thirty-five"],["12","twelve"],["90","ninety"],["100","one hundred"],["1 000","one thousand"]],
+        quiz: [
+          { q: "Comment écrit-on 15 ?", options: ["fiveteen", "fifteen", "fifty", "fivety"], correct: 1, explain: "15 = fifteen (fif-, pas five-).", acceptLetter: true, sayOpts: true },
+          { q: "Comment écrit-on 40 ?", options: ["fourty", "forty", "fourteen", "fourtee"], correct: 1, explain: "40 = forty, sans U ! (alors que 4 = four)", acceptLetter: true, sayOpts: true },
+          { q: "Écoute " + E("thirteen", "le nombre") + " : quel nombre entends-tu ?", options: ["3", "13", "30", "33"], correct: 1, explain: "Thir-TEEN = 13. On appuie sur la fin.", acceptLetter: true },
+          { q: "Écoute " + E("fifty", "le nombre") + " : quel nombre entends-tu ?", options: ["5", "15", "50", "55"], correct: 2, explain: "FIF-ty = 50. On appuie sur le début.", acceptLetter: true },
+          { q: "Comment écrit-on 35 ?", options: ["thirty five", "thirty-five", "thirtyfive", "three-five"], correct: 1, explain: "Dizaine + trait d'union + unité : thirty-five.", acceptLetter: true, sayOpts: true },
+          { q: "Comment écrit-on 12 ?", options: ["twelve", "twoteen", "twenty", "eleven"], correct: 0, explain: "12 = twelve (11 = eleven).", acceptLetter: true, sayOpts: true },
+          { q: "Comment écrit-on 99 ?", options: ["nine-nine", "ninety-nine", "ninty-nine", "nineteen-nine"], correct: 1, explain: "90 = ninety (on garde le E) → ninety-nine.", acceptLetter: true, sayOpts: true },
+          { q: "Comment écrit-on 200 ?", options: ["two hundreds", "two hundred", "twenty hundred", "two thousand"], correct: 1, explain: "Hundred ne prend pas de S : two hundred.", acceptLetter: true, sayOpts: true },
+          { q: "Les nombres de 13 à 19 se terminent tous par :", options: ["-ty", "-teen", "-th", "-een"], correct: 1, explain: "-teen : thirteen… nineteen (d'où teenager).", acceptLetter: true },
+          { q: "« I'm twelve » veut dire :", options: ["J'ai douze ans", "J'ai vingt ans", "Je suis le douzième", "Il est midi"], correct: 0, explain: "En anglais, on dit son âge avec be : I'm twelve = j'ai douze ans.", acceptLetter: true }
+        ]
+      },
+      {
+        section: S, title: "Leçon 5 · Les nombres ordinaux, les jours, les mois et la date",
+        html: enTools("Écouter les ordinaux") + enGrid([["1st","the first","the first"],["2nd","the second","the second"],["3rd","the third","the third"],["4th","the fourth","the fourth"],["5th","the fifth","the fifth"],["8th","the eighth","the eighth"],["9th","the ninth","the ninth"],["12th","the twelfth","the twelfth"],["20th","the twentieth","the twentieth"],["21st","the twenty-first","the twenty-first"],["22nd","the twenty-second","the twenty-second"],["30th","the thirtieth","the thirtieth"]]) +
+          subHead("The days of the week") + enGrid([["Monday","lundi"],["Tuesday","mardi"],["Wednesday","mercredi"],["Thursday","jeudi"],["Friday","vendredi"],["Saturday","samedi"],["Sunday","dimanche"]]) +
+          subHead("The months of the year") + enGrid([["January","janvier"],["February","février"],["March","mars"],["April","avril"],["May","mai"],["June","juin"],["July","juillet"],["August","août"],["September","septembre"],["October","octobre"],["November","novembre"],["December","décembre"]]),
+        rappels: [
+          "On utilise les <strong>nombres ordinaux</strong> (premier, deuxième…) pour <strong>les dates</strong>.",
+          "Trois sont irréguliers : " + E("first", "1st first") + ", " + E("second", "2nd second") + ", " + E("third", "3rd third") + ". Pour les autres, on ajoute <strong>-th</strong> : " + E("fourth", "4th fourth") + ", " + E("sixth", "6th sixth") + ", " + E("tenth", "10th tenth") + ".",
+          "Petits changements : " + E("fifth") + " (five → fif), " + E("eighth") + " (un seul T), " + E("ninth") + " (pas de E), " + E("twelfth") + " (ve → f), " + E("twentieth") + " (y → ie).",
+          "L'abréviation reprend les <strong>2 dernières lettres</strong> du mot : 1<strong>st</strong> (fir<strong>st</strong>), 2<strong>nd</strong> (seco<strong>nd</strong>), 3<strong>rd</strong> (thi<strong>rd</strong>), 4<strong>th</strong>. Donc 21st, 22nd, 23rd… mais 11th, 12th, 13th !",
+          E("There are seven days in a week.") + " " + E("There are twelve months in a year.") + " En anglais, les jours et les mois prennent <strong>toujours une majuscule</strong>.",
+          "Attention à l'orthographe : <strong>Feb<u>r</u>uary</strong> (avec un R après le B), <strong>June</strong> (sans S), <strong>Wednesday</strong> se dit « wènzdeï » " + E("Wednesday") + ".",
+          "Écrire la date comme dans le cahier : <strong>Monday, September 21st</strong> ou <strong>Monday 21st September</strong>. À l'oral : " + E("Monday, the twenty-first of September") + ".",
+          "Demander la date : " + E("What's the date today?") + " → " + E("It's Friday, October the ninth.")
+        ],
+        fiches: [["1er","the first"],["2e","the second"],["3e","the third"],["5e","the fifth"],["12e","the twelfth"],["mercredi","Wednesday"],["jeudi","Thursday"],["février","February"],["Lundi 21 septembre (à l'oral)","Monday, the twenty-first of September"],["Combien de mois dans une année ?","There are twelve months in a year."]],
+        quiz: [
+          { q: "« 3rd » se lit :", options: ["the three", "the third", "the threeth", "the thirty"], correct: 1, explain: "3rd = the third (irrégulier).", acceptLetter: true, sayOpts: true },
+          { q: "« 12th » se lit :", options: ["the twelveth", "the twelfth", "the twelve", "the twentieth"], correct: 1, explain: "Twelve → twelfth : le VE devient F.", acceptLetter: true, sayOpts: true },
+          { q: "Quel jour vient après Tuesday ?", options: ["Monday", "Thursday", "Wednesday", "Friday"], correct: 2, explain: "Monday, Tuesday, Wednesday… (lundi, mardi, mercredi).", acceptLetter: true, sayOpts: true },
+          { q: "Comment écrit-on « février » ?", options: ["Febuary", "February", "Februery", "Fevrier"], correct: 1, explain: "February : n'oublie pas le R après le B !", acceptLetter: true },
+          { q: "Comment abréger 22 (vingt-deuxième) ?", options: ["22th", "22st", "22nd", "22rd"], correct: 2, explain: "Twenty-seco-nd → 22nd.", acceptLetter: true },
+          { q: "Écoute " + E("the fifth", "l'ordinal") + " : c'est…", options: ["4th", "5th", "15th", "50th"], correct: 1, explain: "The fifth = le 5e (5th).", acceptLetter: true },
+          { q: "En anglais, les jours et les mois s'écrivent :", options: ["avec une minuscule", "avec une majuscule", "en abrégé seulement", "comme on veut"], correct: 1, explain: "Toujours une majuscule : Monday, September.", acceptLetter: true },
+          { q: "Complète : « There are ___ months in a year. »", options: ["seven", "ten", "twelve", "thirty"], correct: 2, explain: "Twelve months in a year ; seven days in a week.", acceptLetter: true, sayOpts: true },
+          { q: "Écoute " + E("Thursday", "le jour") + " : c'est…", options: ["mardi", "jeudi", "samedi", "dimanche"], correct: 1, explain: "Thursday = jeudi ; Tuesday = mardi.", acceptLetter: true },
+          { q: "Comment dit-on « le 1er septembre » à l'oral ?", options: ["the one of September", "the first of September", "the oneth September", "September one"], correct: 1, explain: "The first of September.", acceptLetter: true, sayOpts: true }
+        ]
+      },
+      {
+        section: S, title: "Leçon 6 · The Addams family — la famille",
+        html: enTools("Écouter la famille") + enGrid([["father","père"],["mother","mère"],["parents","parents"],["son","fils"],["daughter","fille"],["children","enfants"],["brother","frère"],["sister","sœur"],["siblings","frères et sœurs"],["grandfather","grand-père"],["grandmother","grand-mère"],["grandparents","grands-parents"],["uncle","oncle"],["aunt","tante"],["cousin","cousin(e)"],["husband","mari"],["wife","épouse"],["butler","majordome"],["pet","animal de compagnie"]]),
+        rappels: [
+          "<strong>The Addams family</strong> : " + E("Gomez is the father and Morticia is the mother. They are the parents.") + " " + E("Wednesday is Pugsley's sister and Pugsley is Wednesday's brother. They are the children."),
+          E("Fester is Gomez's brother. He is Wednesday's and Pugsley's uncle.") + " " + E("Lurch is the family's butler.") + " " + E("Gomez is Morticia's husband. Morticia is Gomez's wife."),
+          E("The Addams family is strange.") + " (strange = weird = bizarre) — " + E("Their pet is a lion.") + " (leur animal de compagnie).",
+          "Les mots qui regroupent : father + mother = <strong>parents</strong> · grandfather + grandmother = <strong>grandparents</strong> · son + daughter = <strong>children</strong> · brothers + sisters = <strong>siblings</strong>.",
+          "<strong>Pluriel irrégulier</strong> : 1 " + E("child") + " → 2 " + E("children") + " (jamais « childs »).",
+          "Le <strong>'s</strong> montre à qui est quelqu'un ou quelque chose. On met d'abord le « propriétaire » : " + E("Wednesday's brother") + " = le frère de Wednesday. " + E("Gomez's wife") + " = la femme de Gomez.",
+          "Prononciation du <strong>TH</strong> [ð] : le bout de la langue entre les dents, et ça vibre : " + E("brother") + ", " + E("mother") + ", " + E("father") + ", " + E("the") + ". Ne dis pas « brozeur » !",
+          "Parler de sa famille : " + E("My father is Tom.") + " " + E("My uncle is Sam.") + " " + E("My cousin is Lily.") + " Pour deux personnes : " + E("My grandparents are Anna and Paul.")
+        ],
+        fiches: [["père + mère =","parents"],["frères + sœurs =","siblings"],["fils + fille =","children"],["Un enfant → des enfants","one child → two children"],["Le frère de Wednesday","Wednesday's brother"],["L'oncle","the uncle"],["La fille (de la famille)","the daughter"],["Le mari / l'épouse","the husband / the wife"],["Le majordome","the butler"]],
+        quiz: [
+          { q: "Father + mother = ?", options: ["children", "parents", "siblings", "grandparents"], correct: 1, explain: "Le père et la mère sont les parents.", acceptLetter: true, sayOpts: true },
+          { q: "Brothers + sisters = ?", options: ["cousins", "children", "siblings", "parents"], correct: 2, explain: "Siblings = les frères et sœurs.", acceptLetter: true, sayOpts: true },
+          { q: "Le pluriel de « child » est :", options: ["childs", "childes", "children", "childrens"], correct: 2, explain: "Pluriel irrégulier : one child, two children.", acceptLetter: true, sayOpts: true },
+          { q: "Complète : « Pugsley is Wednesday's ___. » (frère)", options: ["sister", "brother", "father", "uncle"], correct: 1, explain: "Brother = frère.", acceptLetter: true, sayOpts: true },
+          { q: "Comment dit-on « le frère de Gomez » ?", options: ["the brother of Gomez's", "Gomez's brother", "Gomez brother's", "brother's Gomez"], correct: 1, explain: "Propriétaire + 's + nom : Gomez's brother.", acceptLetter: true, sayOpts: true },
+          { q: "Fester est le frère de Gomez. Pour Wednesday, Fester est son…", options: ["father", "cousin", "uncle", "grandfather"], correct: 2, explain: "Le frère du père = l'oncle (uncle).", acceptLetter: true, sayOpts: true },
+          { q: "Morticia est Gomez's ___ (épouse).", options: ["husband", "wife", "sister", "daughter"], correct: 1, explain: "Wife = épouse ; husband = mari.", acceptLetter: true, sayOpts: true },
+          { q: "« Lurch is the family's butler ». Lurch est :", options: ["le cousin", "le majordome", "l'animal", "le grand-père"], correct: 1, explain: "Butler = majordome.", acceptLetter: true },
+          { q: "Pour prononcer le TH de « mother », la langue est :", options: ["contre le palais", "entre les dents", "au fond de la bouche", "derrière les lèvres"], correct: 1, explain: "TH : bout de la langue entre les dents.", acceptLetter: true },
+          { q: "Comment écrit-on « fille » (l'enfant de ses parents) ?", options: ["daugter", "doughter", "daughter", "dauther"], correct: 2, explain: "D-A-U-G-H-T-E-R : le GH ne se prononce pas.", acceptLetter: true },
+          { q: "Complète : « My grandparents ___ Rosa and Leo. »", options: ["is", "are", "am", "has"], correct: 1, explain: "Deux personnes (pluriel) → are.", acceptLetter: true, sayOpts: true }
+        ]
+      },
+      {
+        section: S, title: "Leçon 7 · Les verbes be (être) et have (avoir)",
+        html: enTools() +
+          subHead("Be au présent") + conjTable(["Pronom", "Forme pleine", "Forme contractée", "Négation"], [
+            [E("I") + " je", E("I am"), E("I'm"), E("I'm not")],
+            [E("you") + " tu / vous", E("you are"), E("you're"), E("you aren't")],
+            [E("he") + " il", E("he is"), E("he's"), E("he isn't")],
+            [E("she") + " elle", E("she is"), E("she's"), E("she isn't")],
+            [E("it") + " (objet, animal)", E("it is"), E("it's"), E("it isn't")],
+            [E("we") + " nous", E("we are"), E("we're"), E("we aren't")],
+            [E("they") + " ils / elles", E("they are"), E("they're"), E("they aren't")]
+          ]) +
+          subHead("Have au présent") + conjTable(["Pronom", "Affirmation", "Négation"], [
+            ["I", E("I have a brother."), E("I don't have a brother.")],
+            ["you", E("you have a sister."), E("you don't have a sister.")],
+            ["he / she / it", E("he has a pet.", "he <strong>has</strong> a pet."), E("he doesn't have a pet.", "he <strong>doesn't</strong> have a pet.")],
+            ["we / they", E("we have a cousin."), E("we don't have a cousin.")]
+          ]),
+        rappels: [
+          "<strong>I</strong> (je) s'écrit <strong>toujours en majuscule</strong>. <strong>He</strong> = un garçon/homme, <strong>she</strong> = une fille/femme, <strong>it</strong> = un objet ou un animal.",
+          "On utilise <strong>be</strong> pour dire <strong>ce que l'on est</strong> : " + E("I am a pupil.") + " (élève) " + E("He is tall.") + " " + E("They are strange."),
+          "En anglais, pour dire <strong>son âge</strong>, on utilise <strong>be</strong> (pas have !) : " + E("I am eleven.") + " = J'ai onze ans.",
+          "Négation de be : on ajoute <strong>not</strong> : " + E("I'm not scared.") + " " + E("She isn't tall.") + " " + E("We aren't cousins.") + " (isn't = is not, aren't = are not)",
+          "On utilise <strong>have</strong> pour dire <strong>ce que l'on a</strong> (famille, objets, animaux) : " + E("I have a brother.") + " " + E("She has a pet."),
+          "Avec <strong>he / she / it</strong>, have devient <strong>has</strong> : " + E("Gomez has a wife.") + " " + E("Morticia has long hair."),
+          "Négation de have : <strong>don't have</strong> (do not have) — mais avec he / she / it : <strong>doesn't have</strong> (does not have) : " + E("He doesn't have a sister.") + " ⚠ Dans le cahier, il est écrit « he / she / it don't have » : c'est une erreur, on dit bien <strong>doesn't have</strong>.",
+          "Le truc à retenir : avec <strong>he / she / it</strong>, tout prend un <strong>S</strong> : i<strong>s</strong>, ha<strong>s</strong>, doe<strong>s</strong>n't."
+        ],
+        fiches: [["Je suis (forme pleine / contractée)","I am / I'm"],["Il est (forme pleine / contractée)","he is / he's"],["Nous ne sommes pas","we aren't"],["J'ai 11 ans","I am eleven."],["Elle a un animal","She has a pet."],["Il n'a pas de sœur","He doesn't have a sister."],["Je n'ai pas de frère","I don't have a brother."],["Ils sont bizarres","They are strange."]],
+        quiz: [
+          { q: "Complète : « I ___ a pupil. »", options: ["is", "are", "am", "have"], correct: 2, explain: "Avec I : am.", acceptLetter: true, sayOpts: true },
+          { q: "Complète : « They ___ cousins. »", options: ["is", "are", "am", "has"], correct: 1, explain: "Avec they : are.", acceptLetter: true, sayOpts: true },
+          { q: "Complète : « She ___ a pet. »", options: ["have", "has", "is", "are"], correct: 1, explain: "Avec he / she / it, have devient has.", acceptLetter: true, sayOpts: true },
+          { q: "Comment dit-on « J'ai onze ans » ?", options: ["I have eleven.", "I am eleven.", "I has eleven.", "I'm have eleven."], correct: 1, explain: "En anglais, l'âge se dit avec be : I am eleven.", acceptLetter: true, sayOpts: true },
+          { q: "La forme contractée de « he is » est :", options: ["he'is", "he's", "hes", "he're"], correct: 1, explain: "He is → he's (l'apostrophe remplace le i).", acceptLetter: true, sayOpts: true },
+          { q: "La négation de « we are » est :", options: ["we isn't", "we don't", "we aren't", "we not are"], correct: 2, explain: "We are not → we aren't.", acceptLetter: true, sayOpts: true },
+          { q: "Comment dit-on « Il n'a pas de frère » ?", options: ["He don't have a brother.", "He doesn't have a brother.", "He isn't have a brother.", "He hasn't a brother no."], correct: 1, explain: "Avec he : doesn't have. (« he don't have » est faux !)", acceptLetter: true, sayOpts: true },
+          { q: "Complète au négatif : « I ___ a sister. »", options: ["doesn't have", "don't have", "am not have", "isn't"], correct: 1, explain: "Avec I : don't have.", acceptLetter: true, sayOpts: true },
+          { q: "Pour parler de Morticia, on utilise le pronom :", options: ["he", "she", "it", "they"], correct: 1, explain: "Morticia est une femme → she.", acceptLetter: true },
+          { q: "Complète : « It ___ a big house. »", options: ["are", "am", "is", "have"], correct: 2, explain: "Avec it : is.", acceptLetter: true, sayOpts: true },
+          { q: "Quelle phrase est correcte ?", options: ["Gomez have a moustache.", "Gomez has a moustache.", "Gomez is a moustache.", "Gomez are a moustache."], correct: 1, explain: "Gomez = he → has.", acceptLetter: true, sayOpts: true }
+        ]
+      },
+      {
+        section: S, title: "Leçon 8 · Physical description — décrire quelqu'un",
+        html: enTools("Écouter tout le vocabulaire") +
+          subHead("Height &amp; build — la taille et la silhouette") + enGrid([["tall","grand"],["of medium height","de taille moyenne"],["short","petit"],["tiny","minuscule"],["slim","mince"],["thin","maigre"],["of medium build","de corpulence moyenne"],["plump","potelé"],["big / fat","gros"],["strong","fort"]]) +
+          subHead("Hair — les cheveux") + enGrid([["long hair","cheveux longs"],["short hair","cheveux courts"],["of medium length","mi-longs"],["straight hair","cheveux raides"],["curly hair","cheveux bouclés"],["wavy hair","cheveux ondulés"],["frizzy hair","cheveux frisés"],["dark hair","cheveux bruns"],["fair / blonde hair","cheveux blonds"],["red / ginger hair","cheveux roux"],["grey hair","cheveux gris"],["bald","chauve"],["braids","des tresses"]]) +
+          subHead("Face — le visage") + enGrid([["a round face","un visage rond"],["a square face","un visage carré"],["a funny face","une drôle de tête"],["big blue eyes","de grands yeux bleus"],["small green eyes","de petits yeux verts"],["a big nose","un grand nez"],["a pointed nose","un nez pointu"],["a turned-up nose","un nez retroussé"],["a crooked nose","un nez tordu"],["a moustache","une moustache"],["a big smile","un grand sourire"],["pale skin","peau pâle"],["dark skin","peau foncée"]]) +
+          subHead("Looks &amp; personality — l'allure et le caractère") + enGrid([["handsome","beau (homme)"],["pretty","jolie"],["beautiful","belle"],["good-looking","beau / belle"],["cute","mignon"],["ugly","laid"],["elegant","élégant"],["creepy / scary / spooky","effrayant"],["weird / strange","bizarre"],["eccentric","excentrique"],["nice","gentil"],["mean / cruel","méchant"],["smart / intelligent","intelligent"]]),
+        rappels: [
+          "Demander qui c'est : " + E("Who is he?") + " → " + E("He is Gomez.") + " — " + E("Who is she?") + " → " + E("She is Morticia."),
+          "<strong>La règle d'or</strong> : <strong>be</strong> pour la taille, la silhouette et le caractère : " + E("He is tall and big.") + " " + E("She is tall and slim.") + " " + E("He is eccentric.") + " — <strong>have</strong> pour les parties du corps : " + E("He has black hair, big eyes and a moustache.") + " " + E("She has long black hair and pale skin."),
+          "⚠ Dans le cahier, il est écrit « He is black hair » : c'est une erreur. Les cheveux, on les <strong>a</strong> : " + E("He has black hair.") + ".",
+          "L'adjectif se place <strong>avant le nom</strong> et ne prend jamais de S : " + E("black eyes") + " (pas « blacks eyes »). Avec deux adjectifs : <strong>la taille avant la couleur</strong> : " + E("long black hair") + ", " + E("big blue eyes") + ".",
+          "<strong>Hair</strong> (les cheveux) est au singulier en anglais : " + E("She has long hair.") + " (jamais « hairs »). Il se prononce « hèr » " + E("hair") + ".",
+          "Des contraires : " + E("tall") + " ≠ " + E("short") + " · " + E("long") + " ≠ " + E("short") + " · " + E("pale skin") + " ≠ " + E("dark skin") + " · " + E("nice") + " ≠ " + E("mean") + " · " + E("cute") + " ≠ " + E("ugly") + " · " + E("fast") + " ≠ " + E("slow") + " · " + E("attractive") + " ≠ " + E("unattractive") + ".",
+          "Des synonymes : " + E("creepy") + " = " + E("scary") + " = " + E("spooky") + " (effrayant) · " + E("weird") + " = " + E("strange") + " (bizarre) · " + E("smart") + " = " + E("intelligent") + " · " + E("cruel") + " = " + E("mean") + ".",
+          "Pour un homme, on dit plutôt " + E("handsome") + " ; pour une femme " + E("pretty") + " ou " + E("beautiful") + ". " + E("good-looking") + " marche pour les deux.",
+          "Prononciation : " + E("scary", "scary « skèri »") + ", " + E("weird", "weird « wiird »") + ", " + E("pale", "pale « pèïl »") + ", " + E("eccentric", "eccentric « ik-SEN-trik »") + ", " + E("elegant", "elegant « ÈL-i-gant »") + "."
+        ],
+        fiches: [["Il a les cheveux noirs.","He has black hair."],["Elle est grande et mince.","She is tall and slim."],["Elle a de longs cheveux noirs.","She has long black hair."],["Cheveux bouclés","curly hair"],["Chauve","bald"],["Des tresses","braids"],["Effrayant (3 mots)","creepy / scary / spooky"],["Bizarre (2 mots)","weird / strange"],["Gentil ≠ méchant","nice ≠ mean"],["Qui est-ce ? (une fille)","Who is she?"]],
+        quiz: [
+          { q: "Complète : « He ___ black hair. »", options: ["is", "has", "are", "have"], correct: 1, explain: "Les cheveux sont une partie du corps → have ; avec he → has.", acceptLetter: true, sayOpts: true },
+          { q: "Complète : « She ___ tall and slim. »", options: ["has", "is", "have", "are"], correct: 1, explain: "La taille et la silhouette → be ; avec she → is.", acceptLetter: true, sayOpts: true },
+          { q: "Quelle phrase est correcte ?", options: ["She has black long hair.", "She has long black hair.", "She is long black hair.", "She has long black hairs."], correct: 1, explain: "Taille avant couleur, hair au singulier, et have pour le corps.", acceptLetter: true, sayOpts: true },
+          { q: "Le contraire de « tall » est :", options: ["slim", "short", "big", "long"], correct: 1, explain: "Tall (grand) ≠ short (petit).", acceptLetter: true, sayOpts: true },
+          { q: "Un synonyme de « weird » est :", options: ["nice", "strange", "smart", "pretty"], correct: 1, explain: "Weird = strange = bizarre.", acceptLetter: true, sayOpts: true },
+          { q: "« Curly hair », ce sont des cheveux…", options: ["raides", "bouclés", "courts", "roux"], correct: 1, explain: "Curly = bouclés ; straight = raides.", acceptLetter: true },
+          { q: "Écoute " + E("bald", "le mot") + " : ça veut dire…", options: ["barbu", "chauve", "blond", "grand"], correct: 1, explain: "Bald = chauve.", acceptLetter: true },
+          { q: "Le contraire de « pale skin » est :", options: ["dark skin", "black hair", "fair skin", "big skin"], correct: 0, explain: "Pale (pâle) ≠ dark (foncé).", acceptLetter: true, sayOpts: true },
+          { q: "Comment dit-on « méchant » ?", options: ["nice", "smart", "mean", "cute"], correct: 2, explain: "Mean = cruel = méchant ; nice = gentil.", acceptLetter: true, sayOpts: true },
+          { q: "Pour dire qu'un homme est beau, on dit plutôt :", options: ["pretty", "handsome", "cute", "ugly"], correct: 1, explain: "Handsome pour un homme ; pretty / beautiful pour une femme.", acceptLetter: true, sayOpts: true },
+          { q: "Écoute " + E("braids", "le mot") + " : ce sont…", options: ["des lunettes", "des tresses", "des boucles d'oreilles", "des sourcils"], correct: 1, explain: "Braids = des tresses (comme Wednesday !).", acceptLetter: true },
+          { q: "« Morticia is creepy » veut dire qu'elle est :", options: ["élégante", "effrayante", "gentille", "petite"], correct: 1, explain: "Creepy = scary = spooky = effrayant.", acceptLetter: true }
+        ]
+      }
+    ];
   }
 
   const Speech = (function(){
@@ -2069,7 +2529,22 @@
     return { say, playAll, stop, toggleSlow, sync };
   })();
 
+  function flipFiche(f){ f.classList.toggle("is-flipped"); }
+  document.addEventListener("keydown", (e) => {
+    const f = e.target.closest && e.target.closest(".fiche");
+    if(f && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); flipFiche(f); }
+  });
   document.addEventListener("click", (e) => {
+    const pp = e.target.closest(".print-poster");
+    if(pp){
+      document.body.classList.add("print-poster-mode");
+      const done = () => { document.body.classList.remove("print-poster-mode"); window.removeEventListener("afterprint", done); };
+      window.addEventListener("afterprint", done);
+      window.print();
+      return;
+    }
+    const fiche = e.target.closest(".fiche");
+    if(fiche && !e.target.closest("[data-say]")){ flipFiche(fiche); return; }
     const all = e.target.closest(".say-all");
     if(all){ e.preventDefault(); Speech.playAll(all); return; }
     const sp = e.target.closest(".speed-toggle");
@@ -2087,7 +2562,7 @@
 
   // La vue "classeur" (page d'accueil) est la page de base de l'historique :
   // c'est là que le bouton retour / le balayage doit ramener en dernier lieu.
-  history.replaceState({ view: "cover" }, "", location.pathname + location.search);
+  safeHistory("replaceState", { view: "cover" }, "", location.pathname + location.search);
 
   // Lien direct vers une matière : on l'ouvre par-dessus, avec la page
   // d'accueil juste en dessous dans l'historique.
