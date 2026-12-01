@@ -1,1 +1,390 @@
-[]
+[
+  {
+    "id": "anglais-maison-2026-12-01",
+    "subject": "Anglais",
+    "date": "2026-12-01",
+    "title": "The house and furniture",
+    "revision": [
+      "Génitif : Emily’s hat = le chapeau d’Emily. My brothers’ bedroom : pluriel terminé par s, apostrophe seule. He’s eleven = he is ; he’s got = he has.",
+      "There is + singulier ; there are + pluriel. There is a bed. There are two chairs.",
+      "I → my ; you → your ; he → his ; she → her ; we → our ; they → their. Le déterminant dépend du possesseur.",
+      "Rooms : kitchen (cuisine), bedroom (chambre), dining room (salle à manger), living room (salon), bathroom (salle de bains), study (bureau), attic (grenier), basement (sous-sol).",
+      "Furniture : bed (lit), chair (chaise), armchair (fauteuil), sofa/couch (canapé), desk (bureau), bookcase (bibliothèque), rug (tapis), lamp (lampe), table (table).",
+      "Place : in (dans), on (sur), under (sous), over (au-dessus), between (entre), next to (à côté), behind (derrière), in front of (devant), opposite (en face), inside (à l’intérieur), outside (à l’extérieur), in the middle of (au milieu).",
+      "Description : big/large (grand), huge (immense), tiny (minuscule), dark (sombre), scary/spooky (effrayant), colourful (coloré), cosy (douillet). Enid’s side is colourful; Wednesday’s side is dark."
+    ],
+    "tests": [
+      [
+        {
+          "q": "Traduis « cuisine ».",
+          "answers": [
+            "kitchen"
+          ],
+          "explain": "Kitchen = cuisine."
+        },
+        {
+          "q": "Complète : There ___ a bed.",
+          "answers": [
+            "is"
+          ],
+          "explain": "Un lit : singulier."
+        },
+        {
+          "q": "Le livre de Mia : Mia___ book.",
+          "answers": [
+            "'s",
+            "’s"
+          ],
+          "explain": "Le possesseur singulier prend 's."
+        },
+        {
+          "q": "She has a room. ___ room is dark.",
+          "answers": [
+            "her"
+          ],
+          "explain": "She → her."
+        },
+        {
+          "q": "Traduis « sous ».",
+          "answers": [
+            "under"
+          ],
+          "explain": "Under = sous."
+        },
+        {
+          "q": "Traduis « fauteuil ».",
+          "answers": [
+            "armchair"
+          ],
+          "explain": "Armchair = fauteuil."
+        },
+        {
+          "q": "There ___ two windows.",
+          "answers": [
+            "are"
+          ],
+          "explain": "Deux fenêtres : pluriel."
+        },
+        {
+          "q": "Traduis « grenier ».",
+          "answers": [
+            "attic"
+          ],
+          "explain": "Attic = grenier."
+        },
+        {
+          "q": "Traduis « à côté de ».",
+          "answers": [
+            "next to"
+          ],
+          "explain": "Next to = à côté de."
+        },
+        {
+          "q": "He has a desk. ___ desk is large.",
+          "answers": [
+            "his"
+          ],
+          "explain": "He → his."
+        }
+      ],
+      [
+        {
+          "q": "Traduis « salle à manger ».",
+          "answers": [
+            "dining room"
+          ],
+          "explain": "Dining room = salle à manger."
+        },
+        {
+          "q": "There ___ many rooms.",
+          "answers": [
+            "are"
+          ],
+          "explain": "Many rooms est pluriel."
+        },
+        {
+          "q": "Le frère de William : William___ brother.",
+          "answers": [
+            "'s",
+            "’s"
+          ],
+          "explain": "On ajoute 's au prénom."
+        },
+        {
+          "q": "We have a house. ___ house is big.",
+          "answers": [
+            "our"
+          ],
+          "explain": "We → our."
+        },
+        {
+          "q": "Traduis « entre ».",
+          "answers": [
+            "between"
+          ],
+          "explain": "Between = entre."
+        },
+        {
+          "q": "Traduis « plafond ».",
+          "answers": [
+            "ceiling"
+          ],
+          "explain": "Ceiling = plafond."
+        },
+        {
+          "q": "Traduis « canapé ».",
+          "answers": [
+            "sofa",
+            "couch"
+          ],
+          "explain": "Sofa et couch signifient canapé."
+        },
+        {
+          "q": "There ___ a piano in the living room.",
+          "answers": [
+            "is"
+          ],
+          "explain": "A piano est singulier."
+        },
+        {
+          "q": "Traduis « derrière ».",
+          "answers": [
+            "behind"
+          ],
+          "explain": "Behind = derrière."
+        },
+        {
+          "q": "Traduis « confortable ».",
+          "answers": [
+            "comfortable",
+            "cosy",
+            "cozy"
+          ],
+          "explain": "Comfortable = confortable ; cosy = douillet."
+        }
+      ],
+      [
+        {
+          "q": "Traduis « sous-sol ».",
+          "answers": [
+            "basement"
+          ],
+          "explain": "Basement = sous-sol."
+        },
+        {
+          "q": "Traduis « devant ».",
+          "answers": [
+            "in front of"
+          ],
+          "explain": "In front of = devant."
+        },
+        {
+          "q": "Les chambres des garçons : the boys___ bedrooms.",
+          "answers": [
+            "'",
+            "’"
+          ],
+          "explain": "Un pluriel terminé par s prend seulement une apostrophe."
+        },
+        {
+          "q": "They have a garden. ___ garden is huge.",
+          "answers": [
+            "their"
+          ],
+          "explain": "They → their."
+        },
+        {
+          "q": "There ___ a pumpkin on the table.",
+          "answers": [
+            "is"
+          ],
+          "explain": "A pumpkin est singulier."
+        },
+        {
+          "q": "Traduis « bibliothèque » (meuble).",
+          "answers": [
+            "bookcase"
+          ],
+          "explain": "Bookcase = meuble bibliothèque."
+        },
+        {
+          "q": "Traduis « fenêtre ».",
+          "answers": [
+            "window"
+          ],
+          "explain": "Window = fenêtre."
+        },
+        {
+          "q": "Traduis « à l'étage ».",
+          "answers": [
+            "upstairs"
+          ],
+          "explain": "Upstairs = à l'étage."
+        },
+        {
+          "q": "Traduis « en face de ».",
+          "answers": [
+            "opposite"
+          ],
+          "explain": "Opposite = en face de."
+        },
+        {
+          "q": "Dans « He's eleven », 's signifie quoi en anglais ?",
+          "answers": [
+            "is"
+          ],
+          "explain": "He's eleven = He is eleven."
+        }
+      ],
+      [
+        {
+          "q": "Traduis « salle de bains ».",
+          "answers": [
+            "bathroom"
+          ],
+          "explain": "Bathroom = salle de bains."
+        },
+        {
+          "q": "I have a lamp. ___ lamp is yellow.",
+          "answers": [
+            "my"
+          ],
+          "explain": "I → my."
+        },
+        {
+          "q": "There ___ beautiful curtains.",
+          "answers": [
+            "are"
+          ],
+          "explain": "Curtains est pluriel."
+        },
+        {
+          "q": "Traduis « sur ».",
+          "answers": [
+            "on"
+          ],
+          "explain": "On = sur, avec contact."
+        },
+        {
+          "q": "Traduis « bureau » (meuble).",
+          "answers": [
+            "desk"
+          ],
+          "explain": "Desk = meuble ; study = pièce."
+        },
+        {
+          "q": "Traduis « bureau » (pièce).",
+          "answers": [
+            "study"
+          ],
+          "explain": "Study = pièce de travail."
+        },
+        {
+          "q": "Le lit d'Enid : Enid___ bed.",
+          "answers": [
+            "'s",
+            "’s"
+          ],
+          "explain": "Le prénom singulier prend 's."
+        },
+        {
+          "q": "Traduis « à l'extérieur ».",
+          "answers": [
+            "outside"
+          ],
+          "explain": "Outside = à l'extérieur."
+        },
+        {
+          "q": "Traduis « minuscule ».",
+          "answers": [
+            "tiny"
+          ],
+          "explain": "Tiny = minuscule."
+        },
+        {
+          "q": "Dans « He's got a bed », 's signifie quoi en anglais ?",
+          "answers": [
+            "has"
+          ],
+          "explain": "He's got = He has got."
+        }
+      ],
+      [
+        {
+          "q": "Traduis « salon ».",
+          "answers": [
+            "living room"
+          ],
+          "explain": "Living room = salon."
+        },
+        {
+          "q": "You have a chair. ___ chair is red.",
+          "answers": [
+            "your"
+          ],
+          "explain": "You → your."
+        },
+        {
+          "q": "There ___ three lamps in the bedroom.",
+          "answers": [
+            "are"
+          ],
+          "explain": "Three lamps est pluriel."
+        },
+        {
+          "q": "Traduis « au milieu de ».",
+          "answers": [
+            "in the middle of"
+          ],
+          "explain": "In the middle of = au milieu de."
+        },
+        {
+          "q": "Traduis « les escaliers ».",
+          "answers": [
+            "stairs",
+            "the stairs"
+          ],
+          "explain": "Stairs = escaliers."
+        },
+        {
+          "q": "La chambre de Wednesday : traduis en anglais.",
+          "answers": [
+            "Wednesday's bedroom",
+            "Wednesday’s bedroom"
+          ],
+          "explain": "Possesseur + 's + objet possédé."
+        },
+        {
+          "q": "Traduis « tapis ».",
+          "answers": [
+            "rug"
+          ],
+          "explain": "Rug = tapis."
+        },
+        {
+          "q": "Traduis « sombre ».",
+          "answers": [
+            "dark"
+          ],
+          "explain": "Dark = sombre."
+        },
+        {
+          "q": "Traduis « à gauche ».",
+          "answers": [
+            "on the left"
+          ],
+          "explain": "On the left = à gauche."
+        },
+        {
+          "q": "Traduis « Il y a un chat sur le fauteuil ».",
+          "answers": [
+            "there is a cat on the armchair",
+            "there's a cat on the armchair",
+            "there’s a cat on the armchair"
+          ],
+          "explain": "There is + singulier ; on = sur."
+        }
+      ]
+    ]
+  }
+]
