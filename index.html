@@ -456,6 +456,11 @@ function drawResults() {
     const actions=el('div',panel,undefined,'lesson-links');
     courseLink(actions,'Ouvrir la fiche de révision','#revisions');
   }
+  const physics=el('section',catalog,undefined,'panel');
+  el('h2',physics,'Physique-chimie');
+  el('p',physics,'DST original · 50 minutes');
+  const physicsLink=el('a',physics,'Ouvrir le DST de physique-chimie');
+  physicsLink.href='./dst-physique-chimie.html';
   const transfer=el('details',catalog,undefined,'legacy');
   el('summary',transfer,'Importer les notes du site actuel');
   el('p',transfer,'Sur le site GitHub Pages et dans le navigateur où les évaluations ont été faites, ouvre la console des outils de développement. Exécute cette lecture et copie le JSON affiché.');
