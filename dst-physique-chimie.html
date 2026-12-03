@@ -34,6 +34,24 @@ table{width:100%;border-collapse:collapse;table-layout:fixed}td,th{border:1px so
 .conversion-table{min-width:20rem}
 table.etats th[scope="row"]{text-align:left;width:40%}
 @media(max-width:34rem){.bar{padding:.5rem .7rem;gap:.35rem}main{padding:.7rem}.bar div{display:flex;gap:.25rem}}
+#finish,#confirm-submit{background:var(--accent);color:var(--on);font-weight:750}
+textarea{overflow:auto;overflow-wrap:anywhere;scroll-margin-top:9rem}
+.actions{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:.7rem;max-inline-size:min(30rem,calc(100% - 2rem))}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+.grade-item{border-top:1px solid var(--line);padding:.7rem 0}
+.grade-item p{margin:.35rem 0}
+.grade-item input{width:7ch}
+.grade-item label{display:block}
+.grade-section{padding:0;border:0}
+#review-error:not(:empty){border-left:4px solid var(--accent);padding-left:.6rem}
+@media print{
+  header,button,#intro,.parent-controls,.table-wrap,.submitted #paper{display:none!important}
+  *{color:#000!important;background:#fff!important}
+  main{max-width:none;padding:0}
+  .grade-item{break-inside:avoid}
+  textarea{height:auto!important;min-height:0;white-space:pre-wrap}
+}
 </style>
 </head>
 <body>
@@ -48,11 +66,11 @@ table.etats th[scope="row"]{text-align:left;width:40%}
 <main>
 <h1>DST de physique-chimie</h1>
 <p class="meta">Classe de 6ème | Durée : 50 minutes | Barème : /20 (+3 points de bonus) | Calculatrice autorisée</p>
-<p id="intro">Le chronomètre démarre au clic et continue si tu recharges la page. Tes réponses restent dans ce navigateur.</p>
+<p id="intro">Le chronomètre démarre au clic et continue si tu recharges la page. Tu peux remettre ta copie avant la fin. Tes réponses restent dans ce navigateur.</p>
 <button type="button" id="start">Démarrer</button>
 <p id="status" role="status"></p>
 <fieldset id="paper" disabled hidden>
-<p><strong>Les réponses doivent êtres rédigées directement sur la copie d’examen</strong></p>
+<p><strong>Les réponses doivent être rédigées directement sur la copie d’examen</strong></p>
 <section><h2>Exercice 1 : Conversions <small>(4 points)</small></h2>
 <p><strong>Convertis</strong> les volumes suivants (tu peux t’aider du tableau de conversion). 0,5 point par ligne.</p>
 <ol class="conversion" id="conversions"></ol>
@@ -91,6 +109,30 @@ table.etats th[scope="row"]{text-align:left;width:40%}
 <li><label for="bonus2">Le glaçon flotte-t-il ou coule-t-il ? Justifie. <i>(1,5 pt)</i></label><textarea id="bonus2"></textarea></li>
 </ol></section>
 </fieldset>
+<div class="actions" id="turn-in" hidden>
+  <button type="button" id="finish">Terminer l’évaluation</button>
+</div>
+<dialog id="confirmation" aria-labelledby="confirm-title">
+  <h2 id="confirm-title">Remettre ta copie ?</h2>
+  <p>Le chrono s’arrêtera et tes réponses ne pourront plus être modifiées.</p>
+  <div class="actions">
+    <button type="button" id="cancel-submit" autofocus>Continuer l’évaluation</button>
+    <button type="button" id="confirm-submit">Remettre définitivement</button>
+  </div>
+</dialog>
+<section id="results" aria-labelledby="results-title" hidden>
+  <h2 id="results-title" tabindex="-1">Résultat et correction</h2>
+  <p id="grade" role="status"></p>
+  <p id="grade-detail"></p>
+  <p class="meta">Le détail de l’exercice 3 totalise 10 points alors que son en-tête en annonce 11,5. Dans cette version, son score est ramené sur 11,5 au prorata, sans ajouter de points fixes.</p>
+  <p class="actions">
+    <button type="button" id="print-copy">Imprimer / Enregistrer en PDF</button>
+    <button type="button" id="show-review" aria-expanded="false" aria-controls="review-actions grade-items">Ouvrir la révision parent</button>
+  </p>
+  <p id="review-actions" class="parent-controls" hidden>Vérifiez les réponses libres et ajustez les points si nécessaire. Pour valider une réponse, renseignez ses points puis cliquez sur « Enregistrer les points ». Les réponses d’origine restent intactes.</p>
+  <p id="review-error" role="alert"></p>
+  <div id="grade-items"></div>
+</section>
 </main>
 <script>
 'use strict';
@@ -144,67 +186,299 @@ byId('reset').onclick=()=>setScale(100);
 
 const duration=50*60*1000;
 const key='classeur-dst-physique-original-v1';
-const paper=byId('paper');
-const status=byId('status');
-const start=byId('start');
-const clock=byId('clock');
+const paper=byId('paper'), status=byId('status'), start=byId('start'), clock=byId('clock');
+const dialog=byId('confirmation'), results=byId('results');
 const fields=[...paper.querySelectorAll('input,textarea')];
-let deadline=0;
+const format=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:2});
+const fmt=n=>format.format(n);
+const mark=(points,pending=false)=>({points,pending});
+let active=null, broken=false, reviewOpen=false, displayedSubmission=null;
+const tidy=value=>String(value??'').normalize('NFKC').toLowerCase().replace(/\u2212/g,'-').trim();
+const fold=value=>tidy(value).normalize('NFD').replace(/\p{Diacritic}/gu,'');
+const num='[+-]?(?:\\d{1,3}(?:[ \\u00a0\\u202f]\\d{3})+|\\d+)(?:[,.]\\d+)?';
+const units={
+  ml:'ml|millilitres?', l:'l|litres?', cl:'cl|centilitres?', g:'g|grammes?',
+  cm3:'cm[ ^]*3|centim[eè]tres? cubes?'
+};
+const naked=(s,unit)=>tidy(s).match(new RegExp('^('+num+')\\s*(?:'+(units[unit]??'(?!)')+')?\\s*[.!]?$', 'u'));
+const number=s=>Number(s.replace(/\s/g,'').replace(',','.'));
+const same=(a,b)=>Math.abs(a-b)<1e-8;
+const finishExpr=(s,unit)=>{
+  const tail=tidy(s).split('=').at(-1).trim();
+  const direct=naked(tail,unit);
+  if(direct||unit!=='g')return direct;
+  const prose=tail.match(new RegExp("^(?:la masse de l[’']air(?: ajout[ée])? (?:est(?: de)?|vaut|p[eè]se)|l[’']air(?: ajout[ée])? p[eè]se)\\s+(.+)$", 'u'));
+  return prose?naked(prose[1],unit):null;
+};
+function numeric(expected,unit,{partialPattern,partialPoints=0}={}){
+  return (s,max)=>{
+    if(!s.trim())return mark(0);
+    const m=finishExpr(s,unit);
+    if(m&&same(number(m[1]),expected))return mark(max);
+    const partial=partialPattern?.test(tidy(s).replace(/\s/g,''));
+    return mark(partial?partialPoints:0,!m||Boolean(partial)||s.includes('='));
+  };
+}
+const rubric=[];
+const add=(id,label,group,max,solution,check,ids=[id])=>rubric.push({id,label,group,max,solution,check,ids});
+[
+  [2500,'ml','2 500 mL'],[.35,'l','0,35 L'],[40,'ml','40 mL'],[1,'l','1 L'],
+  [3,'l','3 L'],[750,'cm3','750 cm³'],[1200,'l','1 200 L'],[50,'cl','50 cL']
+].forEach(([v,u,solution],i)=>add('conv'+i,'Conversion '+(i+1),1,.5,solution,
+  (s,max)=>{if(!s.trim())return mark(0);const m=naked(s,u);return m?mark(same(number(m[1]),v)?max:0):mark(0,true);}));
+[
+  ['A une forme propre',['oui','non','non']],
+  ['A un volume propre',['oui','oui','non']],
+  ['Est facilement compressible',['non','non','oui']]
+].forEach(([label,expected],row)=>{
+  const ids=expected.map((_,col)=>'state'+row+'-'+col);
+  add('states'+row,label,2,.5,expected.join(' / ')+' (solide / liquide / gaz).',
+    (_,max,answers)=>{
+      const actual=ids.map(id=>tidy(answers[id]).replace(/[.!]$/,''));
+      if(actual.every((x,i)=>x===expected[i]))return mark(max);
+      return mark(0,actual.some(x=>x&&!['oui','non'].includes(x)));
+    },ids);
+});
+const reviewable=(s)=>mark(0,Boolean(s.trim()));
+add('air1','Masse de l’air ajouté',2,1.5,'594 − 580 = 14 g.',
+  numeric(14,'g',{partialPattern:/594-580/i,partialPoints:.75}));
+add('air2','Conclusion sur l’air',2,1.5,'L’air a une masse : le ballon gonflé pèse 14 g de plus. L’air est donc de la matière.',reviewable);
+add('cube1','Volume calculé par Rose',3,2,'V = 1 × 1 × 1 = 1 cm³.',
+  numeric(1,'cm3',{partialPattern:/1[×x*]1[×x*]1|1\^?3/i,partialPoints:1}));
+function volumePair(s){
+  if(!s.trim())return mark(0);
+  const a=tidy(s);
+  function amount(unit){
+    const hits=[...a.matchAll(new RegExp('('+num+')\\s*(?:'+units[unit]+')(?![\\p{L}\\d])','gu'))];
+    return hits.length?number(hits.at(-1)[1]):null;
+  }
+  const ml=amount('ml'), cm3=amount('cm3');
+  const oneMl=ml!==null&&same(ml,1), oneCm=cm3!==null&&same(cm3,1);
+  if(oneMl&&oneCm)return mark(2);
+  return mark((oneMl?1:0)+(oneCm?1:0),true);
+}
+add('cube2','Volume mesuré par Karim',3,2,'41 − 40 = 1 mL, soit 1 cm³.',volumePair);
+add('cube3','Comparaison des méthodes',3,1.5,'Oui. Les cubes sont identiques et les deux méthodes mesurent le volume d’un cube : 1 cm³.',reviewable);
+add('cube4','Densité du cuivre',3,1.5,'8,9 ÷ 1 = 8,9. La densité est sans unité.',
+  numeric(8.9,null,{partialPattern:/8[,.]9[÷/]/,partialPoints:.75}));
+add('cube5','Flottabilité du cube',3,1.5,'Il coule : sa densité (8,9) est supérieure à celle de l’eau (1).',reviewable);
+add('cube6','Volume du caillou',3,1.5,'Choisir le déplacement d’eau : immerger le caillou et soustraire le volume initial du volume final. Une formule de cube ne convient pas à cette forme.',reviewable);
+add('bonus1','Densité de la glace',4,1.5,'18 ÷ 20 = 0,9. La densité est sans unité.',
+  numeric(.9,null,{partialPattern:/18[÷/]20/,partialPoints:.75}));
+add('bonus2','Flottabilité du glaçon',4,1.5,'Il flotte : sa densité (0,9) est inférieure à celle de l’eau (1).',reviewable);
+
 function read(){
   const raw=localStorage.getItem(key);
-  if(!raw)return null;
+  if(raw===null)return null;
   const saved=JSON.parse(raw);
-  if(!Number.isFinite(saved.deadline)||saved.deadline<=0||!saved.answers||typeof saved.answers!=='object')throw Error('État invalide');
+  if(!saved||!Number.isFinite(saved.deadline)||saved.deadline<=0||!saved.answers||
+    typeof saved.answers!=='object'||Array.isArray(saved.answers))throw Error('État invalide');
+  if(saved.submittedAt!=null&&(!Number.isFinite(saved.submittedAt)||saved.submittedAt<=0||saved.submittedAt>saved.deadline))
+    throw Error('Heure de remise invalide');
   return saved;
 }
 function write(saved){localStorage.setItem(key,JSON.stringify(saved));}
-function tick(){
-  if(!deadline)return;
-  const seconds=Math.max(0,Math.ceil((deadline-Date.now())/1000));
-  const pad=value=>String(value).padStart(2,'0');
-  clock.textContent=pad(Math.floor(seconds/60))+':'+pad(seconds%60);
-  paper.disabled=seconds===0;
-  if(seconds===0)status.textContent='Temps écoulé, évaluation terminée !';
+function expand(field){
+  if(field.tagName!=='TEXTAREA'||field.offsetWidth===0)return;
+  field.style.height='auto';
+  const border=field.offsetHeight-field.clientHeight;
+  field.style.height=Math.ceil(field.scrollHeight+border)+'px';
 }
-function restore(saved){
-  deadline=saved.deadline;
-  for(const field of fields)field.value=typeof saved.answers[field.id]==='string'?saved.answers[field.id]:'';
-  start.hidden=true;
-  byId('intro').hidden=true;
-  clock.hidden=false;
-  paper.hidden=false;
-  tick();
-}
+function expandAll(){fields.forEach(expand)}
+window.addEventListener('resize',expandAll);
+if(typeof ResizeObserver==='function')new ResizeObserver(expandAll).observe(document.querySelector('main').parentElement);
+['smaller','larger','reset'].forEach(id=>byId(id).addEventListener('click',expandAll));
+const pad=n=>String(n).padStart(2,'0');
+function time(ms){const n=Math.max(0,Math.ceil(ms/1000));return pad(Math.floor(n/60))+':'+pad(n%60);}
 function storageFailure(){
+  broken=true;
   start.disabled=true;
   paper.disabled=true;
-  status.textContent='Le navigateur ne permet pas de conserver cette épreuve. Active le stockage local pour continuer.';
+  byId('turn-in').hidden=true;
+  if(dialog.open)dialog.close();
+  status.textContent='Impossible de lire ou d’enregistrer la copie dans ce navigateur. Aucune réinitialisation n’a été effectuée.';
+}
+function submission(saved){return saved.submittedAt!=null||Date.now()>=saved.deadline;}
+function stamp(saved,now){
+  if(saved.submittedAt!=null)return saved;
+  const end=Math.min(now,saved.deadline);
+  const started=Number.isFinite(saved.startedAt)?saved.startedAt:saved.deadline-duration;
+  return {...saved,submittedAt:end,elapsedMs:Math.min(duration,Math.max(0,end-started)),submissionReason:now>=saved.deadline?'expired':'manual'};
+}
+function effective(saved,item){
+  const ans=item.ids.map(id=>typeof saved.answers[id]==='string'?saved.answers[id]:'');
+  const score=item.check(ans[0],item.max,saved.answers);
+  const manual=saved.review?.[item.id];
+  if(typeof manual==='number'&&Number.isFinite(manual)&&manual>=0&&manual<=item.max)
+    return {points:manual,pending:false,manual:true,ans};
+  return {...score,ans};
+}
+function summary(saved){
+  const totals=[0,0,0,0,0];
+  let pending=0;
+  rubric.forEach(item=>{const s=effective(saved,item);totals[item.group]+=s.points;pending+=Number(s.pending);});
+  const base=totals[1]+totals[2]+totals[3]*1.15;
+  return {base,bonus:totals[4],pending,total:Math.min(20,base+totals[4])};
+}
+function scoreText(item,score){
+  return fmt(score.points)+' / '+fmt(item.max)+' pt'+(item.max>1?'s':'')+
+    (score.manual?' · validé par le parent':score.pending?' · à vérifier':'');
+}
+function updateScores(saved){
+  const score=summary(saved);
+  byId('grade').textContent=(score.pending?'Note provisoire : ':'Note : ')+fmt(score.total)+' / 20';
+  byId('grade-detail').textContent='Avant bonus : '+fmt(score.base)+' / 20 · Bonus : +'+fmt(score.bonus)+' / 3 · Note plafonnée à 20'+
+    (score.pending?' · '+score.pending+' réponse(s) à vérifier. Les points déjà attribués sont inclus.':'.');
+  rubric.forEach(item=>{
+    const span=byId('points-'+item.id);
+    if(span)span.textContent=scoreText(item,effective(saved,item));
+  });
+}
+function applyReview(item,field){
+  const raw=tidy(field.value);
+  const value=/^\d+(?:[,.]\d+)?$/.test(raw)?number(raw):NaN;
+  if(!Number.isFinite(value)||value<0||value>item.max||!Number.isInteger(value*4)){
+    byId('review-error').textContent='Saisissez des points de 0 à '+fmt(item.max)+', par quarts de point.';
+    field.focus();
+    return;
+  }
+  try{
+    const saved=read();
+    if(!saved||!submission(saved))throw Error('Copie indisponible');
+    const next={...stamp(saved,Date.now()),review:{...saved.review,[item.id]:value}};
+    write(next);
+    active=next;
+    byId('review-error').textContent='';
+    updateScores(next);
+  }catch{byId('review-error').textContent='La modification de la note n’a pas pu être enregistrée.';}
+}
+function paragraph(parent,lead,content){
+  const el=document.createElement('p'), b=document.createElement('strong');
+  b.textContent=lead+' : ';
+  el.append(b,content);
+  parent.append(el);
+  return el;
+}
+function renderResults(saved){
+  const list=byId('grade-items');
+  list.replaceChildren();
+  const names=['Conversions','Les états de la matière','Deux méthodes, un même cube','Bonus'];
+  names.forEach((name,index)=>{
+    const part=document.createElement('section');
+    part.className='grade-section';
+    const title=document.createElement('h3');
+    title.textContent=name;
+    part.append(title);
+    rubric.filter(i=>i.group===index+1).forEach(item=>{
+      const s=effective(saved,item);
+      const row=document.createElement('div'), label=document.createElement('h4');
+      row.className='grade-item';label.textContent=item.label;
+      row.append(label);
+      paragraph(row,'Ta réponse',s.ans.map(x=>x||'sans réponse').join(' / ')).style.whiteSpace='pre-wrap';
+      paragraph(row,'Corrigé',item.solution);
+      const p=paragraph(row,'Points','');
+      const span=document.createElement('span');span.id='points-'+item.id;p.append(span);
+      const parent=document.createElement('div');
+      parent.className='actions parent-controls';
+      parent.hidden=!reviewOpen;
+      const field=input('review-'+item.id,'Points : '+item.label);
+      field.inputMode='decimal';field.value=fmt(s.points);
+      const btn=document.createElement('button');btn.type='button';btn.textContent='Enregistrer les points';
+      btn.setAttribute('aria-label','Enregistrer les points : '+item.label);
+      btn.onclick=()=>applyReview(item,field);
+      parent.append(field,btn);row.append(parent);
+      part.append(row);
+    });
+    list.append(part);
+  });
+  updateScores(saved);
+}
+function display(saved,{force=false,focus=false}={}){
+  active=saved;
+  for(const field of fields)field.value=typeof saved.answers[field.id]==='string'?saved.answers[field.id]:'';
+  start.hidden=true;byId('intro').hidden=true;clock.hidden=false;paper.hidden=false;
+  const ended=saved.submittedAt!=null;
+  paper.disabled=ended;
+  byId('turn-in').hidden=ended;
+  results.hidden=!ended;
+  document.body.classList.toggle('submitted',ended);
+  if(ended){
+    if(dialog.open)dialog.close();
+    clock.textContent=time(saved.deadline-saved.submittedAt);
+    clock.setAttribute('aria-label','Temps restant à la remise');
+    status.textContent=(saved.submissionReason==='expired'?'Temps écoulé, évaluation terminée !':'Copie remise. Chronomètre arrêté.')+
+      ' Durée utilisée : '+time(saved.elapsedMs??duration)+'.';
+    if(force||displayedSubmission!==saved.submittedAt){
+      renderResults(saved);displayedSubmission=saved.submittedAt;
+    }
+    if(focus)byId('results-title').focus();
+  } else {
+    clock.textContent=time(saved.deadline-Date.now());
+    clock.setAttribute('aria-label','Temps restant');
+    status.textContent='';
+  }
+  expandAll();
+}
+function finish({focus=false}={}){
+  try{
+    const saved=read();
+    if(!saved)throw Error('Copie introuvable');
+    const next=stamp(saved,Date.now());
+    if(next!==saved)write(next);
+    display(next,{focus});
+  }catch{storageFailure();}
+}
+function restore(saved){
+  if(saved.submittedAt==null&&Date.now()>=saved.deadline){finish();return;}
+  display(saved,{force:true});
+}
+function tick(){
+  if(!active||active.submittedAt!=null||broken)return;
+  if(Date.now()>=active.deadline){finish({focus:dialog.open});return;}
+  clock.textContent=time(active.deadline-Date.now());
 }
 start.onclick=()=>{
   try{
-    const saved=read()??{deadline:Date.now()+duration,answers:{}};
+    const now=Date.now();
+    const saved=read()??{startedAt:now,deadline:now+duration,answers:{}};
     write(saved);
     restore(saved);
     status.focus();
   }catch{storageFailure();}
 };
+byId('finish').onclick=()=>{tick();if(active&&!submission(active)&&!broken)dialog.showModal();};
+byId('cancel-submit').onclick=()=>dialog.close();
+byId('confirm-submit').onclick=()=>finish({focus:true});
+byId('print-copy').onclick=()=>window.print();
+byId('show-review').onclick=e=>{
+  reviewOpen=!reviewOpen;
+  e.currentTarget.setAttribute('aria-expanded',String(reviewOpen));
+  e.currentTarget.textContent=reviewOpen?'Fermer la révision parent':'Ouvrir la révision parent';
+  results.querySelectorAll('.parent-controls').forEach(el=>{el.hidden=!reviewOpen;});
+};
 status.tabIndex=-1;
-paper.addEventListener('beforeinput',event=>{if(Date.now()>=deadline){event.preventDefault();tick();}});
+paper.addEventListener('beforeinput',event=>{
+  if(!active||submission(active)||broken){event.preventDefault();tick();}
+});
 paper.addEventListener('input',event=>{
-  if(!fields.includes(event.target))return;
+  if(!fields.includes(event.target)||broken)return;
   try{
     const saved=read();
-    if(!saved||Date.now()>=saved.deadline){if(saved)restore(saved);return;}
+    if(!saved)throw Error('Copie introuvable');
+    if(submission(saved)){restore(saved);return;}
     saved.answers[event.target.id]=event.target.value;
-    write(saved);
+    write(saved);active=saved;
+    expand(event.target);
   }catch{storageFailure();}
 });
 window.addEventListener('storage',event=>{
-  if(event.key!==key)return;
-  try{const saved=read();if(saved)restore(saved);}catch{storageFailure();}
+  if(event.key!==key||broken)return;
+  try{const saved=read();if(saved)restore(saved);else if(active)storageFailure();}catch{storageFailure();}
 });
 document.addEventListener('visibilitychange',tick);
 try{const saved=read();if(saved)restore(saved);}catch{storageFailure();}
 setInterval(tick,250);
+
 </script>
-</body></html>
+</body>
+</html>
