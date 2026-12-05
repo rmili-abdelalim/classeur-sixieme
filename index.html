@@ -78,7 +78,15 @@ h1,h2,h3{letter-spacing:-.045em}h2{font-size:clamp(1.35rem,2.5vw,1.8rem)}
 @keyframes reveal-part{from{transform:translateY(.2rem);opacity:.5}to{transform:none;opacity:1}}.teach-diagram.reveal span{animation:reveal-part .27s ease-out}
 .overview{padding:clamp(.85rem,2.5vw,1.55rem);background:linear-gradient(115deg,#171f30,#203451 62%,#28558c);color:#f5f9ff;border-radius:1rem;margin:.8rem 0}
 .overview .meta{color:#d8e9ff}.overview h2{margin-bottom:.5rem}.overview .totals{display:flex;flex-wrap:wrap;gap:.65rem 1.6rem;align-items:baseline;margin:.3rem 0}.overview .grade{font-size:clamp(1.55rem,4vw,2.75rem);letter-spacing:-.05em;line-height:1.1}.overview .series-note:last-child{margin-bottom:0}.overview a{color:#d7eaff}
-.score-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.5rem;margin:.65rem 0 1rem}.score-list button{text-align:left;display:flex;align-items:flex-start;flex-direction:column;justify-content:center;min-height:4rem;padding:.65rem .75rem}.score-list strong{font-size:1.1rem}.score-list small{font-weight:560}
+.assessment-subject>h2{margin-bottom:.55rem}
+.assessment-subject .overview h3{margin:0 0 .5rem}
+.assessment-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.65rem;margin:.75rem 0 1rem}
+.assessment-card{display:flex;flex-direction:column;align-items:flex-start;gap:.45rem;min-width:0;padding:.85rem;margin:0;overflow-wrap:anywhere}
+.assessment-card h3,.assessment-card p{margin:0}
+.assessment-card small{color:var(--muted)}
+.assessment-card .assessment-action{margin-top:auto;max-width:100%;text-align:left}
+.assessment-history{margin-top:.85rem}
+.assessment-history li{margin-block:.35rem;overflow-wrap:anywhere}
 .legacy{margin-top:.9rem}.legacy textarea{width:100%;min-height:5rem;display:block;font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:.45rem;margin:.35rem 0 .65rem;padding:.5rem}.legacy code{display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding:.6rem;background:var(--wash);border-radius:.4rem;margin-bottom:.65rem}
 @media(max-width:39rem){.lesson-blocks{grid-template-columns:1fr}.lesson-top{grid-template-columns:1fr}.lesson-top img{max-height:6rem}}
 :root[data-direction=atelier]{--electric:#3b82f6}
@@ -119,10 +127,12 @@ h1,h2,h3{letter-spacing:-.045em}h2{font-size:clamp(1.35rem,2.5vw,1.8rem)}
 <section id="revisions" hidden><h1>Révisions</h1><div class="panel reading"><h2 lang="en">The house and furniture</h2><figure><svg class="draw" aria-hidden="true" viewBox="0 0 360 224"><path d="M20 20h320v181H20zM29 211h303M11 30v160" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 4"/><rect data-room="0" x="45" y="53" width="117" height="43" rx="4" fill="var(--panel)" stroke="currentColor" stroke-width="2"/><text x="103.5" y="80" text-anchor="middle" fill="var(--ink)" stroke="var(--panel)" stroke-width="3" paint-order="stroke" font-size="15" font-weight="700">Kitchen</text><rect data-room="1" x="185" y="53" width="117" height="43" rx="4" fill="var(--panel)" stroke="currentColor" stroke-width="2"/><text x="243.5" y="80" text-anchor="middle" fill="var(--ink)" stroke="var(--panel)" stroke-width="3" paint-order="stroke" font-size="15" font-weight="700">Bedroom</text><rect data-room="2" x="45" y="118" width="117" height="43" rx="4" fill="var(--panel)" stroke="currentColor" stroke-width="2"/><text x="103.5" y="145" text-anchor="middle" fill="var(--ink)" stroke="var(--panel)" stroke-width="3" paint-order="stroke" font-size="15" font-weight="700">Living room</text><rect data-room="3" x="185" y="118" width="117" height="43" rx="4" fill="var(--panel)" stroke="currentColor" stroke-width="2"/><text x="243.5" y="145" text-anchor="middle" fill="var(--ink)" stroke="var(--panel)" stroke-width="3" paint-order="stroke" font-size="15" font-weight="700">Bathroom</text></svg><figcaption class="sr">Plan de la maison avec cuisine, chambre, salon et salle de bains.</figcaption></figure>
 <div class="actions" id="rooms" role="group" aria-label="Pièces de la maison"></div><p class="status" id="room-note" role="status">Choisis une pièce pour afficher sa traduction.</p>
 <details><summary>Ouvrir la fiche complète</summary><div id="revision-copy"></div></details><div class="actions"><a class="cta" href="#evaluations">Voir les évaluations</a></div></div></section>
-<section id="evaluations" hidden><h1>Évaluations</h1><div id="catalog"></div><div id="quiz" hidden></div></section>
+<section id="evaluations" hidden><h1>Mes évaluations</h1><div id="catalog"></div><div id="quiz" hidden></div></section>
 <section id="pilot-content" hidden aria-label="Chapitre pilote"></section></main></div>
 <script type="application/json" id="bank">[{"id": "anglais-maison-2026-12-01", "subject": "Anglais", "date": "2026-12-01", "title": "The house and furniture", "revision": ["Génitif : Emily’s hat = le chapeau d’Emily. My brothers’ bedroom : pluriel terminé par s, apostrophe seule. He’s eleven = he is ; he’s got = he has.", "There is + singulier ; there are + pluriel. There is a bed. There are two chairs.", "I → my ; you → your ; he → his ; she → her ; we → our ; they → their. Le déterminant dépend du possesseur.", "Rooms : kitchen (cuisine), bedroom (chambre), dining room (salle à manger), living room (salon), bathroom (salle de bains), study (bureau), attic (grenier), basement (sous-sol).", "Furniture : bed (lit), chair (chaise), armchair (fauteuil), sofa/couch (canapé), desk (bureau), bookcase (bibliothèque), rug (tapis), lamp (lampe), table (table).", "Place : in (dans), on (sur), under (sous), over (au-dessus), between (entre), next to (à côté), behind (derrière), in front of (devant), opposite (en face), inside (à l’intérieur), outside (à l’extérieur), in the middle of (au milieu).", "Description : big/large (grand), huge (immense), tiny (minuscule), dark (sombre), scary/spooky (effrayant), colourful (coloré), cosy (douillet). Enid’s side is colourful; Wednesday’s side is dark."], "tests": [[{"q": "Traduis « cuisine ».", "answers": ["kitchen"], "explain": "Kitchen = cuisine."}, {"q": "Complète : There ___ a bed.", "answers": ["is"], "explain": "Un lit : singulier."}, {"q": "Le livre de Mia : Mia___ book.", "answers": ["'s", "’s"], "explain": "Le possesseur singulier prend 's."}, {"q": "She has a room. ___ room is dark.", "answers": ["her"], "explain": "She → her."}, {"q": "Traduis « sous ».", "answers": ["under"], "explain": "Under = sous."}, {"q": "Traduis « fauteuil ».", "answers": ["armchair"], "explain": "Armchair = fauteuil."}, {"q": "There ___ two windows.", "answers": ["are"], "explain": "Deux fenêtres : pluriel."}, {"q": "Traduis « grenier ».", "answers": ["attic"], "explain": "Attic = grenier."}, {"q": "Traduis « à côté de ».", "answers": ["next to"], "explain": "Next to = à côté de."}, {"q": "He has a desk. ___ desk is large.", "answers": ["his"], "explain": "He → his."}], [{"q": "Traduis « salle à manger ».", "answers": ["dining room"], "explain": "Dining room = salle à manger."}, {"q": "There ___ many rooms.", "answers": ["are"], "explain": "Many rooms est pluriel."}, {"q": "Le frère de William : William___ brother.", "answers": ["'s", "’s"], "explain": "On ajoute 's au prénom."}, {"q": "We have a house. ___ house is big.", "answers": ["our"], "explain": "We → our."}, {"q": "Traduis « entre ».", "answers": ["between"], "explain": "Between = entre."}, {"q": "Traduis « plafond ».", "answers": ["ceiling"], "explain": "Ceiling = plafond."}, {"q": "Traduis « canapé ».", "answers": ["sofa", "couch"], "explain": "Sofa et couch signifient canapé."}, {"q": "There ___ a piano in the living room.", "answers": ["is"], "explain": "A piano est singulier."}, {"q": "Traduis « derrière ».", "answers": ["behind"], "explain": "Behind = derrière."}, {"q": "Traduis « confortable ».", "answers": ["comfortable", "cosy", "cozy"], "explain": "Comfortable = confortable ; cosy = douillet."}], [{"q": "Traduis « sous-sol ».", "answers": ["basement"], "explain": "Basement = sous-sol."}, {"q": "Traduis « devant ».", "answers": ["in front of"], "explain": "In front of = devant."}, {"q": "Les chambres des garçons : the boys___ bedrooms.", "answers": ["'", "’"], "explain": "Un pluriel terminé par s prend seulement une apostrophe."}, {"q": "They have a garden. ___ garden is huge.", "answers": ["their"], "explain": "They → their."}, {"q": "There ___ a pumpkin on the table.", "answers": ["is"], "explain": "A pumpkin est singulier."}, {"q": "Traduis « bibliothèque » (meuble).", "answers": ["bookcase"], "explain": "Bookcase = meuble bibliothèque."}, {"q": "Traduis « fenêtre ».", "answers": ["window"], "explain": "Window = fenêtre."}, {"q": "Traduis « à l'étage ».", "answers": ["upstairs"], "explain": "Upstairs = à l'étage."}, {"q": "Traduis « en face de ».", "answers": ["opposite"], "explain": "Opposite = en face de."}, {"q": "Dans « He's eleven », 's signifie quoi en anglais ?", "answers": ["is"], "explain": "He's eleven = He is eleven."}], [{"q": "Traduis « salle de bains ».", "answers": ["bathroom"], "explain": "Bathroom = salle de bains."}, {"q": "I have a lamp. ___ lamp is yellow.", "answers": ["my"], "explain": "I → my."}, {"q": "There ___ beautiful curtains.", "answers": ["are"], "explain": "Curtains est pluriel."}, {"q": "Traduis « sur ».", "answers": ["on"], "explain": "On = sur, avec contact."}, {"q": "Traduis « bureau » (meuble).", "answers": ["desk"], "explain": "Desk = meuble ; study = pièce."}, {"q": "Traduis « bureau » (pièce).", "answers": ["study"], "explain": "Study = pièce de travail."}, {"q": "Le lit d'Enid : Enid___ bed.", "answers": ["'s", "’s"], "explain": "Le prénom singulier prend 's."}, {"q": "Traduis « à l'extérieur ».", "answers": ["outside"], "explain": "Outside = à l'extérieur."}, {"q": "Traduis « minuscule ».", "answers": ["tiny"], "explain": "Tiny = minuscule."}, {"q": "Dans « He's got a bed », 's signifie quoi en anglais ?", "answers": ["has"], "explain": "He's got = He has got."}], [{"q": "Traduis « salon ».", "answers": ["living room"], "explain": "Living room = salon."}, {"q": "You have a chair. ___ chair is red.", "answers": ["your"], "explain": "You → your."}, {"q": "There ___ three lamps in the bedroom.", "answers": ["are"], "explain": "Three lamps est pluriel."}, {"q": "Traduis « au milieu de ».", "answers": ["in the middle of"], "explain": "In the middle of = au milieu de."}, {"q": "Traduis « les escaliers ».", "answers": ["stairs", "the stairs"], "explain": "Stairs = escaliers."}, {"q": "La chambre de Wednesday : traduis en anglais.", "answers": ["Wednesday's bedroom", "Wednesday’s bedroom"], "explain": "Possesseur + 's + objet possédé."}, {"q": "Traduis « tapis ».", "answers": ["rug"], "explain": "Rug = tapis."}, {"q": "Traduis « sombre ».", "answers": ["dark"], "explain": "Dark = sombre."}, {"q": "Traduis « à gauche ».", "answers": ["on the left"], "explain": "On the left = à gauche."}, {"q": "Traduis « Il y a un chat sur le fauteuil ».", "answers": ["there is a cat on the armchair", "there's a cat on the armchair", "there’s a cat on the armchair"], "explain": "There is + singulier ; on = sur."}]]}]</script>
 <script type="application/json" id="course-data">[{"name": "Français", "chapters": [{"title": "La phrase et ses constituants", "body": "\u003ch3>Comprendre\u003c/h3>\u003cp>Une phrase verbale s'organise autour d'un verbe conjugué. Le sujet commande son accord. Le COD complète directement le verbe ; le COI est introduit par une préposition. Un complément circonstanciel précise le contexte.\u003c/p>\u003caside>\u003cstrong>Exemple\u003c/strong>\u003cp>Dans « Demain, Lina écrit une lettre à son ami », Lina est sujet, une lettre COD, à son ami COI et demain complément de temps.\u003c/p>\u003c/aside>\u003ch3>À toi de jouer\u003c/h3>\u003cform data-answer=\"une lettre\">\u003clabel>Quel est le COD ? \u003cinput required>\u003c/label> \u003cbutton>Vérifier\u003c/button>\u003cp role=\"status\">\u003c/p>\u003c/form>"}, {"title": "Conjugaison et accords", "body": "\u003ch3>Comprendre\u003c/h3>\u003cp>Le présent exprime notamment une action actuelle ou habituelle. L'imparfait décrit une situation passée ; le passé simple présente des événements dans un récit. Le passé composé associe un auxiliaire et un participe passé. Le verbe s'accorde avec son sujet.\u003c/p>\u003caside>\u003cstrong>Exemple\u003c/strong>\u003cp>Les enfants jouent ; ils jouaient ; ils jouèrent ; ils ont joué.\u003c/p>\u003c/aside>\u003ch3>À toi de jouer\u003c/h3>\u003cform data-answer=\"jouons\">\u003clabel>Conjugue jouer au présent avec nous. \u003cinput required>\u003c/label> \u003cbutton>Vérifier\u003c/button>\u003cp role=\"status\">\u003c/p>\u003c/form>"}, {"title": "Littérature et récit", "body": "\u003ch3>Comprendre\u003c/h3>\u003cp>Un récit possède un narrateur, des personnages et des événements. Les récits des origines, les contes, les aventures et la poésie permettent d'explorer l'imaginaire. Justifie une interprétation par un indice du texte.\u003c/p>\u003caside>\u003cstrong>Exemple\u003c/strong>\u003cp>Un narrateur à la première personne utilise je ; il ne se confond pas nécessairement avec l'auteur.\u003c/p>\u003c/aside>\u003ch3>À toi de jouer\u003c/h3>\u003cform data-answer=\"je\">\u003clabel>Quel pronom indique un récit à la première personne du singulier ? \u003cinput required>\u003c/label> \u003cbutton>Vérifier\u003c/button>\u003cp role=\"status\">\u003c/p>\u003c/form>"}, {"title": "Orthographe et rédaction", "body": "\u003ch3>Comprendre\u003c/h3>\u003cp>Dans le groupe nominal, déterminant et adjectif s'accordent avec le nom. Pour rédiger, organise tes idées, écris des phrases cohérentes et relis les accords.\u003c/p>\u003caside>\u003cstrong>Exemple\u003c/strong>\u003cp>Une petite maison → des petites maisons.\u003c/p>\u003c/aside>\u003ch3>À toi de jouer\u003c/h3>\u003cform data-answer=\"des grands arbres\">\u003clabel>Mets « un grand arbre » au pluriel. \u003cinput required>\u003c/label> \u003cbutton>Vérifier\u003c/button>\u003cp role=\"status\">\u003c/p>\u003c/form>"}]}, {"name": "Mathématiques", "chapters": [{"title": "Nombres décimaux", "body": "\u003ch3>Comprendre\u003c/h3>\u003cp>Chaque chiffre possède une valeur selon sa position. Pour comparer deux décimaux, compare les parties entières puis les dixièmes, centièmes et millièmes.\u003c/p>\u003caside>\u003cstrong>Exemple\u003c/strong>\u003cp>3,4 = 3,40 ; 3,45 &gt; 3,4.\u003c/p>\u003c/aside>\u003ch3>À toi de jouer\u003c/h3>\u003cform data-answer=\"5,9\">\u003clabel>Quel est le plus grand : 5,09 ou 5,9 ? \u003cinput required>\u003c/label> \u003cbutton>Vérifier\u003c/button>\u003cp role=\"status\">\u003c/p>\u003c/form>"}, {"title": "Fractions", "body": "\u003ch3>Comprendre\u003c/h3>\u003cp>Une fraction a/b représente le quotient de a par b, avec b non nul. On peut multiplier numérateur et dénominateur par le même nombre non nul sans changer sa valeur.\u003c/p>\u003caside>\u003cstrong>Exemple\u003c/strong>\u003cp>3/4 = 6/8 = 0,75.\u003c/p>\u003c/aside>\u003ch3>À toi de jouer\u003c/h3>\u003cform data-answer=\"9\">\u003clabel>Combien vaut la moitié de 18 ? \u003cinput required>\u003c/label> \u003cbutton>Vérifier\u003c/button>\u003cp role=\"status\">\u003c/p>\u003c/form>"}, {"title": "Calcul et proportionnalité", "body": "\u003ch3>Comprendre\u003c/h3>\u003cp>Dans un calcul, les parenthèses sont prioritaires, puis multiplications et divisions, puis additions et soustractions. Dans une situation proportionnelle, les grandeurs sont liées par un coefficient constant.\u003c/p>\u003caside>\u003cstrong>Exemple\u003c/strong>\u003cp>3 cahiers coûtent 6 € ; 5 cahiers coûtent 10 €.\u003c/p>\u003c/aside>\u003ch3>À toi de jouer\u003c/h3>\u003cform data-answer=\"10\">\u003clabel>Calcule 4 + 3 × 2. \u003cinput required>\u003c/label> \u003cbutton>Vérifier\u003c/button>\u003cp role=\"status\">\u003c/p>\u003c/form>"}, {"title": "Géométrie et mesures", "body": "\u003ch3>Comprendre\u003c/h3>\u003cp>Une droite est illimitée, un segment possède deux extrémités. Deux droites perpendiculaires forment un angle droit. Le périmètre mesure le contour ; l'aire mesure la surface.\u003c/p>\u003caside>\u003cstrong>Exemple\u003c/strong>\u003cp>Rectangle de 5 cm sur 3 cm : périmètre 16 cm, aire 15 cm².\u003c/p>\u003c/aside>\u003ch3>À toi de jouer\u003c/h3>\u003cform data-answer=\"16\">\u003clabel>Aire d'un carré de côté 4 cm, en cm² ? \u003cinput required>\u003c/label> \u003cbutton>Vérifier\u003c/button>\u003cp role=\"status\">\u003c/p>\u003c/form>"}, {"title": "Données et probabilités", "body": "\u003ch3>Comprendre\u003c/h3>\u003cp>Un tableau ou un graphique organise les données. Une probabilité mesure la possibilité d'un événement, de 0 à 1. Pour des issues équiprobables, on divise le nombre d'issues favorables par le nombre total.\u003c/p>\u003caside>\u003cstrong>Exemple\u003c/strong>\u003cp>Un dé équilibré possède six faces ; obtenir 6 a une probabilité de 1/6.\u003c/p>\u003c/aside>\u003ch3>À toi de jouer\u003c/h3>\u003cform data-answer=\"1/2\">\u003clabel>Probabilité de pile avec une pièce équilibrée ? \u003cinput required>\u003c/label> \u003cbutton>Vérifier\u003c/button>\u003cp role=\"status\">\u003c/p>\u003c/form>"}]}, {"name": "Histoire-Géographie-EMC", "chapters": [{"title": "Préhistoire et Néolithique", "body": "\u003ch3>Comprendre\u003c/h3>\u003cp>Les premiers humains apparaissent en Afrique. Au Néolithique, agriculture et élevage favorisent la sédentarisation. Les premières écritures apparaissent vers 3300 avant notre ère en Mésopotamie.\u003c/p>\u003caside>\u003cstrong>Exemple\u003c/strong>\u003cp>Un village agricole permanent illustre la sédentarisation.\u003c/p>\u003c/aside>\u003ch3>À toi de jouer\u003c/h3>\u003cform data-answer=\"sédentarisation\">\u003clabel>Comment appelle-t-on le passage à un habitat permanent ? \u003cinput required>\u003c/label> \u003cbutton>Vérifier\u003c/button>\u003cp role=\"status\">\u003c/p>\u003c/form>"}, {"title": "Antiquité grecque et romaine", "body": "\u003ch3>Comprendre\u003c/h3>\u003cp>Les Grecs vivent dans des cités indépendantes. Athènes développe une démocratie limitée aux citoyens. Rome passe de la République à l'Empire ; la romanisation diffuse des pratiques romaines.\u003c/p>\u003caside>\u003cstrong>Exemple\u003c/strong>\u003cp>Les jeux olympiques antiques rassemblent des Grecs de différentes cités.\u003c/p>\u003c/aside>\u003ch3>À toi de jouer\u003c/h3>\u003cform data-answer=\"Athènes\">\u003clabel>Quelle cité est associée à la démocratie antique ? \u003cinput required>\u003c/label> \u003cbutton>Vérifier\u003c/button>\u003cp role=\"status\">\u003c/p>\u003c/form>"}, {"title": "Habiter le monde", "body": "\u003ch3>Comprendre\u003c/h3>\u003cp>Habiter signifie vivre, travailler, se déplacer et pratiquer un espace. Les métropoles concentrent population et activités ; les espaces de faible densité présentent des contraintes et des ressources variées.\u003c/p>\u003caside>\u003cstrong>Exemple\u003c/strong>\u003cp>Une métropole organise des transports et des services pour de nombreux habitants.\u003c/p>\u003c/aside>\u003ch3>À toi de jouer\u003c/h3>\u003cform data-answer=\"métropole\">\u003clabel>Comment appelle-t-on une grande ville concentrant des fonctions importantes ? \u003cinput required>\u003c/label> \u003cbutton>Vérifier\u003c/button>\u003cp role=\"status\">\u003c/p>\u003c/form>"}, {"title": "Citoyenneté et règles communes", "body": "\u003ch3>Comprendre\u003c/h3>\u003cp>La dignité, l'égalité et le respect fondent la vie collective. Les règles protègent les droits et fixent les responsabilités. Le harcèlement doit être signalé à un adulte de confiance.\u003c/p>\u003caside>\u003cstrong>Exemple\u003c/strong>\u003cp>Le règlement intérieur définit les règles de vie du collège.\u003c/p>\u003c/aside>\u003ch3>À toi de jouer\u003c/h3>\u003cform data-answer=\"un adulte de confiance\">\u003clabel>À qui signaler une situation de harcèlement au collège ? \u003cinput required>\u003c/label> \u003cbutton>Vérifier\u003c/button>\u003cp role=\"status\">\u003c/p>\u003c/form>"}]}, {"name": "Anglais", "chapters": [{"title": "Introducing yourself", "body": "\u003ch3>Comprendre\u003c/h3>\u003cp>Be sert à se présenter : I am, you are, he/she is. Have sert à exprimer la possession. L'âge s'exprime avec be.\u003c/p>\u003caside>\u003cstrong>Exemple\u003c/strong>\u003cp>I am eleven. I have a brother.\u003c/p>\u003c/aside>\u003ch3>À toi de jouer\u003c/h3>\u003cform data-answer=\"is\">\u003clabel>Complète : She ___ eleven. \u003cinput required>\u003c/label> \u003cbutton>Vérifier\u003c/button>\u003cp role=\"status\">\u003c/p>\u003c/form>"}, {"title": "Daily life", "body": "\u003ch3>Comprendre\u003c/h3>\u003cp>Le présent simple décrit les habitudes. À la troisième personne du singulier, le verbe prend généralement -s. Les questions utilisent do ou does.\u003c/p>\u003caside>\u003cstrong>Exemple\u003c/strong>\u003cp>I play football. He plays football. Does he play?\u003c/p>\u003c/aside>\u003ch3>À toi de jouer\u003c/h3>\u003cform data-answer=\"plays\">\u003clabel>Complète : He ___ football. (play) \u003cinput required>\u003c/label> \u003cbutton>Vérifier\u003c/button>\u003cp role=\"status\">\u003c/p>\u003c/form>"}, {"title": "Description and places", "body": "\u003ch3>Comprendre\u003c/h3>\u003cp>L'adjectif précède le nom et reste invariable. There is introduit un élément singulier, there are plusieurs éléments. Les prépositions situent les objets.\u003c/p>\u003caside>\u003cstrong>Exemple\u003c/strong>\u003cp>There are two books on the table.\u003c/p>\u003c/aside>\u003ch3>À toi de jouer\u003c/h3>\u003cform data-answer=\"are\">\u003clabel>Complète : There ___ two cats. \u003cinput required>\u003c/label> \u003cbutton>Vérifier\u003c/button>\u003cp role=\"status\">\u003c/p>\u003c/form>"}]}, {"name": "Espagnol", "chapters": [{"title": "Presentarse", "body": "\u003ch3>Comprendre\u003c/h3>\u003cp>Ser sert notamment à exprimer l'identité ; tener sert à exprimer l'âge. Les salutations varient selon le moment de la journée.\u003c/p>\u003caside>\u003cstrong>Exemple\u003c/strong>\u003cp>Me llamo Ana. Tengo once años. Buenos días.\u003c/p>\u003c/aside>\u003ch3>À toi de jouer\u003c/h3>\u003cform data-answer=\"tengo\">\u003clabel>Complète : ___ once años. (tener, yo) \u003cinput required>\u003c/label> \u003cbutton>Vérifier\u003c/button>\u003cp role=\"status\">\u003c/p>\u003c/form>"}, {"title": "La familia y la descripción", "body": "\u003ch3>Comprendre\u003c/h3>\u003cp>Les adjectifs s'accordent généralement en genre et en nombre. Ser décrit une caractéristique ; estar indique notamment un état ou une localisation.\u003c/p>\u003caside>\u003cstrong>Exemple\u003c/strong>\u003cp>Mi hermana es alta. Estamos en casa.\u003c/p>\u003c/aside>\u003ch3>À toi de jouer\u003c/h3>\u003cform data-answer=\"mi madre\">\u003clabel>Traduis « ma mère ». \u003cinput required>\u003c/label> \u003cbutton>Vérifier\u003c/button>\u003cp role=\"status\">\u003c/p>\u003c/form>"}, {"title": "La vida cotidiana", "body": "\u003ch3>Comprendre\u003c/h3>\u003cp>Au présent, les verbes réguliers en -ar prennent les terminaisons -o, -as, -a, -amos, -áis, -an.\u003c/p>\u003caside>\u003cstrong>Exemple\u003c/strong>\u003cp>Yo hablo español. Nosotros hablamos español.\u003c/p>\u003c/aside>\u003ch3>À toi de jouer\u003c/h3>\u003cform data-answer=\"hablo\">\u003clabel>Conjugue hablar avec yo. \u003cinput required>\u003c/label> \u003cbutton>Vérifier\u003c/button>\u003cp role=\"status\">\u003c/p>\u003c/form>"}]}, {"name": "Sciences", "chapters": [{"title": "Matière, masse et volume", "body": "\u003ch3>Comprendre\u003c/h3>\u003cp>La masse se mesure avec une balance, le volume avec un récipient gradué ou par calcul. 1 L = 1000 mL = 1 dm³ ; 1 mL = 1 cm³.\u003c/p>\u003caside>\u003cstrong>Exemple\u003c/strong>\u003cp>Un pavé de 4 × 3 × 2 cm occupe 24 cm³.\u003c/p>\u003c/aside>\u003ch3>À toi de jouer\u003c/h3>\u003cform data-answer=\"2500\">\u003clabel>Convertis 2,5 L en mL (nombre seul). \u003cinput required>\u003c/label> \u003cbutton>Vérifier\u003c/button>\u003cp role=\"status\">\u003c/p>\u003c/form>"}, {"title": "États de la matière", "body": "\u003ch3>Comprendre\u003c/h3>\u003cp>Un solide conserve sa forme propre ; un liquide prend la forme du récipient ; un gaz occupe l'espace disponible. La fusion est le passage du solide au liquide.\u003c/p>\u003caside>\u003cstrong>Exemple\u003c/strong>\u003cp>La glace fond et devient de l'eau liquide.\u003c/p>\u003c/aside>\u003ch3>À toi de jouer\u003c/h3>\u003cform data-answer=\"fusion\">\u003clabel>Comment s'appelle le passage du solide au liquide ? \u003cinput required>\u003c/label> \u003cbutton>Vérifier\u003c/button>\u003cp role=\"status\">\u003c/p>\u003c/form>"}, {"title": "Le vivant et les écosystèmes", "body": "\u003ch3>Comprendre\u003c/h3>\u003cp>Les êtres vivants sont constitués de cellules. Ils interagissent entre eux et avec leur milieu. Une chaîne alimentaire représente des relations alimentaires.\u003c/p>\u003caside>\u003cstrong>Exemple\u003c/strong>\u003cp>Herbe → lapin → renard.\u003c/p>\u003c/aside>\u003ch3>À toi de jouer\u003c/h3>\u003cform data-answer=\"herbe\">\u003clabel>Quel organisme est le producteur dans cette chaîne ? \u003cinput required>\u003c/label> \u003cbutton>Vérifier\u003c/button>\u003cp role=\"status\">\u003c/p>\u003c/form>"}, {"title": "Terre et système solaire", "body": "\u003ch3>Comprendre\u003c/h3>\u003cp>La Terre tourne sur elle-même en environ 24 heures et autour du Soleil en environ un an. L'alternance jour-nuit résulte de sa rotation.\u003c/p>\u003caside>\u003cstrong>Exemple\u003c/strong>\u003cp>La partie éclairée de la Terre connaît le jour.\u003c/p>\u003c/aside>\u003ch3>À toi de jouer\u003c/h3>\u003cform data-answer=\"24\">\u003clabel>Durée approximative d'une rotation terrestre, en heures ? \u003cinput required>\u003c/label> \u003cbutton>Vérifier\u003c/button>\u003cp role=\"status\">\u003c/p>\u003c/form>"}, {"title": "Démarche scientifique", "body": "\u003ch3>Comprendre\u003c/h3>\u003cp>On formule une question, une hypothèse, un protocole, puis on observe les résultats et on conclut. Un témoin permet de comparer les résultats.\u003c/p>\u003caside>\u003cstrong>Exemple\u003c/strong>\u003cp>Pour tester l'effet de la lumière, compare deux plantes identiques placées dans des conditions différentes uniquement pour la lumière.\u003c/p>\u003c/aside>\u003ch3>À toi de jouer\u003c/h3>\u003cform data-answer=\"hypothèse\">\u003clabel>Comment appelle-t-on une explication proposée avant l'expérience ? \u003cinput required>\u003c/label> \u003cbutton>Vérifier\u003c/button>\u003cp role=\"status\">\u003c/p>\u003c/form>"}]}, {"name": "Méthode", "chapters": [{"title": "Mémoriser efficacement", "body": "\u003ch3>Comprendre\u003c/h3>\u003cp>Lis une notion, cache-la, restitue-la de mémoire puis vérifie. Répète à intervalles espacés plutôt que de tout relire la veille.\u003c/p>\u003caside>\u003cstrong>Exemple\u003c/strong>\u003cp>Révise une fiche aujourd'hui, demain puis quelques jours plus tard.\u003c/p>\u003c/aside>\u003ch3>À toi de jouer\u003c/h3>\u003cform data-answer=\"restituer de mémoire\">\u003clabel>Faut-il seulement relire ou essayer de restituer de mémoire ? \u003cinput required>\u003c/label> \u003cbutton>Vérifier\u003c/button>\u003cp role=\"status\">\u003c/p>\u003c/form>"}, {"title": "Résoudre un problème", "body": "\u003ch3>Comprendre\u003c/h3>\u003cp>Lis la consigne, repère les données, choisis une opération, calcule et vérifie l'unité. Rédige une phrase réponse.\u003c/p>\u003caside>\u003cstrong>Exemple\u003c/strong>\u003cp>Pour 3 paquets de 4 biscuits, calcule 3 × 4 = 12 biscuits.\u003c/p>\u003c/aside>\u003ch3>À toi de jouer\u003c/h3>\u003cform data-answer=\"multiplication\">\u003clabel>Quelle opération pour 5 groupes de 3 ? \u003cinput required>\u003c/label> \u003cbutton>Vérifier\u003c/button>\u003cp role=\"status\">\u003c/p>\u003c/form>"}]}]</script>
+<script src="./dst-physique-chimie.js"></script>
+<script src="./dst-physique-chimie-2.js"></script>
 <script>const $ = selector => document.querySelector(selector);
 const root = document.documentElement;
 const bank = JSON.parse($('#bank').textContent);
@@ -407,63 +417,129 @@ function appreciation(mean) {
   if(mean>=8)return 'Tu progresses. Reprends la fiche puis refais une évaluation.';
   return 'Repars de la fiche et entraîne-toi sur une notion à la fois.';
 }
+const assessmentSubjects=new Map();
+function assessmentSubject(name){
+  if(!assessmentSubjects.has(name))assessmentSubjects.set(name,{series:[],exams:[],revisions:new Map()});
+  return assessmentSubjects.get(name);
+}
+for(const set of bank){
+  const subject=assessmentSubject(set.subject);
+  const number=subject.series.reduce((count,series)=>count+series.set.tests.length,0)+1;
+  subject.series.push({set,number});
+  if(set.subject==='Anglais'&&set.revision?.length)
+    subject.revisions.set('#revisions','Fiche de révision : la maison et les meubles');
+}
+const physics=assessmentSubject('Physique-chimie');
+physics.exams.push(
+  {number:1,href:'./dst-physique-chimie.html',engine:dstPhysique1},
+  {number:2,href:'./dst-physique-chimie-2.html',engine:dstPhysique2}
+);
+physics.revisions.set('#etats','Réviser les états de la matière');
+physics.revisions.set('#pc-02','Réviser la masse et le volume');
+
+function assessmentNumber(set,index){
+  return assessmentSubjects.get(set.subject).series.find(series=>series.set===set).number+index;
+}
+function drawSeriesOverview(parent,set,latest){
+  const overview=el('section',parent,undefined,'overview');
+  el('h3',overview,set.title).lang=set.subject==='Anglais'?'en':'fr';
+  const done=latest.filter(Boolean);
+  const stats=el('div',overview,undefined,'totals');
+  if(done.length){
+    const mean=done.reduce((sum,row)=>sum+row.grade,0)/done.length;
+    el('strong',stats,formatGrade(mean)+' / 20','grade');
+    el('span',stats,'Moyenne des dernières notes');
+    el('p',overview,appreciation(mean),'series-note');
+  }else{
+    el('strong',stats,'Moyenne à venir','grade');
+    el('p',overview,'Termine une évaluation pour calculer ta moyenne.','series-note');
+  }
+  el('p',overview,done.length+' sur '+set.tests.length+' évaluations terminées','series-note');
+  const weak=new Map();
+  done.forEach(row=>(Array.isArray(row.topics)?row.topics:[]).forEach(code=>{
+    if(Object.hasOwn(topicLabels,code))weak.set(code,(weak.get(code)||0)+1);
+  }));
+  const ordered=[...weak.keys()].sort((a,b)=>weak.get(b)-weak.get(a));
+  if(ordered.length)el('p',overview,'À retravailler : '+ordered.map(code=>topicLabels[code]).join(' · '),'series-note');
+  else if(done.length && done.some(row=>!Array.isArray(row.topics)))el('p',overview,'Les anciennes notes ne contiennent pas le détail des erreurs. Ouvre la fiche pour revoir les notions de la série.','series-note');
+  else if(done.length)el('p',overview,'Aucune erreur dans les dernières tentatives enregistrées.','series-note');
+  if(!resultsPersisted)el('p',overview,'Le navigateur n’a pas enregistré les notes. Elles restent visibles tant que cet onglet est ouvert.','series-note');
+}
+function assessmentCard(grid,{title,info,status,grade,provisional,action,href,open}){
+  const card=el('article',grid,undefined,'panel assessment-card');
+  el('h3',card,title);
+  if(info)el('small',card,info);
+  el('p',card,status);
+  if(grade!=null)el('strong',card,(provisional?'Note provisoire : ':'')+formatGrade(grade)+' / 20');
+  const label=action+' — '+title;
+  if(href){
+    const link=el('a',card,action,'cta assessment-action');
+    link.href=href;
+    link.setAttribute('aria-label',label);
+  }else{
+    button(card,action,open,'cta assessment-action').setAttribute('aria-label',label);
+  }
+}
+function examProgress(engine){
+  try{
+    const saved=engine.read();
+    if(!saved)return {status:'À commencer',action:'Commencer'};
+    const date=saved.submittedAt??(Date.now()>=saved.deadline?saved.deadline:null);
+    if(date===null)return {status:'En cours',action:'Reprendre'};
+    const score=engine.summary(saved);
+    return {status:'Terminée',action:'Voir la correction',grade:score.total,provisional:score.pending>0,date};
+  }catch{
+    return {status:'Statut indisponible',action:'Ouvrir'};
+  }
+}
+function drawAssessmentSubject(catalog,name,subject){
+  const section=el('section',catalog,undefined,'panel assessment-subject');
+  el('h2',section,name);
+  const history=[];
+  for(const {set,number} of subject.series){
+    const rows=resultsHistory.filter(row=>row.id===set.id);
+    const latest=set.tests.map((_,test)=>rows.findLast(row=>row.test===test));
+    drawSeriesOverview(section,set,latest);
+    const grid=el('div',section,undefined,'assessment-grid');
+    set.tests.forEach((questions,i)=>{
+      const row=latest[i];
+      assessmentCard(grid,{
+        title:'Évaluation n°'+(number+i),info:questions.length+' questions',
+        status:row?'Terminée':'À commencer',grade:row?.grade,
+        action:row?'Recommencer':'Commencer',open:()=>start(set,i)
+      });
+    });
+    rows.forEach(row=>history.push({...row,title:'Évaluation n°'+(number+row.test)}));
+  }
+  if(subject.exams.length){
+    const grid=el('div',section,undefined,'assessment-grid');
+    for(const {number,href,engine} of subject.exams){
+      const title='DST n°'+number;
+      const progress=examProgress(engine);
+      assessmentCard(grid,{title,info:engine.duration/60000+' min',href,...progress});
+      if(progress.date!=null)history.push({title,...progress});
+    }
+  }
+  const details=el('details',section,undefined,'assessment-history');
+  el('summary',details,'Historique des notes — '+name);
+  if(history.length){
+    const list=el('ul',details);
+    history.sort((a,b)=>new Date(b.date)-new Date(a.date)).forEach(row=>{
+      const note=formatGrade(row.grade)+' / 20'+(row.provisional?' (provisoire)':'');
+      el('li',list,row.title+' · '+note+' · '+new Date(row.date).toLocaleString('fr'));
+    });
+  }else{
+    el('p',details,'Aucune note pour le moment.');
+  }
+  if(subject.revisions.size){
+    const actions=el('div',section,undefined,'lesson-links');
+    for(const [href,label] of subject.revisions)courseLink(actions,label,href);
+  }
+}
 function drawResults() {
   const catalog=$('#catalog');
   catalog.replaceChildren();
-  for(const set of bank){
-    const overview=el('section',catalog,undefined,'overview');
-    el('p',overview,set.subject+' · Série de '+set.tests.length+' évaluations','meta');
-    el('h2',overview,set.title).lang='en';
-    const latest=set.tests.map((_,test)=>resultsHistory.findLast(row=>row.id===set.id&&row.test===test));
-    const done=latest.filter(Boolean);
-    const stats=el('div',overview,undefined,'totals');
-    if(done.length){
-      const mean=done.reduce((sum,row)=>sum+row.grade,0)/done.length;
-      el('strong',stats,formatGrade(mean)+' / 20','grade');
-      el('span',stats,'Moyenne des dernières notes');
-      el('p',overview,appreciation(mean),'series-note');
-    }else{
-      el('strong',stats,'Moyenne à venir','grade');
-      el('p',overview,'Termine une évaluation pour calculer ta moyenne.','series-note');
-    }
-    el('p',overview,done.length+' sur '+set.tests.length+' évaluations terminées','series-note');
-    const weak=new Map();
-    done.forEach(row=>(Array.isArray(row.topics)?row.topics:[]).forEach(code=>{
-      if(Object.hasOwn(topicLabels,code))weak.set(code,(weak.get(code)||0)+1);
-    }));
-    const ordered=[...weak.keys()].sort((a,b)=>weak.get(b)-weak.get(a));
-    if(ordered.length)el('p',overview,'À retravailler : '+ordered.map(code=>topicLabels[code]).join(' · '),'series-note');
-    else if(done.length && done.some(row=>!Array.isArray(row.topics)))el('p',overview,'Les anciennes notes ne contiennent pas le détail des erreurs. Ouvre la fiche pour revoir les notions de la série.','series-note');
-    else if(done.length)el('p',overview,'Aucune erreur dans les dernières tentatives enregistrées.','series-note');
-    if(!resultsPersisted)el('p',overview,'Le navigateur n’a pas enregistré les notes. Elles restent visibles tant que cet onglet est ouvert.','series-note');
-    const panel=el('div',catalog,undefined,'panel');
-    el('h2',panel,'Tes évaluations');
-    const grid=el('div',panel,undefined,'score-list');
-    set.tests.forEach((questions,i)=>{
-      const row=latest[i];
-      const item=button(grid,'Évaluation '+(i+1),()=>start(set,i));
-      el('strong',item,row?formatGrade(row.grade)+' / 20':'À commencer');
-      el('small',item,row?new Date(row.date).toLocaleDateString('fr'):questions.length+' questions');
-    });
-    const details=el('details',panel);
-    el('summary',details,'Voir l’historique des notes');
-    const history=resultsHistory.filter(row=>row.id===set.id).toReversed();
-    if(!history.length)el('p',details,'Aucune note pour le moment.');
-    else {
-      const list=el('ul',details);
-      history.forEach(row=>el('li',list,'Évaluation '+(row.test+1)+' · '+formatGrade(row.grade)+' / 20 · '+new Date(row.date).toLocaleString('fr')));
-    }
-    const actions=el('div',panel,undefined,'lesson-links');
-    courseLink(actions,'Ouvrir la fiche de révision','#revisions');
-  }
-  const physics=el('section',catalog,undefined,'panel');
-  el('h2',physics,'Physique-chimie');
-  el('p',physics,'DST original · 50 minutes');
-  const physicsLink=el('a',physics,'Ouvrir le DST de physique-chimie');
-  physicsLink.href='./dst-physique-chimie.html';
-  el('p',physics,'DST n°2 · 50 minutes');
-  const physicsLink2=el('a',physics,'Ouvrir le DST n°2 de physique-chimie');
-  physicsLink2.href='./dst-physique-chimie-2.html';
+  for(const [name,subject] of assessmentSubjects)drawAssessmentSubject(catalog,name,subject);
   const transfer=el('details',catalog,undefined,'legacy');
   el('summary',transfer,'Importer les notes du site actuel');
   el('p',transfer,'Sur le site GitHub Pages et dans le navigateur où les évaluations ont été faites, ouvre la console des outils de développement. Exécute cette lecture et copie le JSON affiché.');
@@ -506,6 +582,21 @@ function showCatalog(moveFocus) {
 }
 drawResults();
 
+function refreshAssessmentCatalog(){
+  resultsHistory=mergeResults(readResults(legacyKey),readResults(resultKey),resultsHistory);
+  if(!$('#catalog').hidden)drawResults();
+}
+window.addEventListener('pageshow',event=>{
+  if(event.persisted)refreshAssessmentCatalog();
+});
+window.addEventListener('hashchange',()=>{
+  if(location.hash==='#evaluations')refreshAssessmentCatalog();
+});
+window.addEventListener('storage',event=>{
+  const examKeys=[...assessmentSubjects.values()].flatMap(subject=>subject.exams.map(exam=>exam.engine.key));
+  if(event.key===null||[legacyKey,resultKey,...examKeys].includes(event.key))refreshAssessmentCatalog();
+});
+
 function start(set,index) {
   const questions=set.tests[index];
   session={set,index,questions,pos:0,answers:Array(questions.length).fill('')};
@@ -518,7 +609,7 @@ function renderQuiz(message='') {
   const quiz=$('#quiz');
   quiz.replaceChildren();
   const panel=el('article',quiz,undefined,'panel reading');
-  el('p',panel,set.subject+' · Évaluation '+(index+1),'meta');
+  el('p',panel,set.subject+' · Évaluation n°'+assessmentNumber(set,index),'meta');
   el('h2',panel,set.title).lang='en';
   const progress=el('progress',panel,undefined,'progress');
   const updateProgress = () => {
