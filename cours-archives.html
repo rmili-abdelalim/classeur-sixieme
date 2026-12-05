@@ -1799,7 +1799,7 @@
   }
   let currentSubject = null;
 
-  function openDetail(id, pushHistory){
+  function openDetail(id, pushHistory, chapter){
     const s = SUBJECTS.find(x => x.id === id);
     if(!s) return;
     currentSubject = s;
@@ -1815,12 +1815,12 @@
     `;
 
     let lastSec = null;
-    rappelsChapters.innerHTML = s.chapters.map(ch => {
+    rappelsChapters.innerHTML = s.chapters.map((ch, index) => {
       const sec = chapterSection(s, ch);
       const head = (sec && sec !== lastSec) ? `<p class="section-head">${sec}</p>` : "";
       lastSec = sec;
       return head + `
-      <div class="chapter-block">
+      <div class="chapter-block" id="${s.id}-fiche-${index+1}">
         <p class="chapter-title"><span class="chapter-dot"></span>${ch.title}</p>
         ${ch.html || ""}${ch.rappels.length ? `<div class="rappels-sheet"><ul>${ch.rappels.map(r => `<li>${r}</li>`).join("")}</ul></div>` : ""}${ch.fiches ? fiches(ch.fiches) : ""}
       </div>
@@ -1837,7 +1837,13 @@
     window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
 
     if(pushHistory !== false){
-      safeHistory("pushState", { view: "detail", id: s.id }, "", "#" + s.id);
+      safeHistory("pushState", { view: "detail", id: s.id, chapter }, "", "#" + (chapter || s.id));
+    }
+    const target = chapter && document.getElementById(chapter)?.querySelector(".chapter-title");
+    if(target){
+      target.tabIndex = -1;
+      target.focus();
+      target.scrollIntoView();
     }
   }
 
@@ -1861,10 +1867,19 @@
     history.back();
   });
 
+  function archiveDestination(fragment){
+    const chapterLink = /^([a-z]+)-fiche-([1-9]\d*)$/.exec(fragment);
+    const subject = SUBJECTS.find(s => s.id === (chapterLink?.[1] || fragment));
+    if(!subject) return null;
+    const chapter = chapterLink && Number(chapterLink[2]) <= subject.chapters.length ? fragment : null;
+    return { id: subject.id, chapter };
+  }
+
   window.addEventListener("popstate", (e) => {
     const st = e.state;
-    if(st && st.view === "detail"){
-      openDetail(st.id, false);
+    const destination = st?.view === "detail" ? st : archiveDestination(location.hash.slice(1));
+    if(destination){
+      openDetail(destination.id, false, destination.chapter);
     } else {
       closeDetail(false);
     }
@@ -2566,9 +2581,8 @@
 
   // Lien direct vers une matière : on l'ouvre par-dessus, avec la page
   // d'accueil juste en dessous dans l'historique.
-  if(initialHashId && SUBJECTS.some(s => s.id === initialHashId)){
-    openDetail(initialHashId, true);
-  }
+  const destination = archiveDestination(initialHashId);
+  if(destination) openDetail(destination.id, true, destination.chapter);
 })();
 </script>
 </body>
