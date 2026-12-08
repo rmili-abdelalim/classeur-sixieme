@@ -1,0 +1,323 @@
+{
+ "id": "emc-1-representants-laicite-vie-privee",
+ "matiere": "EMC",
+ "titre": "Représentants, laïcité et vie privée",
+ "chrono": null,
+ "rappel": [
+  {
+   "titre": "Pourquoi élit-on des représentants ?",
+   "points": [
+    "En démocratie, les citoyens choisissent par le vote des représentants qui parlent et décident en leur nom.",
+    "Une fois élu, le représentant agit pour tout le groupe, même pour ceux qui n'ont pas voté pour lui. Il écoute tout le monde.",
+    "Il est responsable : il porte la parole de ceux qui l'ont élu et il rend compte, c'est-à-dire qu'il explique ce qu'il a fait et décidé.",
+    "On élit des représentants à toutes les échelles : les délégués pour la classe, les élus des élèves au collège, le maire et le conseil municipal pour la commune, le conseil départemental, le conseil régional, le président et les députés pour la France, les députés européens pour l'Union européenne.",
+    "Ils répondent à des besoins collectifs : ce dont tout le monde a besoin."
+   ]
+  },
+  {
+   "titre": "Intérêt général ou intérêt particulier ?",
+   "points": [
+    "L'intérêt général, c'est ce qui profite à tous, y compris aux générations futures (par exemple trier les déchets).",
+    "L'intérêt particulier profite à un groupe (réserver la cour aux joueurs de foot) ou à une seule personne (autoriser seulement mon téléphone).",
+    "Une règle collective ne peut pas être faite pour une seule personne.",
+    "Quand les intérêts s'opposent, on débat, puis on vote. La majorité décide, en respectant les règles et les autres."
+   ]
+  },
+  {
+   "titre": "La laïcité à l'école",
+   "points": [
+    "La laïcité est un principe de la loi, pas une opinion.",
+    "La République garantit la liberté de conscience : chacun peut croire, ne pas croire ou changer de religion.",
+    "L'État est neutre : il ne favorise aucune religion (loi de séparation des Églises et de l'État, 1905).",
+    "La laïcité n'est pas l'athéisme. Ne pas croire en Dieu est un choix personnel, la laïcité est une règle commune.",
+    "À l'école, elle crée un espace neutre qui protège chaque élève des pressions. Les règles sont les mêmes pour tous : on peut avoir des convictions, mais on ne peut pas s'en servir pour refuser les règles de l'école."
+   ]
+  },
+  {
+   "titre": "Le droit à la vie privée",
+   "points": [
+    "Chaque information a son cercle : certaines sont pour moi seul (mon mot de passe), d'autres pour ma famille et mes amis proches (mon adresse), d'autres peuvent être connues de tous.",
+    "Plusieurs textes protègent la vie privée : la Déclaration des droits de l'homme (1789), la Convention internationale des droits de l'enfant (1989) et le Code civil.",
+    "Le droit à l'image : on ne publie pas la photo de quelqu'un sans son accord.",
+    "Sur internet, on laisse des traces numériques (publications, recherches, clics). Elles forment notre réputation numérique. Les données personnelles (nom, photo, voix, adresse) doivent être protégées, et on peut demander leur effacement.",
+    "La loi de 2023 fixe la majorité numérique à 15 ans : avant, il faut l'accord d'un parent pour s'inscrire sur un réseau social.",
+    "Avant de publier, je réfléchis. En cas de problème, j'en parle à un adulte. Numéros gratuits : 3018 (harcèlement et violences numériques) et 119 (enfance en danger)."
+   ]
+  }
+ ],
+ "evaluations": [
+  {
+   "titre": "Élire des représentants",
+   "questions": [
+    {
+     "q": "Dans une démocratie, comment les citoyens choisissent-ils leurs représentants ?",
+     "o": [
+      "Par tirage au sort",
+      "Par le vote",
+      "On prend le plus âgé",
+      "Le directeur les désigne"
+     ],
+     "r": 1,
+     "e": "Les citoyens élisent leurs représentants par le vote."
+    },
+    {
+     "q": "Un délégué vient d'être élu. Pour qui doit-il agir ?",
+     "o": [
+      "Seulement pour ceux qui ont voté pour lui",
+      "Pour ses amis",
+      "Pour toute la classe",
+      "Pour les professeurs"
+     ],
+     "r": 2,
+     "e": "Une fois élu, il représente tout le groupe, même ceux qui n'ont pas voté pour lui. Il doit écouter tout le monde."
+    },
+    {
+     "q": "Complète : « Un représentant est ______ : il porte la parole de ceux qui l'ont élu et rend compte de ses décisions. »",
+     "o": [
+      "neutre",
+      "responsable",
+      "majeur",
+      "volontaire"
+     ],
+     "r": 1,
+     "e": "Un représentant est responsable devant ceux qui l'ont élu."
+    },
+    {
+     "q": "« Chaque mois, je rendrai compte à la classe. » Rendre compte, c'est :",
+     "o": [
+      "Compter les voix",
+      "Expliquer ce qu'on a fait et décidé",
+      "Punir ceux qui n'ont pas voté",
+      "Raconter sa journée"
+     ],
+     "r": 1,
+     "e": "Rendre compte, c'est expliquer aux électeurs ce qu'on a fait et décidé pour eux."
+    },
+    {
+     "q": "Qui représente les habitants à l'échelle de la commune ?",
+     "o": [
+      "Le maire et le conseil municipal",
+      "Les députés européens",
+      "Les délégués de classe",
+      "Le président de la République"
+     ],
+     "r": 0,
+     "e": "Dans la commune, les habitants élisent le conseil municipal, qui choisit le maire."
+    },
+    {
+     "q": "Les députés européens représentent les citoyens à quelle échelle ?",
+     "o": [
+      "La région",
+      "Le département",
+      "L'Union européenne",
+      "Le collège"
+     ],
+     "r": 2,
+     "e": "Les députés européens siègent au Parlement européen et représentent les citoyens de l'Union européenne."
+    },
+    {
+     "q": "Proposition : « Réserver toute la cour au football. » C'est l'intérêt de qui ?",
+     "o": [
+      "De tous",
+      "D'un groupe",
+      "D'une seule personne"
+     ],
+     "r": 1,
+     "e": "Cela profite seulement à ceux qui jouent au foot : c'est un groupe, pas tout le monde."
+    },
+    {
+     "q": "Quand les intérêts s'opposent dans la classe, comment décide-t-on ?",
+     "o": [
+      "Le plus fort impose son idée",
+      "Le délégué décide seul",
+      "On débat, puis on vote : la majorité décide en respectant les règles",
+      "On tire à pile ou face"
+     ],
+     "r": 2,
+     "e": "En démocratie, on échange les arguments puis on vote. La majorité décide, dans le respect des règles."
+    }
+   ]
+  },
+  {
+   "titre": "La laïcité et la vie privée",
+   "questions": [
+    {
+     "q": "La liberté de conscience, c'est :",
+     "o": [
+      "L'obligation de croire en une religion",
+      "La liberté de croire, de ne pas croire ou de changer de religion",
+      "L'interdiction des religions",
+      "Le droit de choisir ses professeurs"
+     ],
+     "r": 1,
+     "e": "La République garantit à chacun de croire, de ne pas croire ou de changer de religion."
+    },
+    {
+     "q": "En quelle année la loi de séparation des Églises et de l'État a-t-elle été votée ?",
+     "o": [
+      "1789",
+      "1905",
+      "1989",
+      "2023"
+     ],
+     "r": 1,
+     "e": "C'est la loi de 1905 : depuis, l'État est neutre envers les religions."
+    },
+    {
+     "q": "Vrai ou faux : « La laïcité, c'est la même chose que ne pas croire en Dieu. »",
+     "o": [
+      "Vrai",
+      "Faux"
+     ],
+     "r": 1,
+     "e": "Faux. Ne pas croire en Dieu (l'athéisme) est un choix personnel. La laïcité est un principe de la loi qui protège tout le monde."
+    },
+    {
+     "q": "À l'école, la laïcité sert à :",
+     "o": [
+      "Protéger chaque élève des pressions",
+      "Permettre de refuser un cours",
+      "Obliger à parler de religion",
+      "Choisir sa place en classe"
+     ],
+     "r": 0,
+     "e": "L'école est un espace neutre : personne ne doit subir de pression à cause de ce qu'il croit ou ne croit pas."
+    },
+    {
+     "q": "Un élève peut-il refuser une règle de l'école à cause de ses convictions ?",
+     "o": [
+      "Oui, toujours",
+      "Oui, s'il prévient le professeur",
+      "Non : les règles s'appliquent à tous"
+     ],
+     "r": 2,
+     "e": "On a le droit d'avoir des convictions, mais elles ne permettent pas de refuser les règles communes."
+    },
+    {
+     "q": "Ton mot de passe : qui peut le connaître ?",
+     "o": [
+      "Moi seul",
+      "Ma famille et mes amis proches",
+      "Tout le monde"
+     ],
+     "r": 0,
+     "e": "Un mot de passe reste dans le cercle « moi seul ». On ne le donne même pas à ses amis."
+    },
+    {
+     "q": "Ton adresse : dans quel cercle la places-tu ?",
+     "o": [
+      "Moi seul",
+      "Famille et amis proches",
+      "Tout le monde"
+     ],
+     "r": 1,
+     "e": "L'adresse se partage avec les proches, mais elle ne se publie pas pour tout le monde."
+    },
+    {
+     "q": "D'après la loi de 2023, avant quel âge faut-il l'accord d'un parent pour s'inscrire sur un réseau social ?",
+     "o": [
+      "13 ans",
+      "15 ans",
+      "16 ans",
+      "18 ans"
+     ],
+     "r": 1,
+     "e": "La majorité numérique a été fixée à 15 ans, car les usages numériques comportent des risques."
+    }
+   ]
+  },
+  {
+   "titre": "Bilan : citoyen à l'école et en ligne",
+   "questions": [
+    {
+     "q": "Une donnée personnelle, c'est :",
+     "o": [
+      "Une information qui permet de reconnaître une personne (nom, photo, voix, adresse)",
+      "Un fichier sur l'ordinateur du collège",
+      "Un jeu vidéo",
+      "Une note de classe"
+     ],
+     "r": 0,
+     "e": "Toute information qui permet d'identifier quelqu'un est une donnée personnelle."
+    },
+    {
+     "q": "Ce que tu laisses derrière toi sur internet (publications, recherches, clics) s'appelle :",
+     "o": [
+      "La réputation numérique",
+      "La trace numérique",
+      "Le mot de passe",
+      "La majorité numérique"
+     ],
+     "r": 1,
+     "e": "Ce sont des traces numériques. L'image qu'elles donnent de toi, c'est ta réputation numérique."
+    },
+    {
+     "q": "Un camarade publie une photo de toi sans te demander. Quel droit n'est pas respecté ?",
+     "o": [
+      "Le droit de vote",
+      "Le droit à l'image",
+      "La liberté de conscience",
+      "Le droit de rendre compte"
+     ],
+     "r": 1,
+     "e": "Chacun a droit à son image : on ne publie pas la photo de quelqu'un sans son accord."
+    },
+    {
+     "q": "Dans cette situation, que fais-tu en premier ?",
+     "o": [
+      "Je publie une photo de lui pour me venger",
+      "Je n'en parle à personne",
+      "J'en parle à un adulte de confiance et je demande qu'elle soit retirée",
+      "Je supprime tous mes comptes"
+     ],
+     "r": 2,
+     "e": "En cas de problème, on en parle à un adulte. On peut aussi demander le retrait de la photo."
+    },
+    {
+     "q": "À quoi sert le numéro gratuit 3018 ?",
+     "o": [
+      "Appeler les pompiers",
+      "Signaler du harcèlement ou des violences numériques",
+      "Réserver une place au CDI",
+      "Voter pour les délégués"
+     ],
+     "r": 1,
+     "e": "Le 3018 aide en cas de harcèlement et de violences numériques. Le 119 est pour l'enfance en danger."
+    },
+    {
+     "q": "Complète : « Avant de publier, je ______. »",
+     "o": [
+      "me dépêche",
+      "réfléchis",
+      "publie deux fois",
+      "demande un mot de passe"
+     ],
+     "r": 1,
+     "e": "Avant de publier, je réfléchis : est-ce que je peux le montrer à tout le monde ? Les personnes sur la photo sont-elles d'accord ?"
+    },
+    {
+     "q": "Proposition : « Autoriser mon téléphone en classe, seulement pour moi. » C'est l'intérêt de qui ?",
+     "o": [
+      "De tous",
+      "D'un groupe",
+      "D'une seule personne"
+     ],
+     "r": 2,
+     "e": "Cela profite à une seule personne. Or une règle collective ne peut pas être faite pour une seule personne."
+    },
+    {
+     "q": "Proposition : « Installer des bacs de tri dans la cour. » C'est l'intérêt de qui ?",
+     "o": [
+      "De tous",
+      "D'un groupe",
+      "D'une seule personne"
+     ],
+     "r": 0,
+     "e": "Trier les déchets profite à tout le monde, et même aux générations futures : c'est l'intérêt général."
+    }
+   ]
+  }
+ ],
+ "date": "2026-12-08",
+ "semestre": 1
+}
