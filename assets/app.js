@@ -42,7 +42,7 @@ function toggleTheme(){
 window.classeur = { toggleTheme };
 
 async function getJSON(url){ const r = await fetch(url, {cache:'no-cache'}); if(!r.ok) throw new Error(url); return r.json(); }
-async function getPack(id){ if(!packs[id]) packs[id] = await getJSON('data/packs/' + enc(id) + '.json?v=20261209j'); return packs[id]; }
+async function getPack(id){ if(!packs[id]) packs[id] = await getJSON('data/packs/' + enc(id) + '.json?v=20261209k'); return packs[id]; }
 
 function setNav(name){ document.querySelectorAll('[data-nav]').forEach(a => a.dataset.nav === name ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current')); }
 let firstView = true;
@@ -86,14 +86,14 @@ function home(){
     </div>
     <div class="bigs">
       <a class="big s-maths" href="#/cours"><span class="ico">${ICONS_BIG.cours}</span><b>Cours</b><span class="sub">Relis les leçons du programme</span></a>
-      <a class="big s-neutre" href="#/entrainements"><span class="ico">${ICONS_BIG.train}</span><b>Entraînements</b><span class="sub">${nb} entraînement${nb>1?'s':''} corrigé${nb>1?'s':''}</span></a>
+      <a class="big s-neutre" href="#/entrainements"><span class="ico">${ICONS_BIG.train}</span><b>Évaluations</b><span class="sub">${nb} évaluation${nb>1?'s':''} corrigée${nb>1?'s':''}</span></a>
     </div>
     <h2>Tes matières</h2>
     <div class="grid">${subjects.map(s => {
       const n = index.filter(e => e.matiere === s).length;
       const c = cours.findIndex(x => x.name === s);
       const href = n ? '#/matiere/' + enc(s) : '#/cours/' + c;
-      return `<a class="tile ${sKey(s)}" href="${href}"><span class="ico">${icon(s)}</span><b>${esc(s)}</b><span class="small sub">${n ? n + ' entraînement' + (n>1?'s':'') : 'Cours'}</span></a>`;
+      return `<a class="tile ${sKey(s)}" href="${href}"><span class="ico">${icon(s)}</span><b>${esc(s)}</b><span class="small sub">${n ? n + ' évaluation' + (n>1?'s':'') : 'Cours'}</span></a>`;
     }).join('')}</div>
   `, 'accueil');
   const rn = document.getElementById('rename');
@@ -105,7 +105,7 @@ function welcome(){
     <div class="card stack" style="margin-top:10vh;max-width:520px;align-self:center;width:100%">
       <div class="logo">6e</div>
       <h1>Bienvenue dans le Classeur</h1>
-      <p class="muted">Cours, rappels et entraînements pour la 6e. Pas de compte : tes progrès restent sur cet appareil.</p>
+      <p class="muted">Cours, rappels et évaluations pour la 6e. Pas de compte : tes progrès restent sur cet appareil.</p>
       <form class="stack" id="f">
         <label for="prenom" style="font-weight:600">Ton prénom</label>
         <input class="field" id="prenom" autocomplete="given-name" maxlength="30" required>
@@ -179,11 +179,11 @@ function fiches(){
 function trainings(){
   const subjects = [...new Set(index.map(e => e.matiere))].sort(sortSubj);
   view(`
-    <div><div class="eyebrow muted">Classés par matière et par semestre</div><h1>Entraînements</h1></div>
+    <div><div class="eyebrow muted">Classés par matière et par semestre</div><h1>Évaluations</h1></div>
     <div class="stack">${subjects.map(s => {
       const list = index.filter(e => e.matiere === s);
-      return `<a class="item" href="#/matiere/${enc(s)}"><span class="t"><b class="${color(s)}">${esc(s)}</b><span class="muted small">${list.length} entraînement${list.length>1?'s':''}</span></span><span class="go">Voir</span></a>`;
-    }).join('') || '<p class="muted">Aucun entraînement pour le moment.</p>'}</div>`, 'entrainements');
+      return `<a class="item" href="#/matiere/${enc(s)}"><span class="t"><b class="${color(s)}">${esc(s)}</b><span class="muted small">${list.length} évaluation${list.length>1?'s':''}</span></span><span class="go">Voir</span></a>`;
+    }).join('') || '<p class="muted">Aucune évaluation pour le moment.</p>'}</div>`, 'entrainements');
 }
 
 function subject(name){
@@ -191,7 +191,7 @@ function subject(name){
   if(!list.length) return notFound();
   const sems = [...new Set(list.map(e => e.semestre))].sort((a,b) => b-a);
   view(`
-    <div class="row"><a class="icon" href="#/entrainements" aria-label="Retour aux entraînements">&larr;</a><div class="eyebrow ${color(name)}">Entraînements</div></div>
+    <div class="row"><a class="icon" href="#/entrainements" aria-label="Retour aux évaluations">&larr;</a><div class="eyebrow ${color(name)}">Évaluations</div></div>
     <h1>${esc(name)}</h1>
     ${sems.map(s => `<h2>Semestre ${s}</h2><div class="stack">${list.filter(e => e.semestre === s).map(entry).join('')}</div>`).join('')}`, 'entrainements');
 }
@@ -226,7 +226,7 @@ async function rappel(id){
     <div class="row"><a class="icon" href="#/pack/${enc(id)}" aria-label="Retour">&larr;</a><div class="eyebrow ${color(p.matiere)}">Rappel de cours</div></div>
     <h1>${esc(p.titre)}</h1>
     <div class="stack">${p.rappel.map(r => `<div class="card prose"><h3 style="margin-top:0">${esc(r.titre)}</h3><ul>${r.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>
-    <a class="btn full" href="#/pack/${enc(id)}">C'est bon, je m'entraîne</a>`, 'entrainements');
+    <a class="btn full" href="#/pack/${enc(id)}">C'est bon, je commence</a>`, 'entrainements');
 }
 
 // ---------- Évaluation ----------
@@ -295,7 +295,7 @@ function result(){
   const prev = all[k];
   all[k] = {ok: Math.max(ok, prev?.ok||0), xp: Math.max(xp, prev?.xp||0), date: new Date().toISOString().slice(0,10), min: Math.round((Date.now()-run.t0)/60000)};
   save();
-  const r = ok/qs.length;
+  const r = ok/qs.length, note = Math.round(r*20*2)/2, noteTxt = String(note).replace('.',',');
   const msg = r===1 ? 'Parfait, tout est juste.' : r>=.75 ? 'Très bien. Regarde les corrections ci-dessous.' : r>=.5 ? 'C’est en bonne voie. Relis les corrections, puis refais-la.' : 'Relis le rappel de cours, puis retente : tu vas progresser.';
   view(`
     <div class="card stack celebrate">
@@ -303,6 +303,7 @@ function result(){
       <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg></span>
       <div class="eyebrow" style="color:var(--accent)">Évaluation ${k+1} terminée</div>
       <h1 style="font-size:24px;line-height:32px">${esc(msg)}</h1>
+      <div class="note20" aria-label="Note : ${noteTxt} sur 20"><b>${noteTxt}</b><span>/20</span></div>
       <span class="pill" style="align-self:flex-start;color:var(--xp)">+${xp} XP</span>
     </div>
     <h2>Correction</h2>
@@ -313,7 +314,7 @@ function result(){
     <div class="stack">
       ${k+1 < p.evaluations.length ? '<button class="btn full" id="nx">Évaluation suivante</button>' : ''}
       <button class="btn ghost full" id="again">Refaire cette évaluation</button>
-      <a class="btn link" href="#/pack/${enc(p.id)}">Retour à l’entraînement</a>
+      <a class="btn link" href="#/pack/${enc(p.id)}">Retour aux évaluations</a>
     </div>`, 'entrainements');
   const nx = document.getElementById('nx'); if(nx) nx.onclick = () => start(p, k+1);
   document.getElementById('again').onclick = () => start(p, k);
@@ -343,7 +344,7 @@ async function route(){
 }
 
 applyTheme();
-Promise.all([getJSON('data/cours.json?v=20261209j'), getJSON('data/entrainements.json?v=20261209j')])
+Promise.all([getJSON('data/cours.json?v=20261209k'), getJSON('data/entrainements.json?v=20261209k')])
   .then(([c, i]) => { cours = c; index = i; window.addEventListener('hashchange', route); route(); })
   .catch(e => { console.error(e); app.innerHTML = '<h1>Le site ne se charge pas</h1><p class="muted">Vérifie ta connexion, puis recharge la page.</p>'; });
 })();

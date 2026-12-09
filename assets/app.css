@@ -157,3 +157,7 @@ h1:focus,h1:focus-visible{outline:none;box-shadow:none}
 .avatar-btn{display:block;flex:none;border-radius:50%;line-height:0}
 .nj-home{width:56px;height:56px;border-radius:50%;display:block}
 @media(prefers-reduced-motion:reduce){.ninja{transition:none}.ninja:hover{transform:none}}
+
+.note20{display:flex;align-items:baseline;gap:4px;align-self:flex-start;font-weight:700}
+.note20 b{font-size:44px;line-height:48px;color:var(--accent)}
+.note20 span{font-size:20px;color:var(--muted,inherit)}
