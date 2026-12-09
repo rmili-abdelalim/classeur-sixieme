@@ -93,3 +93,27 @@ th{color:var(--muted);font-size:13px;font-weight:600;border-top:0}
 .hide-mobile{display:none}
 @media(min-width:900px){.hide-mobile{display:inline-flex}}
 @media(min-width:900px){.md-hide{display:none}}
+
+/* --- Plus de vie : matières colorées, avatar, célébration --- */
+.s-lettres{--c:var(--lettres)}.s-maths{--c:var(--maths)}.s-humaines{--c:var(--humaines)}.s-langues{--c:var(--langues)}.s-sciences{--c:var(--sciences)}.s-neutre{--c:var(--accent)}
+.tile{position:relative;overflow:hidden;gap:6px;min-height:112px;background:linear-gradient(150deg,color-mix(in srgb,var(--c,var(--accent)) 26%,var(--raised)),var(--raised) 70%);border-color:color-mix(in srgb,var(--c,var(--accent)) 45%,var(--line));transition:transform .15s ease,border-color .15s ease}
+.tile:hover{transform:translateY(-3px);border-color:var(--c,var(--accent))}
+.tile:active{transform:scale(.97)}
+.tile .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--c,var(--accent));color:var(--on-accent)}
+.tile .ico svg{width:22px;height:22px}
+.tile b{font-size:17px}
+.tile .sub{color:var(--muted)}
+.avatar{width:52px;height:52px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:24px;background:linear-gradient(135deg,var(--accent),var(--maths));color:var(--on-accent)}
+.card.xp{background:linear-gradient(120deg,color-mix(in srgb,var(--xp) 16%,var(--raised)),var(--raised))}
+.card.xp .bar>div{background:linear-gradient(90deg,var(--accent),var(--xp))}
+.card.hot{background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 14%,var(--raised)),var(--raised) 65%)}
+.item{transition:transform .15s ease,border-color .15s ease}
+.item:hover{transform:translateX(3px)}
+.celebrate{position:relative;overflow:hidden;align-items:flex-start;border-color:var(--accent);box-shadow:var(--glow)}
+.badge{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--xp);color:var(--on-accent);animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
+.badge svg{width:34px;height:34px}
+.confetti{position:absolute;inset:0;pointer-events:none}
+.confetti i{position:absolute;top:-12px;width:8px;height:14px;border-radius:2px;animation:fall 1.6s ease-in both}
+@keyframes pop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes fall{to{transform:translateY(260px) rotate(540deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.badge,.confetti i{animation:none}.confetti{display:none}.tile,.item{transition:none}}

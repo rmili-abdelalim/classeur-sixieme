@@ -39,5 +39,14 @@
   "semestre": 1,
   "date": "2026-12-05",
   "titre": "Chapitre 5 : addition, soustraction, multiplication"
+ },
+ {
+  "id": "maths-distributivite-2026-12-09",
+  "matiere": "Mathématiques",
+  "date": "2026-12-09",
+  "semestre": 1,
+  "titre": "La distributivité",
+  "nb": 3,
+  "q": 8
  }
 ]

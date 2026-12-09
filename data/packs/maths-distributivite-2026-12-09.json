@@ -1,0 +1,235 @@
+{
+ "id": "maths-distributivite-2026-12-09",
+ "matiere": "Mathématiques",
+ "date": "2026-12-09",
+ "semestre": 1,
+ "titre": "La distributivité",
+ "chrono": null,
+ "rappel": [
+  {
+   "titre": "L'idée",
+   "points": [
+    "Quand on multiplie un nombre par une somme, on peut multiplier chaque terme de la somme, puis additionner : 4 × (10 + 3) = 4 × 10 + 4 × 3 = 40 + 12 = 52.",
+    "Avec une différence, c'est pareil : 6 × (10 − 2) = 6 × 10 − 6 × 2 = 60 − 12 = 48.",
+    "Cette règle s'appelle la distributivité de la multiplication sur l'addition et la soustraction. Le nombre devant les parenthèses se « distribue » à chaque terme."
+   ]
+  },
+  {
+   "titre": "Pour calculer plus vite dans sa tête",
+   "points": [
+    "On casse un nombre en un nombre rond plus ou moins un petit nombre : 7 × 102 = 7 × (100 + 2) = 700 + 14 = 714.",
+    "Pour un nombre juste avant un nombre rond : 15 × 98 = 15 × (100 − 2) = 1 500 − 30 = 1 470.",
+    "Attention : le nombre devant doit multiplier chaque terme. 3 × (4 + 5) n'est pas égal à 3 × 4 + 5."
+   ]
+  },
+  {
+   "titre": "Dans l'autre sens : factoriser",
+   "points": [
+    "On peut aussi repérer un facteur commun : 13 × 4 + 13 × 6 = 13 × (4 + 6) = 13 × 10 = 130.",
+    "Cela marche aussi avec la soustraction : 14 × 8 − 14 × 3 = 14 × (8 − 3) = 14 × 5 = 70."
+   ]
+  }
+ ],
+ "evaluations": [
+  {
+   "titre": "Développer",
+   "questions": [
+    {
+     "q": "Quelle égalité est juste ?",
+     "o": [
+      "4 × (10 + 3) = 4 × 10 + 3",
+      "4 × (10 + 3) = 4 × 10 + 4 × 3",
+      "4 × (10 + 3) = 4 + 10 × 3",
+      "4 × (10 + 3) = 40 × 3"
+     ],
+     "r": 1,
+     "e": "Le 4 se distribue sur chaque terme de la somme : 4 × 10 + 4 × 3."
+    },
+    {
+     "q": "Calcule 6 × (8 + 2).",
+     "a": [
+      "60"
+     ],
+     "e": "8 + 2 = 10, puis 6 × 10 = 60. Avec la distributivité : 48 + 12 = 60."
+    },
+    {
+     "q": "Complète : 5 × 13 = 5 × (10 + 3) = ?",
+     "a": [
+      "65"
+     ],
+     "e": "5 × 10 + 5 × 3 = 50 + 15 = 65."
+    },
+    {
+     "q": "Calcule 7 × 102 en utilisant 102 = 100 + 2.",
+     "a": [
+      "714"
+     ],
+     "e": "7 × 100 + 7 × 2 = 700 + 14 = 714."
+    },
+    {
+     "q": "Calcule 9 × 19 en utilisant 19 = 20 − 1.",
+     "a": [
+      "171"
+     ],
+     "e": "9 × 20 − 9 × 1 = 180 − 9 = 171."
+    },
+    {
+     "q": "Quelle égalité est fausse ?",
+     "o": [
+      "2 × (5 + 6) = 2 × 5 + 2 × 6",
+      "3 × (4 + 5) = 3 × 4 + 5",
+      "10 × (3 − 1) = 10 × 3 − 10 × 1"
+     ],
+     "r": 1,
+     "e": "Le 3 doit multiplier les deux termes : 3 × (4 + 5) = 3 × 4 + 3 × 5."
+    },
+    {
+     "q": "12 × 25 + 12 × 4 = 12 × (?). Quel nombre met-on dans la parenthèse ?",
+     "a": [
+      "29",
+      "25 + 4"
+     ],
+     "e": "Le facteur commun est 12 : 12 × (25 + 4) = 12 × 29."
+    },
+    {
+     "q": "Calcule 8 × (7 − 2).",
+     "a": [
+      "40"
+     ],
+     "e": "7 − 2 = 5, puis 8 × 5 = 40."
+    }
+   ]
+  },
+  {
+   "titre": "Calculer de tête",
+   "questions": [
+    {
+     "q": "Calcule 15 × 21 en utilisant 21 = 20 + 1.",
+     "a": [
+      "315"
+     ],
+     "e": "15 × 20 + 15 × 1 = 300 + 15 = 315."
+    },
+    {
+     "q": "Calcule 25 × 104.",
+     "a": [
+      "2600",
+      "2 600"
+     ],
+     "e": "25 × 100 + 25 × 4 = 2 500 + 100 = 2 600."
+    },
+    {
+     "q": "Calcule 6 × 98 en utilisant 98 = 100 − 2.",
+     "a": [
+      "588"
+     ],
+     "e": "6 × 100 − 6 × 2 = 600 − 12 = 588."
+    },
+    {
+     "q": "Calcule 11 × 37 en utilisant 11 = 10 + 1.",
+     "a": [
+      "407"
+     ],
+     "e": "37 × 10 + 37 × 1 = 370 + 37 = 407."
+    },
+    {
+     "q": "Calcule 3 × (20 − 4).",
+     "a": [
+      "48"
+     ],
+     "e": "20 − 4 = 16, puis 3 × 16 = 48."
+    },
+    {
+     "q": "Calcule 17 × 5 + 17 × 5.",
+     "a": [
+      "170"
+     ],
+     "e": "17 × (5 + 5) = 17 × 10 = 170."
+    },
+    {
+     "q": "Calcule 99 × 4 en utilisant 99 = 100 − 1.",
+     "a": [
+      "396"
+     ],
+     "e": "100 × 4 − 1 × 4 = 400 − 4 = 396."
+    },
+    {
+     "q": "Calcule 50 × (8 + 3).",
+     "a": [
+      "550"
+     ],
+     "e": "8 + 3 = 11, puis 50 × 11 = 550."
+    }
+   ]
+  },
+  {
+   "titre": "Factoriser et problèmes",
+   "questions": [
+    {
+     "q": "Calcule 9 × 6 + 9 × 4 en factorisant.",
+     "a": [
+      "90"
+     ],
+     "e": "9 × (6 + 4) = 9 × 10 = 90."
+    },
+    {
+     "q": "Calcule 14 × 8 − 14 × 3 en factorisant.",
+     "a": [
+      "70"
+     ],
+     "e": "14 × (8 − 3) = 14 × 5 = 70."
+    },
+    {
+     "q": "Calcule 35 × 7 + 35 × 3.",
+     "a": [
+      "350"
+     ],
+     "e": "35 × (7 + 3) = 35 × 10 = 350."
+    },
+    {
+     "q": "Un cahier coûte 3 € et un stylo 2 €. Combien coûtent 6 cahiers et 6 stylos, en euros ?",
+     "a": [
+      "30",
+      "30 €",
+      "30€"
+     ],
+     "e": "6 × (3 + 2) = 6 × 5 = 30 €."
+    },
+    {
+     "q": "Laquelle de ces écritures est égale à 8 × (5 + 4) ?",
+     "o": [
+      "8 × 5 + 4",
+      "8 × 5 + 8 × 4",
+      "8 + 5 × 4",
+      "8 × 5 × 4"
+     ],
+     "r": 1,
+     "e": "On distribue le 8 sur chaque terme : 8 × 5 + 8 × 4."
+    },
+    {
+     "q": "Calcule 4 × (12 − 5).",
+     "a": [
+      "28"
+     ],
+     "e": "12 − 5 = 7, puis 4 × 7 = 28."
+    },
+    {
+     "q": "Vrai ou faux : 5 × (6 + 3) = 5 × 6 + 3.",
+     "o": [
+      "Vrai",
+      "Faux"
+     ],
+     "r": 1,
+     "e": "Faux. Il faut aussi multiplier le 3 par 5 : 5 × 6 + 5 × 3 = 45."
+    },
+    {
+     "q": "Calcule 101 × 7 en utilisant 101 = 100 + 1.",
+     "a": [
+      "707"
+     ],
+     "e": "100 × 7 + 1 × 7 = 700 + 7 = 707."
+    }
+   ]
+  }
+ ]
+}

@@ -19,6 +19,16 @@ const sortSubj = (a,b) => rank(a) - rank(b) || a.localeCompare(b);
 const xpTotal = () => Object.values(store.done).reduce((t,p) => t + Object.values(p).reduce((a,d) => a + (d.xp||0), 0), 0);
 const level = xp => ({lvl: Math.floor(xp/500)+1, cur: xp%500});
 const enc = encodeURIComponent;
+const ICONS = {
+ lettres:'<path d="M4 20l4-1 11-11a2.1 2.1 0 0 0-3-3L5 16z"/><path d="M14 6l3 3"/>',
+ maths:'<path d="M5 12h14M12 5v14"/><path d="M6 20l12-16" opacity=".0"/>',
+ humaines:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+ langues:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+ sciences:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 15h8"/>',
+ '':'<path d="M12 3l2.5 6 6.5.5-5 4.3 1.6 6.4L12 16.8 6.4 20.2 8 13.8 3 9.5 9.5 9z"/>'
+};
+const icon = m => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[COLORS[m] ?? ''] ?? ICONS['']}</svg>`;
+const sKey = m => 's-' + (COLORS[m] || 'neutre');
 
 function applyTheme(){ document.documentElement.dataset.theme = store.theme === 'jour' ? 'jour' : 'nuit'; }
 function toggleTheme(){ store.theme = store.theme === 'jour' ? 'nuit' : 'jour'; save(); applyTheme(); route(); }
@@ -50,10 +60,10 @@ function home(){
   }
   view(`
     <div class="row between wrap">
-      <div><h1>Salut ${esc(store.prenom)}</h1><p class="muted" style="text-transform:capitalize">${esc(d)}</p></div>
+      <div class="row"><span class="avatar" aria-hidden="true">${esc(store.prenom.charAt(0).toUpperCase())}</span><div><h1>Salut ${esc(store.prenom)}</h1><p class="muted">${esc(d.charAt(0).toUpperCase() + d.slice(1))}</p></div></div>
       <button class="btn ghost hide-mobile" onclick="classeur.toggleTheme()">${store.theme==='jour'?'Mode Nuit':'Mode Jour'}</button>
     </div>
-    <div class="card">
+    <div class="card xp">
       <div class="row between small" style="font-weight:700"><span>Niveau ${lvl}</span><span style="color:var(--xp)">${cur} / 500 XP</span></div>
       <div class="bar" style="margin-top:10px"><div style="width:${cur/5}%"></div></div>
     </div>
@@ -63,10 +73,12 @@ function home(){
       const n = index.filter(e => e.matiere === s).length;
       const c = cours.findIndex(x => x.name === s);
       const href = n ? '#/matiere/' + enc(s) : '#/cours/' + c;
-      return `<a class="tile" href="${href}"><b class="${color(s)}">${esc(s)}</b><span class="muted small">${n ? n + ' entraînement' + (n>1?'s':'') : 'Cours'}</span></a>`;
+      return `<a class="tile ${sKey(s)}" href="${href}"><span class="ico">${icon(s)}</span><b>${esc(s)}</b><span class="small sub">${n ? n + ' entraînement' + (n>1?'s':'') : 'Cours'}</span></a>`;
     }).join('')}</div>
-    <button class="btn link md-hide" onclick="classeur.toggleTheme()">${store.theme==='jour'?'Passer en mode Nuit':'Passer en mode Jour'}</button>
+    <div class="row wrap"><button class="btn link md-hide" onclick="classeur.toggleTheme()">${store.theme==='jour'?'Passer en mode Nuit':'Passer en mode Jour'}</button><button class="btn link" id="rename">Changer de prénom</button></div>
   `, 'accueil');
+  const rn = document.getElementById('rename');
+  if(rn) rn.onclick = () => { delete store.prenom; save(); route(); };
 }
 
 function welcome(){
@@ -168,7 +180,7 @@ async function packHome(id){
     </div>
     <h2>Tes évaluations</h2>
     <div class="stack">${p.evaluations.map((ev,k) => { const d = done[k]; return `
-      <button class="item ${d?'done':''}" data-start="${k}"><span class="n">${k+1}</span><span class="t"><b>${esc(ev.titre)}</b><span class="muted small">${d ? 'Meilleur essai : ' + d.ok + ' bonnes réponses sur ' + ev.questions.length + ' · +' + d.xp + ' XP' : ev.questions.length + ' questions'}</span></span><span class="go">${d?'Refaire':'Lancer'}</span></button>`; }).join('')}</div>`, 'entrainements');
+      <button class="item ${d?'done':''}" data-start="${k}"><span class="n">${k+1}</span><span class="t"><b>${esc(ev.titre)}</b><span class="muted small">${d ? 'Déjà faite · tu peux la refaire' : ev.questions.length + ' questions'}</span></span><span class="go">${d?'Refaire':'Lancer'}</span></button>`; }).join('')}</div>`, 'entrainements');
   app.querySelectorAll('[data-start]').forEach(b => b.onclick = () => start(p, +b.dataset.start));
 }
 
@@ -237,6 +249,8 @@ const isRight = (q, a) => Array.isArray(q.a) ? q.a.some(x => norm(x) === norm(a)
 const shown = (q, a) => Array.isArray(q.a) ? (String(a ?? '').trim() || 'pas de réponse') : (a === undefined ? 'pas de réponse' : q.o[a]);
 const good = q => Array.isArray(q.a) ? q.a[0] : q.o[q.r];
 
+function confetti(){ const c=['var(--accent)','var(--xp)','var(--maths)','var(--lettres)','var(--langues)']; return '<div class="confetti" aria-hidden="true">'+Array.from({length:18},(_,i)=>`<i style="left:${(i*37)%100}%;background:${c[i%5]};animation-delay:${(i%6)*.08}s"></i>`).join('')+'</div>'; }
+
 function result(){
   clearInterval(tick);
   const {p, k} = run, ev = p.evaluations[k], qs = ev.questions;
@@ -248,10 +262,12 @@ function result(){
   const r = ok/qs.length;
   const msg = r===1 ? 'Parfait, tout est juste.' : r>=.75 ? 'Très bien. Regarde les corrections ci-dessous.' : r>=.5 ? 'C’est en bonne voie. Relis les corrections, puis refais-la.' : 'Relis le rappel de cours, puis retente : tu vas progresser.';
   view(`
-    <div class="card stack">
+    <div class="card stack celebrate">
+      ${r>=.5 ? confetti() : ''}
+      <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg></span>
       <div class="eyebrow" style="color:var(--accent)">Évaluation ${k+1} terminée</div>
       <h1 style="font-size:24px;line-height:32px">${esc(msg)}</h1>
-      <div class="stats"><div><b style="color:var(--success)">${ok}</b><span class="muted small">bonnes réponses</span></div><div><b style="color:var(--xp)">+${xp} XP</b><span class="muted small">gagnés</span></div></div>
+      <span class="pill" style="align-self:flex-start;color:var(--xp)">+${xp} XP</span>
     </div>
     <h2>Correction</h2>
     <div class="stack">${qs.map((q,i) => { const g = isRight(q, run.ans[i]); return `
@@ -266,19 +282,6 @@ function result(){
   const nx = document.getElementById('nx'); if(nx) nx.onclick = () => start(p, k+1);
   document.getElementById('again').onclick = () => start(p, k);
   run = null;
-}
-
-// ---------- Mes résultats ----------
-function results(){
-  const rows = [];
-  for(const e of index.filter(e => e.id)) for(const [k,d] of Object.entries(store.done[e.id] || {})) rows.push({e, k:+k, d});
-  rows.sort((a,b) => (b.d.date||'').localeCompare(a.d.date||''));
-  view(`
-    <div><div class="eyebrow muted">Sur cet appareil</div><h1>Mes résultats</h1></div>
-    <div class="stats"><div><b style="color:var(--xp)">${xpTotal()} XP</b><span class="muted small">niveau ${level(xpTotal()).lvl}</span></div><div><b>${rows.length}</b><span class="muted small">évaluations faites</span></div></div>
-    <div class="card" style="overflow-x:auto">${rows.length ? `<table><thead><tr><th>Matière</th><th>Entraînement</th><th>Bonnes réponses</th></tr></thead><tbody>${rows.map(r => `<tr><td class="${color(r.e.matiere)}" style="font-weight:600">${esc(r.e.matiere)}</td><td>${esc(r.e.titre)} · ${r.k+1}</td><td style="font-weight:700">${r.d.ok} / ${r.e.q}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">Fais ta première évaluation, tes résultats apparaîtront ici.</p>'}</div>
-    <div class="card soft stack"><p class="small muted">Connecté en tant que <b style="color:var(--ink)">${esc(store.prenom)}</b>.</p><button class="btn ghost" id="rename">Changer de prénom</button></div>`, 'notes');
-  document.getElementById('rename').onclick = () => { delete store.prenom; save(); location.hash = '#/'; route(); };
 }
 
 function notFound(){ view(`<h1>Page introuvable</h1><a class="btn" href="#/">Retour à l’accueil</a>`, ''); }
@@ -296,7 +299,7 @@ async function route(){
       case 'entrainements': return trainings();
       case 'matiere': return subject(parts[1]);
       case 'pack': return parts[2] === 'rappel' ? await rappel(parts[1]) : await packHome(parts[1]);
-      case 'notes': return results();
+      case 'notes': location.replace('#/'); return;
       default: return notFound();
     }
   } catch(e){ console.error(e); view(`<h1>Oups, ce contenu ne se charge pas</h1><p class="muted">Vérifie ta connexion, puis réessaie.</p><a class="btn" href="#/">Retour à l’accueil</a>`, ''); }
