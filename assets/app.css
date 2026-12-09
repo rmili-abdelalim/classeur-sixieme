@@ -140,3 +140,4 @@ th{color:var(--muted);font-size:13px;font-weight:600;border-top:0}
 .switch[aria-checked=true] .moon{color:var(--muted)}
 .switch[aria-checked=true] .sun{color:var(--on-accent)}
 @media(prefers-reduced-motion:reduce){.switch .thumb{transition:none}}
+h1:focus,h1:focus-visible{outline:none;box-shadow:none}
