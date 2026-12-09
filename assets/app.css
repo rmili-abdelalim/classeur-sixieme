@@ -118,3 +118,13 @@ th{color:var(--muted);font-size:13px;font-weight:600;border-top:0}
 @keyframes fall{to{transform:translateY(260px) rotate(540deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.badge,.confetti i{animation:none}.confetti{display:none}.tile,.item{transition:none}}
 @media(min-width:900px){.grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.tile{min-height:132px}}
+
+.bigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.big{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;min-height:170px;padding:22px;border-radius:22px;color:var(--ink);text-decoration:none;border:1px solid color-mix(in srgb,var(--c) 55%,var(--line));background:linear-gradient(150deg,color-mix(in srgb,var(--c) 34%,var(--raised)),var(--raised) 78%);transition:transform .15s ease,border-color .15s ease}
+.big:hover{transform:translateY(-3px);border-color:var(--c)}
+.big:active{transform:scale(.98)}
+.big .ico{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--c);color:var(--on-accent);margin-bottom:auto}
+.big .ico svg{width:30px;height:30px}
+.big b{font-size:26px;line-height:32px}
+.big .sub{color:var(--muted);font-size:15px}
+@media(prefers-reduced-motion:reduce){.big{transition:none}}

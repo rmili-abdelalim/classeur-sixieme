@@ -28,6 +28,10 @@ const ICONS = {
  '':'<path d="M12 3l2.5 6 6.5.5-5 4.3 1.6 6.4L12 16.8 6.4 20.2 8 13.8 3 9.5 9.5 9z"/>'
 };
 const icon = m => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[COLORS[m] ?? ''] ?? ICONS['']}</svg>`;
+const ICONS_BIG = {
+ cours:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6M9 12h6"/></svg>',
+ train:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>'
+};
 const sKey = m => 's-' + (COLORS[m] || 'neutre');
 
 function applyTheme(){ document.documentElement.dataset.theme = store.theme === 'jour' ? 'jour' : 'nuit'; }
@@ -35,7 +39,7 @@ function toggleTheme(){ store.theme = store.theme === 'jour' ? 'nuit' : 'jour'; 
 window.classeur = { toggleTheme };
 
 async function getJSON(url){ const r = await fetch(url, {cache:'no-cache'}); if(!r.ok) throw new Error(url); return r.json(); }
-async function getPack(id){ if(!packs[id]) packs[id] = await getJSON('data/packs/' + enc(id) + '.json?v=20261209d'); return packs[id]; }
+async function getPack(id){ if(!packs[id]) packs[id] = await getJSON('data/packs/' + enc(id) + '.json?v=20261209e'); return packs[id]; }
 
 function setNav(name){ document.querySelectorAll('[data-nav]').forEach(a => a.dataset.nav === name ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current')); }
 function view(html, nav){ app.innerHTML = html; setNav(nav); window.scrollTo(0,0); const h = app.querySelector('h1'); if(h){ h.tabIndex = -1; h.focus({preventScroll:true}); } }
@@ -43,31 +47,19 @@ function view(html, nav){ app.innerHTML = html; setNav(nav); window.scrollTo(0,0
 // ---------- Accueil ----------
 function home(){
   if(!store.prenom) return welcome();
-  const xp = xpTotal(), {lvl, cur} = level(xp);
-  const recent = [...index].filter(e => e.id).sort((a,b) => b.date.localeCompare(a.date))[0];
+  const xp = xpTotal(), {lvl} = level(xp);
   const subjects = [...new Set([...index.map(e => e.matiere), ...cours.map(c => c.name)])].sort(sortSubj);
   const d = new Date().toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long'});
-  let rec = '';
-  if(recent){
-    const done = Object.keys(store.done[recent.id] || {}).length;
-    rec = `<div class="card hot stack">
-      <div class="eyebrow" style="color:var(--accent)">Dernier entraînement · ${esc(recent.matiere)}</div>
-      <h2 style="font-size:24px;line-height:30px">${esc(recent.titre)}</h2>
-      <p class="muted small">${done} sur ${recent.nb} évaluations faites · ${recent.q} questions</p>
-      <div class="row">${Array.from({length:recent.nb}, (_,i) => `<div class="bar"><div style="width:${i<done?100:0}%"></div></div>`).join('')}</div>
-      <a class="btn" href="#/pack/${enc(recent.id)}">${done ? 'Continuer' : 'Commencer'}</a>
-    </div>`;
-  }
+  const nb = index.length;
   view(`
     <div class="row between wrap">
       <div class="row"><span class="avatar" aria-hidden="true">${esc(store.prenom.charAt(0).toUpperCase())}</span><div><h1>Salut ${esc(store.prenom)}</h1><p class="muted">${esc(d.charAt(0).toUpperCase() + d.slice(1))}</p></div></div>
-      <button class="btn ghost hide-mobile" onclick="classeur.toggleTheme()">${store.theme==='jour'?'Mode Nuit':'Mode Jour'}</button>
+      ${xp > 0 ? `<span class="pill" style="color:var(--xp)">Niveau ${lvl} · ${xp} XP</span>` : ''}
     </div>
-    <div class="card xp">
-      <div class="row between small" style="font-weight:700"><span>Niveau ${lvl}</span><span style="color:var(--xp)">${cur} / 500 XP</span></div>
-      <div class="bar" style="margin-top:10px"><div style="width:${cur/5}%"></div></div>
+    <div class="bigs">
+      <a class="big s-maths" href="#/cours"><span class="ico">${ICONS_BIG.cours}</span><b>Cours</b><span class="sub">Relis les leçons du programme</span></a>
+      <a class="big s-neutre" href="#/entrainements"><span class="ico">${ICONS_BIG.train}</span><b>Entraînements</b><span class="sub">${nb} entraînement${nb>1?'s':''} corrigé${nb>1?'s':''}</span></a>
     </div>
-    ${rec}
     <h2>Tes matières</h2>
     <div class="grid">${subjects.map(s => {
       const n = index.filter(e => e.matiere === s).length;
@@ -75,7 +67,7 @@ function home(){
       const href = n ? '#/matiere/' + enc(s) : '#/cours/' + c;
       return `<a class="tile ${sKey(s)}" href="${href}"><span class="ico">${icon(s)}</span><b>${esc(s)}</b><span class="small sub">${n ? n + ' entraînement' + (n>1?'s':'') : 'Cours'}</span></a>`;
     }).join('')}</div>
-    <div class="row wrap"><button class="btn link md-hide" onclick="classeur.toggleTheme()">${store.theme==='jour'?'Passer en mode Nuit':'Passer en mode Jour'}</button><button class="btn link" id="rename">Changer de prénom</button></div>
+    <div class="row wrap"><button class="btn link" onclick="classeur.toggleTheme()">${store.theme==='jour'?'Passer en mode Nuit':'Passer en mode Jour'}</button><button class="btn link" id="rename">Changer de prénom</button></div>
   `, 'accueil');
   const rn = document.getElementById('rename');
   if(rn) rn.onclick = () => { delete store.prenom; save(); route(); };
@@ -306,7 +298,7 @@ async function route(){
 }
 
 applyTheme();
-Promise.all([getJSON('data/cours.json?v=20261209d'), getJSON('data/entrainements.json?v=20261209d')])
+Promise.all([getJSON('data/cours.json?v=20261209e'), getJSON('data/entrainements.json?v=20261209e')])
   .then(([c, i]) => { cours = c; index = i; window.addEventListener('hashchange', route); route(); })
   .catch(e => { console.error(e); app.innerHTML = '<h1>Le site ne se charge pas</h1><p class="muted">Vérifie ta connexion, puis recharge la page.</p>'; });
 })();
