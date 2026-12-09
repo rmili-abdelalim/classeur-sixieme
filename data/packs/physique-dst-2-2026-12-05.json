@@ -1,0 +1,278 @@
+{
+ "id": "physique-dst-2-2026-12-05",
+ "matiere": "Physique-chimie",
+ "date": "2026-12-05",
+ "semestre": 1,
+ "titre": "DST n°2 de physique-chimie",
+ "chrono": 50,
+ "rappel": [
+  {
+   "titre": "Convertir des volumes",
+   "points": [
+    "1 L = 1 000 mL = 1 dm³ et 1 mL = 1 cm³.",
+    "1 m³ = 1 000 L. 1 cL = 10 mL, donc 100 cL = 1 L.",
+    "Pour passer d'une unité à une plus petite, on multiplie. Pour passer à une plus grande, on divise. Exemple : 2 L = 2 000 mL."
+   ]
+  },
+  {
+   "titre": "Les états de la matière",
+   "points": [
+    "Un solide a une forme propre et un volume propre.",
+    "Un liquide a un volume propre mais prend la forme du récipient.",
+    "Un gaz occupe tout l'espace disponible et se comprime facilement.",
+    "La fusion est le passage du solide au liquide.",
+    "L'air a une masse : si on gonfle un ballon, sa masse augmente. L'air est de la matière."
+   ]
+  },
+  {
+   "titre": "Volume et densité",
+   "points": [
+    "Le volume d'un cube d'arête c vaut c × c × c.",
+    "Pour un objet de forme irrégulière, on plonge l'objet dans l'eau d'une éprouvette : volume = niveau final − niveau initial.",
+    "La densité d'un solide = masse (en g) ÷ volume (en cm³). Elle n'a pas d'unité.",
+    "Si la densité est supérieure à 1 (celle de l'eau), l'objet coule. Si elle est inférieure à 1, il flotte."
+   ]
+  }
+ ],
+ "evaluations": [
+  {
+   "titre": "Conversions",
+   "questions": [
+    {
+     "q": "Convertis 4,2 L en mL.",
+     "a": [
+      "4200",
+      "4200 mL"
+     ],
+     "e": "4,2 × 1 000 = 4 200 mL."
+    },
+    {
+     "q": "Convertis 650 mL en L.",
+     "a": [
+      "0,65",
+      "0,65 L"
+     ],
+     "e": "650 ÷ 1 000 = 0,65 L."
+    },
+    {
+     "q": "Convertis 8 cL en mL.",
+     "a": [
+      "80",
+      "80 mL"
+     ],
+     "e": "1 cL = 10 mL, donc 8 × 10 = 80 mL."
+    },
+    {
+     "q": "Convertis 3 dm³ en L.",
+     "a": [
+      "3",
+      "3 L"
+     ],
+     "e": "1 dm³ = 1 L."
+    },
+    {
+     "q": "Convertis 7 000 cm³ en L.",
+     "a": [
+      "7",
+      "7 L"
+     ],
+     "e": "1 000 cm³ = 1 L, donc 7 L."
+    },
+    {
+     "q": "Convertis 0,65 L en cm³.",
+     "a": [
+      "650",
+      "650 cm³"
+     ],
+     "e": "0,65 × 1 000 = 650 cm³."
+    },
+    {
+     "q": "Convertis 2,3 m³ en L.",
+     "a": [
+      "2300",
+      "2300 L"
+     ],
+     "e": "2,3 × 1 000 = 2 300 L."
+    },
+    {
+     "q": "Convertis 850 mL en cL.",
+     "a": [
+      "85",
+      "85 cL"
+     ],
+     "e": "850 ÷ 10 = 85 cL."
+    }
+   ]
+  },
+  {
+   "titre": "États de la matière et air",
+   "questions": [
+    {
+     "q": "Qui a une forme propre ?",
+     "o": [
+      "Le solide seulement",
+      "Le solide et le liquide",
+      "Le gaz seulement",
+      "Aucun des trois"
+     ],
+     "r": 0,
+     "e": "Seul le solide garde sa forme. Le liquide prend la forme du récipient et le gaz occupe tout l'espace."
+    },
+    {
+     "q": "Qui a un volume propre ?",
+     "o": [
+      "Le solide seulement",
+      "Le solide et le liquide",
+      "Le gaz seulement",
+      "Les trois"
+     ],
+     "r": 1,
+     "e": "Le solide et le liquide gardent leur volume. Le gaz s'étale dans tout l'espace disponible."
+    },
+    {
+     "q": "Qui est facilement compressible ?",
+     "o": [
+      "Le solide",
+      "Le liquide",
+      "Le gaz"
+     ],
+     "r": 2,
+     "e": "On peut comprimer l'air dans une seringue bouchée : le gaz est facilement compressible."
+    },
+    {
+     "q": "On pèse un ballon dégonflé : 570 g. Gonflé avec de l'air, il pèse 586 g. Quelle est la masse de l'air ajouté, en g ?",
+     "a": [
+      "16",
+      "16 g"
+     ],
+     "e": "586 − 570 = 16 g."
+    },
+    {
+     "q": "Que peut-on en conclure sur l'air ?",
+     "o": [
+      "L'air n'a pas de masse",
+      "L'air a une masse : c'est de la matière",
+      "L'air est un liquide",
+      "On ne peut rien conclure"
+     ],
+     "r": 1,
+     "e": "Le ballon gonflé est plus lourd : l'air a une masse, c'est donc de la matière."
+    },
+    {
+     "q": "Vrai ou faux : un liquide prend la forme de son récipient.",
+     "o": [
+      "Vrai",
+      "Faux"
+     ],
+     "r": 0,
+     "e": "Vrai. Un liquide garde son volume mais pas sa forme."
+    },
+    {
+     "q": "Comment s'appelle le passage du solide au liquide ?",
+     "o": [
+      "La fusion",
+      "La solidification",
+      "La vaporisation",
+      "La condensation"
+     ],
+     "r": 0,
+     "e": "La glace qui fond subit une fusion."
+    },
+    {
+     "q": "On met un gaz dans un récipient plus grand. Son volume :",
+     "o": [
+      "reste le même",
+      "augmente : il occupe tout l'espace",
+      "diminue",
+      "devient nul"
+     ],
+     "r": 1,
+     "e": "Un gaz occupe tout l'espace disponible."
+    }
+   ]
+  },
+  {
+   "titre": "Le cube et le glaçon",
+   "questions": [
+    {
+     "q": "Rose mesure l'arête du cube avec une règle : c = 2 cm. Quel est le volume du cube, en cm³ ?",
+     "a": [
+      "8",
+      "8 cm3",
+      "8 cm³"
+     ],
+     "e": "V = 2 × 2 × 2 = 8 cm³."
+    },
+    {
+     "q": "Karim lit 50 mL dans l'éprouvette, puis 58 mL avec le cube plongé. Quel est le volume du cube, en cm³ ?",
+     "a": [
+      "8",
+      "8 cm3",
+      "8 cm³"
+     ],
+     "e": "58 − 50 = 8 mL, et 1 mL = 1 cm³, donc 8 cm³."
+    },
+    {
+     "q": "Rose et Karim trouvent-ils le même volume ?",
+     "o": [
+      "Oui, car les deux cubes sont identiques et 1 mL = 1 cm³",
+      "Non, une méthode est fausse",
+      "Oui, mais par hasard",
+      "Non, car la règle est moins précise"
+     ],
+     "r": 0,
+     "e": "Les cubes sont identiques : les deux méthodes mesurent le même volume, et 1 mL vaut 1 cm³."
+    },
+    {
+     "q": "Le cube de aluminium pèse 21,6 g. Calcule sa densité (sans unité).",
+     "a": [
+      "2,7",
+      "2.7"
+     ],
+     "e": "21,6 ÷ 8 = 2,7."
+    },
+    {
+     "q": "Le cube flotte-t-il ou coule-t-il dans l'eau ?",
+     "o": [
+      "Il coule : sa densité (2,7) est supérieure à 1",
+      "Il flotte : sa densité (2,7) est supérieure à 1",
+      "Il flotte : sa densité est inférieure à 1",
+      "On ne peut pas savoir"
+     ],
+     "r": 0,
+     "e": "Densité 2,7 > 1 : plus dense que l'eau, il coule."
+    },
+    {
+     "q": "Pour mesurer le volume d'un caillou de forme irrégulière, quelle méthode choisir ?",
+     "o": [
+      "La formule c × c × c",
+      "Plonger le caillou dans l'eau et regarder la montée du niveau",
+      "Mesurer avec une règle puis multiplier",
+      "Peser le caillou"
+     ],
+     "r": 1,
+     "e": "Le caillou n'est pas un cube : on utilise le déplacement d'eau (niveau final − niveau initial)."
+    },
+    {
+     "q": "Un glaçon a une masse de 27 g et un volume de 30 cm³. Calcule la densité de la glace (sans unité).",
+     "a": [
+      "0,9",
+      "0.9"
+     ],
+     "e": "27 ÷ 30 = 0,9."
+    },
+    {
+     "q": "Le glaçon flotte-t-il ou coule-t-il ?",
+     "o": [
+      "Il flotte : sa densité (0,9) est inférieure à 1",
+      "Il coule : sa densité est supérieure à 1",
+      "Il flotte : sa densité est égale à 1",
+      "On ne peut pas savoir"
+     ],
+     "r": 0,
+     "e": "Densité inférieure à celle de l'eau (1) : le glaçon flotte."
+    }
+   ]
+  }
+ ]
+}

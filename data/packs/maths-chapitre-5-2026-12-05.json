@@ -1,0 +1,432 @@
+{
+ "id": "maths-chapitre-5-2026-12-05",
+ "matiere": "Mathématiques",
+ "date": "2026-12-05",
+ "semestre": 1,
+ "titre": "Chapitre 5 : addition, soustraction, multiplication",
+ "chrono": null,
+ "rappel": [
+  {
+   "titre": "Addition et soustraction des décimaux",
+   "points": [
+    "Aligne les virgules, puis calcule colonne par colonne.",
+    "Chaque chiffre doit être avec ceux de même rang. Tu peux ajouter des zéros à droite après la virgule. Pour soustraire, si une colonne ne suffit pas, échange une unité du rang voisin contre dix unités du rang en cours.",
+    "Exemple : 7,36 + 2,8. Écris 2,8 sous la forme 2,80. Additionne 7,36 et 2,80. Tu obtiens 10,16.",
+    "Exemple : 18,4 − 6,78. Écris 18,40. Dans les centièmes, échange un dixième contre dix centièmes. Il reste 3 dixièmes. Échange une unité contre dix dixièmes. Tu obtiens 11,62.",
+    "Piège : Aligner les derniers chiffres au lieu des virgules. Oublier de diminuer le chiffre du rang où tu as fait l’échange."
+   ]
+  },
+  {
+   "titre": "Calcul mental par compensation",
+   "points": [
+    "Passe par un nombre rond, puis corrige l’écart.",
+    "Ajouter 99, c’est ajouter 100 puis enlever 1. Pour soustraire 0,9, enlève 1 puis rends 0,1. Vérifie le sens de la correction en comparant avec le nombre rond.",
+    "Exemple : 56 + 9. 9 = 10 − 1. 56 + 10 − 1 = 65.",
+    "Exemple : 84 + 101. 101 = 100 + 1. 84 + 100 + 1 = 185.",
+    "Piège : Ajouter la correction alors qu’on a déjà ajouté trop. Oublier que 0,9 est inférieur à 1."
+   ]
+  },
+  {
+   "titre": "Multiplier par 10, 100, 1 000 ou 10 000",
+   "points": [
+    "Chaque chiffre gagne un rang par facteur 10.",
+    "Pour × 10, les unités deviennent des dizaines et les dixièmes deviennent des unités. Pour × 100, saisis deux rangs de plus. Ajoute des zéros si des rangs restent vides.",
+    "Exemple : 2,47 × 10. Chaque chiffre gagne un rang. 2 dizaines + 4 unités + 7 dixièmes = 24,7.",
+    "Exemple : 0,36 × 100. Chaque chiffre gagne deux rangs. 3 dizaines + 6 unités = 36.",
+    "Piège : Ajouter des zéros à la fin d’un nombre décimal sans changer la valeur de ses chiffres."
+   ]
+  },
+  {
+   "titre": "Multiplier par 0,5, 4 ou 5",
+   "points": [
+    "× 0,5 donne la moitié. × 4 double deux fois. × 5 multiplie par 10, puis divise par 2.",
+    "Choisis une suite d’opérations simples. Le facteur 0,5 est la moitié de 1. Comme 4 = 2 × 2 et 5 = 10 ÷ 2, les raccourcis donnent le produit exact.",
+    "Exemple : 27 × 0,5. Prends la moitié de 27. 27 ÷ 2 = 13,5.",
+    "Exemple : 16,5 × 4. Double 16,5 : tu obtiens 33. Double 33 : tu obtiens 66.",
+    "Piège : Doubler une seule fois pour × 4. Ajouter 0,5 au lieu de prendre la moitié."
+   ]
+  },
+  {
+   "titre": "Regroupements astucieux",
+   "points": [
+    "Dans une somme ou un produit, rapproche les termes ou facteurs qui donnent un nombre facile.",
+    "Tu peux changer l’ordre et les regroupements dans une addition seule ou une multiplication seule. Cherche les compléments à 10 ou à 100 et les couples comme 25 × 4 ou 125 × 8.",
+    "Exemple : 28 + 47 + 72. Rapproche 28 et 72 : (28 + 72) + 47. 100 + 47 = 147.",
+    "Exemple : 25 × 13 × 4. Rapproche 25 et 4 : (25 × 4) × 13. 100 × 13 = 1 300.",
+    "Piège : Changer l’ordre des nombres dans une soustraction. Mélanger sans raison les termes d’une somme et les facteurs d’un produit."
+   ]
+  },
+  {
+   "titre": "Distributivité avec une somme ou une différence",
+   "points": [
+    "Multiplie chaque terme de la parenthèse par le même facteur. Garde le signe + ou −.",
+    "Pour 32 × 98, transforme 98 en 100 − 2. Calcule séparément 32 × 100 et 32 × 2, puis soustrais les résultats. Le même facteur apparaît dans les deux produits.",
+    "Exemple : 42 × 99. 42 × (100 − 1) → 42 × 100 − 42 × 1. 4 200 − 42 = 4 158.",
+    "Exemple : 23 × 14. 23 × (10 + 4) → 23 × 10 + 23 × 4. 230 + 92 = 322.",
+    "Piège : Oublier le facteur dans le deuxième produit. Remplacer le signe − par +. Choisir deux termes dont la somme ou différence ne donne pas le facteur de départ."
+   ]
+  },
+  {
+   "titre": "Ordres de grandeur",
+   "points": [
+    "Arrondis les nombres à un rang adapté et calcule une valeur approchée.",
+    "Une estimation sert à vérifier si un résultat est plausible. Précise le rang choisi, puis écris que le résultat est approximatif, par exemple avec ≈.",
+    "Exemple : 198 + 403. À la centaine la plus proche : 200 et 400. 198 + 403 ≈ 600. Le résultat exact est 601.",
+    "Exemple : 72,8 − 19,4. À l’unité la plus proche : 73 et 19. 72,8 − 19,4 ≈ 54. Le résultat exact est 53,4.",
+    "Piège : Présenter l’estimation comme une égalité exacte. Arrondir si fortement que le résultat ne permet plus de contrôler le calcul."
+   ]
+  },
+  {
+   "titre": "Vocabulaire des opérations",
+   "points": [
+    "Une addition donne une somme, une soustraction une différence, une multiplication un produit.",
+    "Les nombres d’une addition ou d’une soustraction sont les termes. Les nombres multipliés sont les facteurs.",
+    "Exemple : 14 + 8. 14 et 8 sont les termes. 22 est leur somme.",
+    "Exemple : 35 − 12. 35 et 12 sont les termes. 23 est leur différence.",
+    "Piège : Confondre le nom du résultat et celui des nombres utilisés. Dans 8 − 3, le terme soustrait est 3."
+   ]
+  },
+  {
+   "titre": "Priorités de calcul et parenthèses",
+   "points": [
+    "Calcule d’abord les parenthèses, puis les multiplications et divisions, puis les additions et soustractions.",
+    "Quand plusieurs opérations ont la même priorité, avance de gauche à droite. Plusieurs opérations peuvent se trouver dans une parenthèse : applique les mêmes priorités à l’intérieur.",
+    "Exemple : 11 + 3 × 7. Calcule 3 × 7 = 21 en premier. 11 + 21 = 32.",
+    "Exemple : (11 + 3) × 7. Calcule 11 + 3 = 14 dans la parenthèse. 14 × 7 = 98.",
+    "Piège : Calculer toute l’expression de gauche à droite malgré une multiplication prioritaire. Oublier une parenthèse en recopiant."
+   ]
+  }
+ ],
+ "evaluations": [
+  {
+   "titre": "Calcul mental et décimaux",
+   "questions": [
+    {
+     "q": "Calcule 12,48 + 6,7.",
+     "a": [
+      "19.18"
+     ],
+     "e": "Aligne les virgules : 12,48 + 6,70 = 19,18."
+    },
+    {
+     "q": "Calcule 34,2 − 16,85.",
+     "a": [
+      "17.35"
+     ],
+     "e": "Écris 34,20. Fais les échanges nécessaires, puis soustrais : 17,35."
+    },
+    {
+     "q": "Calcule 70 − 28,76.",
+     "a": [
+      "41.24"
+     ],
+     "e": "Écris 70,00. Les échanges traversent les rangs après la virgule : 41,24."
+    },
+    {
+     "q": "Calcule 8,057 + 13,9.",
+     "a": [
+      "21.957"
+     ],
+     "e": "Aligne 8,057 et 13,900 : la somme vaut 21,957."
+    },
+    {
+     "q": "Calcule mentalement 247 + 9.",
+     "a": [
+      "256"
+     ],
+     "e": "247 + 10 − 1 = 256."
+    },
+    {
+     "q": "Calcule mentalement 684 + 99.",
+     "a": [
+      "783"
+     ],
+     "e": "684 + 100 − 1 = 783."
+    },
+    {
+     "q": "Calcule mentalement 536 + 101.",
+     "a": [
+      "637"
+     ],
+     "e": "536 + 100 + 1 = 637."
+    },
+    {
+     "q": "Calcule 2,184 × 100.",
+     "a": [
+      "218.4"
+     ],
+     "e": "Chaque chiffre gagne deux rangs : 218,4."
+    },
+    {
+     "q": "Calcule 63 × 0,5.",
+     "a": [
+      "31.5"
+     ],
+     "e": "Prends la moitié de 63 : 31,5."
+    },
+    {
+     "q": "Calcule 28,6 × 5.",
+     "a": [
+      "143"
+     ],
+     "e": "Multiplie par 10 puis divise par 2 : 286 ÷ 2 = 143."
+    }
+   ]
+  },
+  {
+   "titre": "Multiplications et regroupements",
+   "questions": [
+    {
+     "q": "Calcule 0,683 × 10 000.",
+     "a": [
+      "6830"
+     ],
+     "e": "Les chiffres gagnent quatre rangs : 6 830."
+    },
+    {
+     "q": "Calcule 7,035 × 1 000.",
+     "a": [
+      "7035"
+     ],
+     "e": "Les chiffres gagnent trois rangs : 7 035."
+    },
+    {
+     "q": "Calcule 32,5 × 4.",
+     "a": [
+      "130"
+     ],
+     "e": "Double 32,5 : 65. Double 65 : 130."
+    },
+    {
+     "q": "Calcule 164 × 0,5.",
+     "a": [
+      "82"
+     ],
+     "e": "La moitié de 164 est 82."
+    },
+    {
+     "q": "Calcule 58,2 × 5.",
+     "a": [
+      "291"
+     ],
+     "e": "582 ÷ 2 = 291."
+    },
+    {
+     "q": "Complète : 3,418 × … = 341,8.",
+     "a": [
+      "100"
+     ],
+     "e": "Les chiffres gagnent deux rangs : le facteur est 100."
+    },
+    {
+     "q": "Complète : … × 0,5 = 46,5.",
+     "a": [
+      "93"
+     ],
+     "e": "Si la moitié est 46,5, le nombre de départ est 93."
+    },
+    {
+     "q": "Complète : … × 1 000 = 8 026.",
+     "a": [
+      "8.026"
+     ],
+     "e": "Divise 8 026 par 1 000 : 8,026."
+    },
+    {
+     "q": "Complète : 18,2 × … = 72,8.",
+     "a": [
+      "4"
+     ],
+     "e": "72,8 ÷ 18,2 = 4. On peut aussi doubler 18,2 deux fois."
+    },
+    {
+     "q": "Calcule 25 × 22 × 4 en regroupant 25 et 4.",
+     "a": [
+      "2200"
+     ],
+     "e": "25 × 22 × 4 = (25 × 4) × 22 = 100 × 22 = 2 200."
+    }
+   ]
+  },
+  {
+   "titre": "Distributivité",
+   "questions": [
+    {
+     "q": "Complète : 38 × 97 = 38 × (100 − …).",
+     "a": [
+      "3"
+     ],
+     "e": "100 − 3 = 97 : on écrit 38 × (100 − 3)."
+    },
+    {
+     "q": "Complète : 26 × (30 + 7) = 26 × 30 + … × 7.",
+     "a": [
+      "26"
+     ],
+     "e": "Le facteur 26 doit multiplier les deux termes de la parenthèse."
+    },
+    {
+     "q": "Calcule 34 × 52 en utilisant 50 + 2.",
+     "a": [
+      "1768"
+     ],
+     "e": "34 × (50 + 2) = 34 × 50 + 34 × 2 = 1 700 + 68 = 1 768."
+    },
+    {
+     "q": "Calcule 46 × 97 en utilisant 100 − 3.",
+     "a": [
+      "4462"
+     ],
+     "e": "46 × (100 − 3) = 46 × 100 − 46 × 3 = 4 600 − 138 = 4 462."
+    },
+    {
+     "q": "Calcule 73 × 198 en utilisant 200 − 2.",
+     "a": [
+      "14454"
+     ],
+     "e": "73 × (200 − 2) = 73 × 200 − 73 × 2 = 14 600 − 146 = 14 454."
+    },
+    {
+     "q": "Un élève écrit 28 × (40 + 3) = 28 × 40 + 3, ce qui est faux. Quel est le bon résultat de 28 × (40 + 3) ?",
+     "a": [
+      "1204"
+     ],
+     "e": "Le deuxième terme doit aussi être multiplié par 28 : 28 × 3 = 84. On obtient 1 120 + 84 = 1 204."
+    },
+    {
+     "q": "Un élève écrit 54 × (60 − 2) = 54 × 60 + 54 × 2, ce qui est faux. Corrige le signe, puis donne le résultat de 54 × (60 − 2).",
+     "a": [
+      "3132"
+     ],
+     "e": "Il faut une soustraction : 54 × 60 − 54 × 2 = 3 240 − 108 = 3 132."
+    }
+   ]
+  },
+  {
+   "titre": "Vocabulaire, estimation et parenthèses",
+   "questions": [
+    {
+     "q": "Comment s’appelle le résultat d’une soustraction ?",
+     "a": [
+      "différence"
+     ],
+     "e": "Le résultat d’une soustraction s’appelle la différence."
+    },
+    {
+     "q": "Dans 24 × 16, comment appelle-t-on 24 et 16 ?",
+     "a": [
+      "facteurs",
+      "facteur"
+     ],
+     "e": "Les deux nombres multipliés sont les facteurs."
+    },
+    {
+     "q": "Comment s’appelle le résultat de 83 + 59 ?",
+     "a": [
+      "somme"
+     ],
+     "e": "Le résultat d’une addition s’appelle la somme."
+    },
+    {
+     "q": "Estime 289 + 417 en arrondissant chaque terme à la centaine la plus proche.",
+     "a": [
+      "700"
+     ],
+     "e": "289 ≈ 300 et 417 ≈ 400. La somme vaut environ 700. Le résultat exact est 706."
+    },
+    {
+     "q": "Donne un ordre de grandeur de 48 × 62, arrondi à la centaine, au millier ou en arrondissant chaque facteur à la dizaine.",
+     "a": [
+      "2900",
+      "3000",
+      "3100"
+     ],
+     "e": "48 ≈ 50 et 62 ≈ 60, donc environ 3 000. Le produit exact vaut 2 976. Une estimation comprise entre 2 900 et 3 100 et multiple de 100 reste à environ 5 % du produit exact."
+    },
+    {
+     "q": "Calcule 43 − (6 + 4 × 7).",
+     "a": [
+      "9"
+     ],
+     "e": "4 × 7 = 28. Dans les parenthèses : 6 + 28 = 34. Enfin 43 − 34 = 9."
+    },
+    {
+     "q": "Calcule (18 + 5) × 6.",
+     "a": [
+      "138"
+     ],
+     "e": "Calcule d’abord 18 + 5 = 23. Le produit vaut 138."
+    },
+    {
+     "q": "Calcule 82 − 27 + 16.",
+     "a": [
+      "71"
+     ],
+     "e": "Addition et soustraction ont la même priorité. 82 − 27 = 55, puis 55 + 16 = 71."
+    }
+   ]
+  },
+  {
+   "titre": "Bilan général",
+   "questions": [
+    {
+     "q": "Calcule 527 + 299.",
+     "a": [
+      "826"
+     ],
+     "e": "527 + 300 − 1 = 826."
+    },
+    {
+     "q": "Calcule 43,7 − 0,9.",
+     "a": [
+      "42.8"
+     ],
+     "e": "43,7 − 1 + 0,1 = 42,8."
+    },
+    {
+     "q": "Calcule 26,03 − 8,79.",
+     "a": [
+      "17.24"
+     ],
+     "e": "Aligne les virgules et fais les échanges : 17,24."
+    },
+    {
+     "q": "Dans 46 − 28, comment appelle-t-on 46 et 28 ?",
+     "a": [
+      "termes",
+      "terme"
+     ],
+     "e": "46 et 28 sont les termes de la soustraction."
+    },
+    {
+     "q": "Calcule 37 × 96 en utilisant 100 − 4.",
+     "a": [
+      "3552"
+     ],
+     "e": "37 × (100 − 4) = 37 × 100 − 37 × 4 = 3 700 − 148 = 3 552."
+    },
+    {
+     "q": "Estime 37 × 96 en arrondissant chaque facteur à la dizaine la plus proche.",
+     "a": [
+      "4000"
+     ],
+     "e": "37 ≈ 40 et 96 ≈ 100. Estimation : 4 000. Le produit exact vaut 3 552."
+    },
+    {
+     "q": "Calcule 8,75 + 16,3 + 1,25 en regroupant 8,75 et 1,25.",
+     "a": [
+      "26.3"
+     ],
+     "e": "(8,75 + 1,25) + 16,3 = 10 + 16,3 = 26,3."
+    },
+    {
+     "q": "Calcule 72 − (8 + 3 × 9).",
+     "a": [
+      "37"
+     ],
+     "e": "3 × 9 = 27. Puis 8 + 27 = 35 dans la parenthèse. Enfin 72 − 35 = 37."
+    }
+   ]
+  }
+ ]
+}

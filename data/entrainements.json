@@ -18,34 +18,38 @@
   "q": 10
  },
  {
-  "lien": "dst-physique-chimie.html",
-  "matiere": "Physique-chimie",
-  "semestre": 1,
-  "date": "2026-11-15",
-  "titre": "DST n°1 de physique-chimie",
-  "chrono": 50
- },
- {
-  "lien": "dst-physique-chimie-2.html",
-  "matiere": "Physique-chimie",
-  "semestre": 1,
-  "date": "2026-11-25",
-  "titre": "DST n°2 de physique-chimie",
-  "chrono": 50
- },
- {
-  "lien": "maths-evaluation.html",
-  "matiere": "Mathématiques",
-  "semestre": 1,
-  "date": "2026-12-05",
-  "titre": "Chapitre 5 : addition, soustraction, multiplication"
- },
- {
   "id": "maths-distributivite-2026-12-09",
   "matiere": "Mathématiques",
   "date": "2026-12-09",
   "semestre": 1,
   "titre": "La distributivité",
+  "nb": 3,
+  "q": 8
+ },
+ {
+  "id": "maths-chapitre-5-2026-12-05",
+  "matiere": "Mathématiques",
+  "date": "2026-12-05",
+  "semestre": 1,
+  "titre": "Chapitre 5 : addition, soustraction, multiplication",
+  "nb": 5,
+  "q": 10
+ },
+ {
+  "id": "physique-dst-1-2026-12-05",
+  "matiere": "Physique-chimie",
+  "date": "2026-12-05",
+  "semestre": 1,
+  "titre": "DST n°1 de physique-chimie",
+  "nb": 3,
+  "q": 8
+ },
+ {
+  "id": "physique-dst-2-2026-12-05",
+  "matiere": "Physique-chimie",
+  "date": "2026-12-05",
+  "semestre": 1,
+  "titre": "DST n°2 de physique-chimie",
   "nb": 3,
   "q": 8
  }

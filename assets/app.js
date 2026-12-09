@@ -13,7 +13,7 @@ function load(){ try { return Object.assign({done:{}}, JSON.parse(localStorage.g
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e){} }
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const color = m => COLORS[m] ? 'c-' + COLORS[m] : 'muted';
-const norm = s => String(s ?? '').normalize('NFKC').toLowerCase().replace(/[’‘`]/g, "'").replace(/\s+/g, ' ').replace(/[.!?;]+$/,'').trim();
+const norm = s => String(s ?? '').normalize('NFKC').toLowerCase().replace(/[’‘`]/g, "'").replace(/(\d)[\s\u00a0\u202f]+(?=\d{3}(?!\d))/g, '$1').replace(/(\d),(?=\d)/g, '$1.').replace(/\s+/g, ' ').replace(/[.!?;]+$/,'').trim();
 const rank = m => { const x = ORDER.indexOf(m); return x < 0 ? 99 : x; };
 const sortSubj = (a,b) => rank(a) - rank(b) || a.localeCompare(b);
 const xpTotal = () => Object.values(store.done).reduce((t,p) => t + Object.values(p).reduce((a,d) => a + (d.xp||0), 0), 0);
@@ -35,7 +35,7 @@ function toggleTheme(){ store.theme = store.theme === 'jour' ? 'nuit' : 'jour'; 
 window.classeur = { toggleTheme };
 
 async function getJSON(url){ const r = await fetch(url, {cache:'no-cache'}); if(!r.ok) throw new Error(url); return r.json(); }
-async function getPack(id){ if(!packs[id]) packs[id] = await getJSON('data/packs/' + enc(id) + '.json?v=20261209b'); return packs[id]; }
+async function getPack(id){ if(!packs[id]) packs[id] = await getJSON('data/packs/' + enc(id) + '.json?v=20261209d'); return packs[id]; }
 
 function setNav(name){ document.querySelectorAll('[data-nav]').forEach(a => a.dataset.nav === name ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current')); }
 function view(html, nav){ app.innerHTML = html; setNav(nav); window.scrollTo(0,0); const h = app.querySelector('h1'); if(h){ h.tabIndex = -1; h.focus({preventScroll:true}); } }
@@ -306,7 +306,7 @@ async function route(){
 }
 
 applyTheme();
-Promise.all([getJSON('data/cours.json?v=20261209b'), getJSON('data/entrainements.json?v=20261209b')])
+Promise.all([getJSON('data/cours.json?v=20261209d'), getJSON('data/entrainements.json?v=20261209d')])
   .then(([c, i]) => { cours = c; index = i; window.addEventListener('hashchange', route); route(); })
   .catch(e => { console.error(e); app.innerHTML = '<h1>Le site ne se charge pas</h1><p class="muted">Vérifie ta connexion, puis recharge la page.</p>'; });
 })();
