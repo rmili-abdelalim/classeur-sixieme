@@ -36,6 +36,10 @@
     "body": "<h3>Comprendre</h3><p>Dans un calcul, les parenthèses sont prioritaires, puis multiplications et divisions, puis additions et soustractions. Dans une situation proportionnelle, les grandeurs sont liées par un coefficient constant.</p><aside><strong>Exemple</strong><p>3 cahiers coûtent 6 € ; 5 cahiers coûtent 10 €.</p></aside><h3>À toi de jouer</h3><form data-answer=\"10\"><label>Calcule 4 + 3 × 2. <input required></label> <button>Vérifier</button><p role=\"status\"></p></form>"
    },
    {
+    "title": "La distributivité",
+    "body": "<h3>Comprendre</h3><p>Quand on multiplie un nombre par une somme ou une différence, on peut multiplier chaque terme, puis additionner ou soustraire. C'est la distributivité : le nombre devant les parenthèses se distribue à chaque terme.</p><aside><strong>Exemples</strong><p>4 × (10 + 3) = 4 × 10 + 4 × 3 = 52.</p><p>6 × (10 − 2) = 6 × 10 − 6 × 2 = 48.</p></aside><h3>Pour calculer de tête</h3><p>On écrit un nombre comme un nombre rond plus ou moins un petit nombre. 7 × 102 = 7 × (100 + 2) = 700 + 14 = 714. Et 15 × 98 = 15 × (100 − 2) = 1 500 − 30 = 1 470.</p><h3>Factoriser</h3><p>On peut aussi faire le chemin inverse quand un nombre se répète : 13 × 4 + 13 × 6 = 13 × (4 + 6) = 130.</p><p><strong>Attention :</strong> le nombre devant doit multiplier tous les termes. 3 × (4 + 5) n'est pas égal à 3 × 4 + 5.</p><h3>À toi de jouer</h3><form data-answer=\"714\"><label>Calcule 7 × 102 avec 102 = 100 + 2. <input required></label> <button>Vérifier</button><p role=\"status\"></p></form>"
+   },
+   {
     "title": "Géométrie et mesures",
     "body": "<h3>Comprendre</h3><p>Une droite est illimitée, un segment possède deux extrémités. Deux droites perpendiculaires forment un angle droit. Le périmètre mesure le contour ; l'aire mesure la surface.</p><aside><strong>Exemple</strong><p>Rectangle de 5 cm sur 3 cm : périmètre 16 cm, aire 15 cm².</p></aside><h3>À toi de jouer</h3><form data-answer=\"16\"><label>Aire d'un carré de côté 4 cm, en cm² ? <input required></label> <button>Vérifier</button><p role=\"status\"></p></form>"
    },

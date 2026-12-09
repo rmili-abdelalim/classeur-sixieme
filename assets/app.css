@@ -117,3 +117,4 @@ th{color:var(--muted);font-size:13px;font-weight:600;border-top:0}
 @keyframes pop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes fall{to{transform:translateY(260px) rotate(540deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.badge,.confetti i{animation:none}.confetti{display:none}.tile,.item{transition:none}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.tile{min-height:132px}}

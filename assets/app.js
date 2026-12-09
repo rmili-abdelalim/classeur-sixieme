@@ -35,7 +35,7 @@ function toggleTheme(){ store.theme = store.theme === 'jour' ? 'nuit' : 'jour'; 
 window.classeur = { toggleTheme };
 
 async function getJSON(url){ const r = await fetch(url, {cache:'no-cache'}); if(!r.ok) throw new Error(url); return r.json(); }
-async function getPack(id){ if(!packs[id]) packs[id] = await getJSON('data/packs/' + enc(id) + '.json'); return packs[id]; }
+async function getPack(id){ if(!packs[id]) packs[id] = await getJSON('data/packs/' + enc(id) + '.json?v=20261209b'); return packs[id]; }
 
 function setNav(name){ document.querySelectorAll('[data-nav]').forEach(a => a.dataset.nav === name ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current')); }
 function view(html, nav){ app.innerHTML = html; setNav(nav); window.scrollTo(0,0); const h = app.querySelector('h1'); if(h){ h.tabIndex = -1; h.focus({preventScroll:true}); } }
@@ -306,7 +306,7 @@ async function route(){
 }
 
 applyTheme();
-Promise.all([getJSON('data/cours.json'), getJSON('data/entrainements.json')])
+Promise.all([getJSON('data/cours.json?v=20261209b'), getJSON('data/entrainements.json?v=20261209b')])
   .then(([c, i]) => { cours = c; index = i; window.addEventListener('hashchange', route); route(); })
   .catch(e => { console.error(e); app.innerHTML = '<h1>Le site ne se charge pas</h1><p class="muted">Vérifie ta connexion, puis recharge la page.</p>'; });
 })();
