@@ -142,3 +142,5 @@ th{color:var(--muted);font-size:13px;font-weight:600;border-top:0}
 @media(prefers-reduced-motion:reduce){.switch .thumb{transition:none}}
 h1:focus,h1:focus-visible{outline:none;box-shadow:none}
 @media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+[tabindex="-1"]:focus,[tabindex="-1"]:focus-visible{outline:none!important;box-shadow:none!important}
+@media(min-width:600px){.topbar{justify-content:flex-end}}
