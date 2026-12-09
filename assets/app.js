@@ -35,11 +35,14 @@ const ICONS_BIG = {
 const sKey = m => 's-' + (COLORS[m] || 'neutre');
 
 function applyTheme(){ document.documentElement.dataset.theme = store.theme === 'jour' ? 'jour' : 'nuit'; }
-function toggleTheme(){ store.theme = store.theme === 'jour' ? 'nuit' : 'jour'; save(); applyTheme(); route(); }
+function toggleTheme(){
+  store.theme = store.theme === 'jour' ? 'nuit' : 'jour'; save(); applyTheme();
+  document.querySelectorAll('.switch').forEach(b => b.setAttribute('aria-checked', String(store.theme === 'jour')));
+}
 window.classeur = { toggleTheme };
 
 async function getJSON(url){ const r = await fetch(url, {cache:'no-cache'}); if(!r.ok) throw new Error(url); return r.json(); }
-async function getPack(id){ if(!packs[id]) packs[id] = await getJSON('data/packs/' + enc(id) + '.json?v=20261209e'); return packs[id]; }
+async function getPack(id){ if(!packs[id]) packs[id] = await getJSON('data/packs/' + enc(id) + '.json?v=20261209f'); return packs[id]; }
 
 function setNav(name){ document.querySelectorAll('[data-nav]').forEach(a => a.dataset.nav === name ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current')); }
 function view(html, nav){ app.innerHTML = html; setNav(nav); window.scrollTo(0,0); const h = app.querySelector('h1'); if(h){ h.tabIndex = -1; h.focus({preventScroll:true}); } }
@@ -52,6 +55,14 @@ function home(){
   const d = new Date().toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long'});
   const nb = index.length;
   view(`
+    <div class="topbar">
+      <button class="minicard" id="rename">Changer<br>de prénom</button>
+      <button class="switch" role="switch" aria-checked="${store.theme === 'jour'}" aria-label="Mode Jour" onclick="classeur.toggleTheme()">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <span class="thumb"></span>
+      </button>
+    </div>
     <div class="row between wrap">
       <div class="row"><span class="avatar" aria-hidden="true">${esc(store.prenom.charAt(0).toUpperCase())}</span><div><h1>Salut ${esc(store.prenom)}</h1><p class="muted">${esc(d.charAt(0).toUpperCase() + d.slice(1))}</p></div></div>
       ${xp > 0 ? `<span class="pill" style="color:var(--xp)">Niveau ${lvl} · ${xp} XP</span>` : ''}
@@ -67,7 +78,6 @@ function home(){
       const href = n ? '#/matiere/' + enc(s) : '#/cours/' + c;
       return `<a class="tile ${sKey(s)}" href="${href}"><span class="ico">${icon(s)}</span><b>${esc(s)}</b><span class="small sub">${n ? n + ' entraînement' + (n>1?'s':'') : 'Cours'}</span></a>`;
     }).join('')}</div>
-    <div class="row wrap"><button class="btn link" onclick="classeur.toggleTheme()">${store.theme==='jour'?'Passer en mode Nuit':'Passer en mode Jour'}</button><button class="btn link" id="rename">Changer de prénom</button></div>
   `, 'accueil');
   const rn = document.getElementById('rename');
   if(rn) rn.onclick = () => { delete store.prenom; save(); route(); };
@@ -298,7 +308,7 @@ async function route(){
 }
 
 applyTheme();
-Promise.all([getJSON('data/cours.json?v=20261209e'), getJSON('data/entrainements.json?v=20261209e')])
+Promise.all([getJSON('data/cours.json?v=20261209f'), getJSON('data/entrainements.json?v=20261209f')])
   .then(([c, i]) => { cours = c; index = i; window.addEventListener('hashchange', route); route(); })
   .catch(e => { console.error(e); app.innerHTML = '<h1>Le site ne se charge pas</h1><p class="muted">Vérifie ta connexion, puis recharge la page.</p>'; });
 })();

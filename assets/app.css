@@ -128,3 +128,15 @@ th{color:var(--muted);font-size:13px;font-weight:600;border-top:0}
 .big b{font-size:26px;line-height:32px}
 .big .sub{color:var(--muted);font-size:15px}
 @media(prefers-reduced-motion:reduce){.big{transition:none}}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.minicard{font-size:12px;line-height:16px;font-weight:600;text-align:left;color:var(--muted);background:var(--raised);border:1px solid var(--line);border-radius:14px;padding:6px 12px;min-height:44px;cursor:pointer;transition:border-color .15s ease}
+.minicard:hover{border-color:var(--line-strong);color:var(--ink)}
+.switch{position:relative;width:76px;height:44px;flex:none;border-radius:999px;border:1px solid var(--line-strong);background:var(--high);cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:0 11px;color:var(--muted)}
+.switch svg{width:20px;height:20px;position:relative;z-index:1}
+.switch .thumb{position:absolute;top:4px;left:4px;width:34px;height:34px;border-radius:50%;background:var(--accent);transition:transform .2s ease}
+.switch .moon{color:var(--on-accent)}
+.switch[aria-checked=true] .thumb{transform:translateX(32px)}
+.switch[aria-checked=true] .moon{color:var(--muted)}
+.switch[aria-checked=true] .sun{color:var(--on-accent)}
+@media(prefers-reduced-motion:reduce){.switch .thumb{transition:none}}
