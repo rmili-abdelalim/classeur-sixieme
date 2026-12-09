@@ -42,11 +42,27 @@ function toggleTheme(){
 window.classeur = { toggleTheme };
 
 async function getJSON(url){ const r = await fetch(url, {cache:'no-cache'}); if(!r.ok) throw new Error(url); return r.json(); }
-async function getPack(id){ if(!packs[id]) packs[id] = await getJSON('data/packs/' + enc(id) + '.json?v=20261209i'); return packs[id]; }
+async function getPack(id){ if(!packs[id]) packs[id] = await getJSON('data/packs/' + enc(id) + '.json?v=20261209j'); return packs[id]; }
 
 function setNav(name){ document.querySelectorAll('[data-nav]').forEach(a => a.dataset.nav === name ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current')); }
 let firstView = true;
 function view(html, nav){ app.innerHTML = html; setNav(nav); window.scrollTo(0,0); const h = app.querySelector('h1'); if(h && !firstView){ h.tabIndex = -1; h.focus({preventScroll:true}); } firstView = false; }
+
+
+// ---------- Avatars ninja (originaux) ----------
+const NINJAS = [
+ {id:'ombre',nom:'Ombre',bg:'#e2e8f0',svg:'<ellipse cx="50" cy="98" rx="34" ry="26" fill="#111827"/><circle cx="50" cy="48" r="28" fill="#111827"/><rect x="29" y="40" width="42" height="9" rx="4.5" fill="#f5cfa6"/><ellipse cx="40" cy="44.5" rx="4.5" ry="2.2" fill="#fff" transform="rotate(14 40 44.5)"/><ellipse cx="60" cy="44.5" rx="4.5" ry="2.2" fill="#fff" transform="rotate(-14 60 44.5)"/><circle cx="41" cy="44.8" r="1.5" fill="#111827"/><circle cx="59" cy="44.8" r="1.5" fill="#111827"/><rect x="22" y="31" width="56" height="6" fill="#e63946"/><path d="M76 32L93 25L89 34L95 42L76 37Z" fill="#e63946"/>'},
+ {id:'ocean',nom:'Océan',bg:'#dbeafe',svg:'<ellipse cx="50" cy="98" rx="34" ry="26" fill="#1d4ed8"/><circle cx="50" cy="46" r="28" fill="#1d4ed8"/><rect x="28" y="36" width="44" height="26" rx="13" fill="#f5cfa6"/><circle cx="40" cy="48" r="5" fill="#fff"/><circle cx="60" cy="48" r="5" fill="#fff"/><circle cx="41" cy="49" r="2.6" fill="#1f2937"/><circle cx="59" cy="49" r="2.6" fill="#1f2937"/><path d="M44 56Q50 60 56 56" stroke="#1f2937" stroke-width="2" stroke-linecap="round" fill="none"/><rect x="29" y="22" width="42" height="11" rx="3" fill="#94a3b8"/><path d="M36 28Q39 24 42 28T48 28T54 28T60 28" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="72" rx="24" ry="7" fill="#f8fafc"/>'},
+ {id:'foret',nom:'Forêt',bg:'#dcfce7',svg:'<ellipse cx="50" cy="98" rx="34" ry="26" fill="#166534"/><path d="M22 52Q20 22 50 12Q80 22 78 52Q78 74 50 76Q22 74 22 52Z" fill="#15803d"/><path d="M50 2Q64 12 50 22Q36 12 50 2Z" fill="#4ade80"/><rect x="31" y="36" width="38" height="22" rx="11" fill="#f5cfa6"/><path d="M37 46Q41 42 45 46M55 46Q59 42 63 46" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M42 52Q50 59 58 52" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M30 80L70 98" stroke="#92400e" stroke-width="5"/><path d="M50 76Q58 84 50 92Q42 84 50 76Z" fill="#86efac"/>'},
+ {id:'flamme',nom:'Flamme',bg:'#fee2e2',svg:'<ellipse cx="50" cy="98" rx="34" ry="26" fill="#991b1b"/><path d="M24 46Q20 22 36 12Q37 26 44 24Q45 10 50 2Q55 10 56 24Q63 26 64 12Q80 22 76 46Q76 70 50 72Q24 70 24 46Z" fill="#dc2626"/><rect x="30" y="36" width="40" height="19" rx="9.5" fill="#f5cfa6"/><path d="M33 36L46 42M67 36L54 42" stroke="#111827" stroke-width="3.2" stroke-linecap="round"/><circle cx="41" cy="46" r="2.6" fill="#1f2937"/><circle cx="59" cy="46" r="2.6" fill="#1f2937"/><path d="M50 74Q60 84 54 96Q50 90 46 96Q40 84 50 74Z" fill="#fb923c"/>'},
+ {id:'orage',nom:'Orage',bg:'#ede9fe',svg:'<ellipse cx="50" cy="98" rx="34" ry="26" fill="#4c1d95"/><circle cx="50" cy="48" r="27" fill="#6d28d9"/><rect x="29" y="38" width="42" height="22" rx="11" fill="#f5cfa6"/><path d="M26 38L29 18L38 29L46 12L52 28L62 14L66 29L74 20L74 40Z" fill="#f1f5f9"/><path d="M35 45H45M55 45H65" stroke="#1f2937" stroke-width="2.4" stroke-linecap="round"/><circle cx="40" cy="48" r="2.2" fill="#1f2937"/><circle cx="60" cy="48" r="2.2" fill="#1f2937"/><path d="M29 52H71V62Q50 70 29 62Z" fill="#4c1d95"/><path d="M56 70L45 86H52L47 99L62 82H54Z" fill="#facc15"/>'},
+ {id:'soleil',nom:'Soleil',bg:'#ffedd5',svg:'<ellipse cx="50" cy="98" rx="34" ry="26" fill="#c2410c"/><circle cx="50" cy="52" r="21" fill="#f5cfa6"/><path d="M29 50Q28 38 50 36Q72 38 71 50Q64 42 50 42Q36 42 29 50Z" fill="#1f2937"/><circle cx="43" cy="53" r="2.6" fill="#1f2937"/><circle cx="57" cy="53" r="2.6" fill="#1f2937"/><path d="M42 60Q50 67 58 60" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M8 42Q50 28 92 42Q50 52 8 42Z" fill="#fbbf24"/><path d="M24 38Q50 0 76 38Q50 30 24 38Z" fill="#f59e0b"/><circle cx="50" cy="82" r="6" fill="#fde047"/><path d="M50 71V74M50 90V93M39 82H42M58 82H61" stroke="#fde047" stroke-width="2" stroke-linecap="round"/>'}
+];
+function ninja(id){ return NINJAS.find(n => n.id === id); }
+function ninjaSvg(n, cls){ return `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="c-${n.id}"><circle cx="50" cy="50" r="48"/></clipPath></defs><g clip-path="url(#c-${n.id})"><rect width="100" height="100" fill="${n.bg}"/>${n.svg}</g></svg>`; }
+function avatarPicker(sel){
+  return `<fieldset class="ninjas"><legend>Choisis ton ninja</legend>${NINJAS.map(n => `<label class="ninja"><input type="radio" name="ninja" value="${n.id}"${n.id === sel ? ' checked' : ''}>${ninjaSvg(n, 'nj')}<span>${n.nom}</span></label>`).join('')}</fieldset>`;
+}
 
 // ---------- Accueil ----------
 function home(){
@@ -65,7 +81,7 @@ function home(){
       </button>
     </div>
     <div class="row between wrap">
-      <div class="row"><span class="avatar" aria-hidden="true">${esc(store.prenom.charAt(0).toUpperCase())}</span><div><h1>Salut ${esc(store.prenom)}</h1><p class="muted">${esc(d.charAt(0).toUpperCase() + d.slice(1))}</p></div></div>
+      <div class="row">${ninja(store.avatar) ? `<a class="avatar-btn" href="#/avatar" aria-label="Changer de ninja">${ninjaSvg(ninja(store.avatar), 'nj-home')}</a>` : `<a class="avatar-btn" href="#/avatar" aria-label="Choisir ton ninja"><span class="avatar" aria-hidden="true">${esc(store.prenom.charAt(0).toUpperCase())}</span></a>`}<div><h1>Salut ${esc(store.prenom)}</h1><p class="muted">${esc(d.charAt(0).toUpperCase() + d.slice(1))}</p></div></div>
       ${xp > 0 ? `<span class="pill" style="color:var(--xp)">Niveau ${lvl} · ${xp} XP</span>` : ''}
     </div>
     <div class="bigs">
@@ -93,6 +109,7 @@ function welcome(){
       <form class="stack" id="f">
         <label for="prenom" style="font-weight:600">Ton prénom</label>
         <input class="field" id="prenom" autocomplete="given-name" maxlength="30" required>
+        ${avatarPicker(store.avatar || NINJAS[0].id)}
         <button class="btn full">C'est parti</button>
       </form>
     </div>`, '');
@@ -100,7 +117,23 @@ function welcome(){
     e.preventDefault();
     const v = document.getElementById('prenom').value.trim();
     if(!v) return;
-    store.prenom = v; save(); route();
+    const r = document.querySelector('input[name="ninja"]:checked');
+    store.prenom = v; if(r) store.avatar = r.value; save(); route();
+  });
+}
+
+function avatarScreen(){
+  view(`
+    <div class="card stack" style="max-width:520px;align-self:center;width:100%">
+      <h1>Ton ninja</h1>
+      <form class="stack" id="fa">${avatarPicker(store.avatar)}<button class="btn full">Valider</button></form>
+      <a href="#/" class="muted">Retour</a>
+    </div>`, '');
+  document.getElementById('fa').addEventListener('submit', e => {
+    e.preventDefault();
+    const r = document.querySelector('input[name="ninja"]:checked');
+    if(r){ store.avatar = r.value; save(); }
+    location.hash = '#/';
   });
 }
 
@@ -298,6 +331,7 @@ async function route(){
     switch(parts[0]){
       case '': return home();
       case 'cours': return parts[1] !== undefined && parts[1] !== '' ? coursSubject(+parts[1]) : coursList();
+      case 'avatar': return avatarScreen();
       case 'fiches': return fiches();
       case 'entrainements': return trainings();
       case 'matiere': return subject(parts[1]);
@@ -309,7 +343,7 @@ async function route(){
 }
 
 applyTheme();
-Promise.all([getJSON('data/cours.json?v=20261209i'), getJSON('data/entrainements.json?v=20261209i')])
+Promise.all([getJSON('data/cours.json?v=20261209j'), getJSON('data/entrainements.json?v=20261209j')])
   .then(([c, i]) => { cours = c; index = i; window.addEventListener('hashchange', route); route(); })
   .catch(e => { console.error(e); app.innerHTML = '<h1>Le site ne se charge pas</h1><p class="muted">Vérifie ta connexion, puis recharge la page.</p>'; });
 })();
