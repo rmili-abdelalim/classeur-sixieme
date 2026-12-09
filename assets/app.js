@@ -42,11 +42,11 @@ function toggleTheme(){
 window.classeur = { toggleTheme };
 
 async function getJSON(url){ const r = await fetch(url, {cache:'no-cache'}); if(!r.ok) throw new Error(url); return r.json(); }
-async function getPack(id){ if(!packs[id]) packs[id] = await getJSON('data/packs/' + enc(id) + '.json?v=20261209k'); return packs[id]; }
+async function getPack(id){ if(!packs[id]) packs[id] = await getJSON('data/packs/' + enc(id) + '.json?v=20261209l'); return packs[id]; }
 
 function setNav(name){ document.querySelectorAll('[data-nav]').forEach(a => a.dataset.nav === name ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current')); }
 let firstView = true;
-function view(html, nav){ app.innerHTML = html; setNav(nav); window.scrollTo(0,0); const h = app.querySelector('h1'); if(h && !firstView){ h.tabIndex = -1; h.focus({preventScroll:true}); } firstView = false; }
+function view(html, nav){ app.innerHTML = html + '<footer class="legal">© 2026 Créé par Abdelalim Rmili — tous droits réservés</footer>'; setNav(nav); window.scrollTo(0,0); const h = app.querySelector('h1'); if(h && !firstView){ h.tabIndex = -1; h.focus({preventScroll:true}); } firstView = false; }
 
 
 // ---------- Avatars ninja (originaux) ----------
@@ -344,7 +344,7 @@ async function route(){
 }
 
 applyTheme();
-Promise.all([getJSON('data/cours.json?v=20261209k'), getJSON('data/entrainements.json?v=20261209k')])
+Promise.all([getJSON('data/cours.json?v=20261209l'), getJSON('data/entrainements.json?v=20261209l')])
   .then(([c, i]) => { cours = c; index = i; window.addEventListener('hashchange', route); route(); })
   .catch(e => { console.error(e); app.innerHTML = '<h1>Le site ne se charge pas</h1><p class="muted">Vérifie ta connexion, puis recharge la page.</p>'; });
 })();

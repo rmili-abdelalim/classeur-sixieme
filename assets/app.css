@@ -161,3 +161,5 @@ h1:focus,h1:focus-visible{outline:none;box-shadow:none}
 .note20{display:flex;align-items:baseline;gap:4px;align-self:flex-start;font-weight:700}
 .note20 b{font-size:44px;line-height:48px;color:var(--accent)}
 .note20 span{font-size:20px;color:var(--muted,inherit)}
+
+.legal{margin-top:auto;padding-top:20px;text-align:center;font-size:12px;line-height:18px;color:var(--muted)}
