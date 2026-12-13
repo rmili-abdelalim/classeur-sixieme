@@ -1,5 +1,14 @@
 [
  {
+  "id": "histoire-geographie-monde-habite-2026-12-13",
+  "matiere": "Histoire-Géographie",
+  "date": "2026-12-13",
+  "semestre": 1,
+  "titre": "Le monde habité et les grands repères",
+  "nb": 3,
+  "q": 8
+ },
+ {
   "id": "emc-1-representants-laicite-vie-privee",
   "matiere": "EMC",
   "date": "2026-12-08",
