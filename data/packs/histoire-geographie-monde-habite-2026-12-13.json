@@ -11,7 +11,8 @@
    "points": [
     "Les quatre points cardinaux sont le nord, le sud, l'est et l'ouest. Entre eux : nord-est, sud-est, sud-ouest, nord-ouest.",
     "À connaître par cœur : nord = septentrional, sud = méridional, est = oriental, ouest = occidental.",
-    "L'Équateur partage la Terre en hémisphère Nord et hémisphère Sud."
+    "L'Équateur (environ 40 000 km) partage la Terre en hémisphère Nord et hémisphère Sud.",
+    "La Terre a un rayon d'environ 6 400 km et un diamètre d'environ 12 700 km."
    ]
   },
   {
@@ -20,7 +21,7 @@
     "Les parallèles donnent la latitude (nord ou sud), à partir de l'Équateur (0°) jusqu'aux pôles (90°).",
     "Les méridiens vont d'un pôle à l'autre et donnent la longitude (est ou ouest), à partir du méridien de Greenwich (0°).",
     "Du nord au sud : cercle polaire arctique, tropique du Cancer, Équateur, tropique du Capricorne, cercle polaire antarctique.",
-    "Exemple : sur le globe, Londres est placée sur le méridien de Greenwich."
+    "Exemple : la ville du Caire est située vers 30° de latitude nord et 31° de longitude est."
    ]
   },
   {
@@ -36,6 +37,7 @@
    "titre": "Mots et méthode",
    "points": [
     "Foyer de peuplement : espace très peuplé depuis des siècles.",
+    "Densité de population : nombre d'habitants par km². Exemple : 600 habitants sur 3 km² font 200 habitants par km².",
     "Pays en développement : pays pauvre qui cherche à améliorer les conditions de vie de sa population.",
     "Décrire une courbe : dire si elle monte (augmentation), descend (diminution) ou reste plate (stagnation), puis préciser : fortement ou légèrement, avec les dates."
    ]
@@ -112,14 +114,14 @@
      "e": "Cancer au nord, Capricorne au sud."
     },
     {
-     "q": "Quel cercle se trouve près du pôle Nord ?",
+     "q": "La longueur de l'Équateur est d'environ…",
      "o": [
-      "L'Équateur",
-      "Le cercle polaire arctique",
-      "Le cercle polaire antarctique"
+      "12 700 km",
+      "6 400 km",
+      "40 000 km"
      ],
-     "r": 1,
-     "e": "Arctique au nord, antarctique au sud."
+     "r": 2,
+     "e": "40 000 km pour le tour de la Terre ; 12 700 km pour le diamètre."
     }
    ]
   },
@@ -175,14 +177,15 @@
      "e": "Le golfe de Guinée, en Afrique de l'Ouest, est un foyer secondaire."
     },
     {
-     "q": "Lequel est aussi un foyer secondaire ?",
-     "o": [
-      "Le Groenland",
-      "Le centre de l'Australie",
-      "Le sud-est du Brésil"
+     "q": "Calcule la densité : 1 000 habitants vivent sur 5 km². Combien d'habitants par km² ?",
+     "a": [
+      "200",
+      "200 habitants",
+      "200 hab/km²",
+      "200 hab./km²",
+      "200 habitants par km²"
      ],
-     "r": 2,
-     "e": "Le sud-est du Brésil est un foyer secondaire."
+     "e": "1 000 ÷ 5 = 200 habitants par km²."
     },
     {
      "q": "Sur quel continent la population augmente-t-elle le plus vite ?",
@@ -250,14 +253,15 @@
      "e": "Monte : augmentation. Descend : diminution."
     },
     {
-     "q": "Pour dire avec quelle force une courbe monte, on ajoute…",
-     "o": [
-      "rouge ou bleu",
-      "fortement ou légèrement",
-      "à gauche ou à droite"
+     "q": "Complète : la densité de population est le nombre d'habitants par …",
+     "a": [
+      "km²",
+      "km2",
+      "kilomètre carré",
+      "kilometre carre",
+      "km carré"
      ],
-     "r": 1,
-     "e": "Exemple : la courbe augmente fortement."
+     "e": "La densité se compte en habitants par km²."
     },
     {
      "q": "Vers 2100, la Terre devrait compter environ…",
@@ -280,14 +284,14 @@
      "e": "Il cherche à améliorer les conditions de vie de ses habitants."
     },
     {
-     "q": "Une ville située au nord de l'Équateur est dans quel hémisphère ? (hémisphère …)",
+     "q": "Le Caire est à 30° de latitude nord. Dans quel hémisphère est cette ville ? (hémisphère …)",
      "a": [
       "Nord",
       "hémisphère Nord",
       "hemisphere nord",
       "le nord"
      ],
-     "e": "L'Équateur sépare l'hémisphère Nord et l'hémisphère Sud."
+     "e": "Latitude nord : la ville est dans l'hémisphère Nord."
     }
    ]
   }
