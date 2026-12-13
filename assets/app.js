@@ -42,7 +42,7 @@ function toggleTheme(){
 window.classeur = { toggleTheme };
 
 async function getJSON(url){ const r = await fetch(url, {cache:'no-cache'}); if(!r.ok) throw new Error(url); return r.json(); }
-async function getPack(id){ if(!packs[id]) packs[id] = await getJSON('data/packs/' + enc(id) + '.json?v=20261213a'); return packs[id]; }
+async function getPack(id){ if(!packs[id]) packs[id] = await getJSON('data/packs/' + enc(id) + '.json?v=20261213b'); return packs[id]; }
 
 function setNav(name){ document.querySelectorAll('[data-nav]').forEach(a => a.dataset.nav === name ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current')); }
 let firstView = true;
@@ -344,7 +344,7 @@ async function route(){
 }
 
 applyTheme();
-Promise.all([getJSON('data/cours.json?v=20261213a'), getJSON('data/entrainements.json?v=20261213a')])
+Promise.all([getJSON('data/cours.json?v=20261213b'), getJSON('data/entrainements.json?v=20261213b')])
   .then(([c, i]) => { cours = c; index = i; window.addEventListener('hashchange', route); route(); })
   .catch(e => { console.error(e); app.innerHTML = '<h1>Le site ne se charge pas</h1><p class="muted">Vérifie ta connexion, puis recharge la page.</p>'; });
 })();
